@@ -1,672 +1,336 @@
-/* Reset básico */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-body {
-    background-color: #f8fafc;
-}
-
-/* Container do Topo com Imagem Laranja em Segundo Plano */
-.banner-topo {
-    position: relative;
-    width: 100%;
-    height: 260px;
-    background-color: #ea580c;
-    background-image: url('img/banner_topo_fundo.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 20px;
-}
-
-/* Vídeo MP4 em Segundo Plano */
-.video-fundo {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: translate(-50%, -50%);
-    z-index: 1;
-}
-
-/* Título Animado no Topo do Banner */
-.titulo-banner-animado {
-    position: relative;
-    z-index: 3;
-    width: 100%;
-    text-align: center;
-    font-size: 30px;
-    font-weight: 900;
-    color: #0f172a;
-    -webkit-text-stroke: 1.5px #ffffff;
-    paint-order: stroke fill;
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-    animation: animarTituloBanner 0.9s ease-out forwards;
-}
-
-@keyframes animarTituloBanner {
-    0% {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Container do Carrossel em Primeiro Plano */
-.carrossel-container {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 850px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 50px;
-}
-
-/* Estilo de cada Slide de Produto */
-.slide-produto {
-    display: none;
-    align-items: stretch;
-    justify-content: center;
-    gap: 20px;
-    width: 100%;
-    animation: deslizarEntrada 0.6s ease-out;
-}
-
-.slide-produto.ativo {
-    display: flex;
-}
-
-@keyframes deslizarEntrada {
-    from {
-        opacity: 0;
-        transform: translateX(40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* Foto do Produto no Carrossel */
-.foto-produto {
-    width: 140px;
-    height: auto;
-    max-height: 140px;
-    object-fit: contain;
-    background-color: #ffffff;
-    padding: 10px;
-    border-radius: 14px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-}
-
-/* Caixa de Informações e Preço do Produto */
-.info-produto {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    background-color: rgba(15, 23, 42, 0.88);
-    padding: 12px 22px;
-    border-radius: 14px;
-    border-left: 5px solid #f97316;
-    color: #ffffff;
-    max-width: 420px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-}
-
-.etiqueta-oferta {
-    display: inline-block;
-    background-color: #f97316;
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: bold;
-    padding: 3px 9px;
-    border-radius: 4px;
-    margin-bottom: 5px;
-    letter-spacing: 0.5px;
-}
-
-.info-produto h2 {
-    font-size: 17px;
-    line-height: 1.25;
-    margin-bottom: 5px;
-}
-
-.info-produto .preco {
-    font-size: 24px;
-    font-weight: bold;
-    color: #fbbf24;
-    margin-bottom: 0;
-}
-
-/* Setas laterais do carrossel */
-.seta-carrossel {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(15, 23, 42, 0.75);
-    color: #ffffff;
-    border: none;
-    font-size: 20px;
-    padding: 10px 14px;
-    cursor: pointer;
-    border-radius: 50%;
-    transition: background-color 0.3s;
-    z-index: 3;
-}
-
-.seta-carrossel:hover {
-    background-color: #f97316;
-}
-
-.seta-carrossel.anterior {
-    left: 10px;
-}
-
-.seta-carrossel.proximo {
-    right: 10px;
-}
-
-/* ================= ÁREA WHATSAPP NO BANNER ================= */
-.whatsapp-banner-box {
-    position: relative;
-    z-index: 3;
-    background-color: rgba(15, 23, 42, 0.85);
-    padding: 8px 18px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    text-align: center;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-.whatsapp-chamada {
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 7px;
-    letter-spacing: 0.3px;
-}
-
-.whatsapp-botoes {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.btn-wpp {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background-color: #25d366;
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 6px 12px;
-    border-radius: 20px;
-    transition: transform 0.2s, background-color 0.2s;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
-}
-
-.btn-wpp:hover {
-    background-color: #1ebe5d;
-    transform: translateY(-2px);
-}
-
-.icone-wpp {
-    width: 16px;
-    height: 16px;
-    fill: #ffffff;
-}
-
-/* ================= ÍCONES DE CATEGORIAS FLUTUANTES ================= */
-.categorias-flutuantes-container {
-    width: 100%;
-    background-color: #f8fafc;
-    padding: 8px 12px;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.categorias-track {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-}
-
-.categoria-card {
-    flex: 1 1 120px;
-    max-width: 160px;
-    background-color: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 5px 8px;
-    text-decoration: none;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.categoria-card:hover,
-.categoria-card.ativo {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(26, 35, 58, 0.14);
-    border-color: #f97316;
-    background-color: #fffaf5;
-}
-
-.icone-box {
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    border-radius: 50%;
-    background-color: #1e293b;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    transition: background-color 0.2s ease;
-}
-
-.categoria-card:hover .icone-box,
-.categoria-card.ativo .icone-box {
-    background-color: #f97316;
-}
-
-.categoria-card span {
-    font-size: 11px !important;
-    font-weight: 700;
-    color: #1e293b;
-    line-height: 1.1;
-    text-align: left;
-}
-
-.categoria-card:hover .icone-box,
-.categoria-card.ativo .icone-box {
-    background-color: #f97316;
-}
-
-.categoria-card span {
-    font-size: 10.5px; /* Texto compacto */
-    font-weight: 700;
-    color: #1e293b;
-    line-height: 1.1;
-    text-align: left;
-}
-
-.categoria-card:hover,
-.categoria-card.ativo {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgba(26, 35, 58, 0.14);
-    border-color: #f97316;
-    background-color: #fffaf5;
-}
-
-.icone-box {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    border-radius: 50%;
-    background-color: #1e293b;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    overflow: hidden; /* Garante que nada saia de dentro do círculo */
-    transition: background-color 0.2s ease;
-}
-
-/* ADICIONE ESTE BLOCO NOVO: */
-.icone-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-}
-
-.categoria-card:hover .icone-box,
-.categoria-card.ativo .icone-box {
-    background-color: #f97316;
-}
-
-.categoria-card span {
-    font-size: 11.5px; /* Reduzido de 12.5px */
-    font-weight: 700;
-    color: #1e293b;
-    line-height: 1.15;
-    text-align: left;
-}
-.categoria-card:hover,
-.categoria-card.ativo {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 14px rgba(26, 35, 58, 0.15);
-    border-color: #f97316;
-    background-color: #fffaf5;
-}
-
-.icone-box {
-    
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    border-radius: 50%;
-    background-color: #1e293b;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    transition: background-color 0.2s ease;
-}
-
-.categoria-card:hover .icone-box,
-.categoria-card.ativo .icone-box {
-    background-color: #f97316;
-}
-
-.categoria-card span {  
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #1e293b;
-    line-height: 1.2;
-    text-align: left;
-}
-
-/* ================= MENU PRINCIPAL ================= */
-.navbar-construcao {
-    width: 100%;
-    background-color: #1e293b;
-    border-bottom: 4px solid #f97316;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.menu-principal {
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: stretch;
-    width: 100%;
-}
-
-.menu-item {
-    position: relative;
-    flex: 1;
-    text-align: center;
-    border-right: 1px solid #334155;
-}
-
-.menu-item:last-child {
-    border-right: none;
-}
-
-.menu-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    padding: 14px 10px;
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-    transition: background-color 0.3s, color 0.3s;
-}
-
-.menu-item:hover .menu-link {
-    background-color: #f97316;
-    color: #ffffff;
-}
-
-.submenu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 220px;
-    background-color: #ffffff;
-    list-style: none;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    border-top: 3px solid #f97316;
-    z-index: 1000;
-    text-align: left;
-    overflow: visible;
-}
-
-.menu-item:last-child .submenu {
-    left: auto;
-    right: 0;
-}
-
-.submenu li {
-    position: relative;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.submenu li:last-child {
-    border-bottom: none;
-}
-
-.submenu a {
-    display: block;
-    padding: 12px 15px;
-    color: #1e293b;
-    text-decoration: none;
-    font-size: 13px;
-    transition: background-color 0.2s, padding-left 0.2s;
-}
-
-.submenu a:hover {
-    background-color: #fff7ed;
-    color: #ea580c;
-    padding-left: 20px;
-    font-weight: bold;
-}
-
-.menu-item:hover > .submenu {
-    display: block;
-}
-
-/* ================= SUBMENU LATERAL (3º NÍVEL) ================= */
-.submenu-item-lateral {
-    position: relative;
-}
-
-.submenu-lateral {
-    display: none;
-    position: absolute;
-    top: 0;
-    left: 100%;
-    right: auto;
-    min-width: 230px;
-    max-height: 420px;
-    overflow-y: auto;
-    background-color: #ffffff;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    box-shadow: -4px 8px 16px rgba(0, 0, 0, 0.22);
-    border-right: 3px solid #f97316;
-    border-top: 1px solid #e2e8f0;
-    z-index: 9999;
-    text-align: left;
-}
-
-.submenu-item-lateral:hover > .submenu-lateral {
-    display: block;
-}
-
-.submenu-item-lateral:hover > a {
-    background-color: #fff7ed;
-    color: #ea580c;
-    font-weight: bold;
-}
-
-.submenu-lateral li {
-    list-style: none;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.submenu-lateral li:last-child {
-    border-bottom: none;
-}
-
-.submenu-lateral a {
-    display: block;
-    padding: 11px 15px;
-    color: #1e293b;
-    text-decoration: none;
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-.submenu-lateral a:hover {
-    background-color: #fff7ed;
-    color: #ea580c;
-    padding-left: 20px;
-    font-weight: bold;
-}
-
-/* ================= BARRA DE BUSCA E VITRINE ================= */
-.conteudo-principal {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding-top: 25px;
-}
-
-.barra-busca-container {
-    display: flex;
-    justify-content: center;
-    padding: 0 20px 10px 20px;
-}
-
-#searchInput {
-    width: 100%;
-    max-width: 550px;
-    padding: 12px 18px;
-    font-size: 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    outline: none;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-#searchInput:focus {
-    border-color: #f97316;
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
-}
-
-/* ================= IFRAME DE CONTEÚDO ================= */
-main {
-    width: 100%;
-    max-width: 100%;
-    display: block;
-}
-
-.iframe-conteudo {
-display: none;
-width: 100% !important;
-min-width: 100%;
-height: 100vh;
-border: none !important;
-background-color: transparent;
-margin-top: 0;
-overflow: hidden;
-}
-.iframe-conteudo.ativo {
-display: block !important;
-}
-/* ================= RESPONSIVIDADE PARA CELULARES E TABLETS ================= */
-@media (max-width: 992px) {
-.banner-topo {
-height: auto;
-gap: 15px;
-padding: 20px 15px;
-}
-.titulo-banner-animado {
-font-size: 20px;
--webkit-text-stroke: 1px #ffffff;
-}
-.carrossel-container {
-padding: 5px 35px;
-}
-.slide-produto {
-flex-direction: column;
-align-items: center;
-text-align: center;
-gap: 12px;
-}
-.foto-produto {
-width: 130px;
-height: 130px;
-}
-.info-produto {
-align-items: center;
-}
-.info-produto h2 {
-font-size: 16px;
-}
-.info-produto .preco {
-font-size: 22px;
-}
-.menu-principal {
-flex-direction: column;
-}
-.menu-item {
-border-right: none;
-border-bottom: 1px solid #334155;
-text-align: left;
-}
-.menu-link {
-justify-content: flex-start;
-padding: 15px 20px;
-}
-.submenu {
-position: static;
-width: 100%;
-box-shadow: none;
-background-color: #0f172a;
-border-top: none;
-}
-.submenu a {
-color: #cbd5e1;
-padding-left: 35px;
-}
-.submenu-lateral {
-position: static;
-width: 100%;
-box-shadow: none;
-background-color: #1e293b;
-border-right: none;
-}
-.submenu-lateral li a {
-color: #e2e8f0;
-padding-left: 50px;
-}
-.categoria-card {
-flex: 1 1 150px;
-}
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Pedro - Materiais para Construção</title>
+        <!-- 1. ADICIONE ESTA LINHA PARA OS ÍCONES APARECEREM -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BANNER TOPO COM VÍDEO, TÍTULO, CARROSSEL E WHATSAPP -->
+    <header class="banner-topo">
+        <!-- Título Animado da Loja -->
+        <h1 class="titulo-banner-animado">São Pedro Materiais Para Construção</h1>
+
+        <!-- Carrossel de Ofertas em Primeiro Plano -->
+        <div class="carrossel-container">
+            
+            <!-- Slide 1 -->
+            <div class="slide-produto ativo">
+                <img src="img/bacia_caixa_acoplada_lorenzet_01.jpg" alt="Bacia Caixa Acoplada" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">OFERTA ESPECIAL</span>
+                    <h2>Bacia Caixa Acoplada One Branca Lorenzetti</h2>
+                    <p class="preco">R$ 499,90</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide-produto">
+                <img src="img/bella_ducha_4t_220v_6800w.jpg" alt="Bella Ducha 4T Lorenzetti" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">BANHO E AQUECIMENTO</span>
+                    <h2>Ducha 4T Bella Ducha 220V 6800W Lorenzetti</h2>
+                    <p class="preco">R$ 104,90</p>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide-produto">
+                <img src="img/carrinho_de_mao_tramontina_sinza.jpg" alt="Carrinho de Mão Tramontina" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">FERRAMENTAS</span>
+                    <h2>Carrinho de Mão Cinza Tramontina</h2>
+                    <p class="preco">R$ 499,90</p>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide-produto">
+                <img src="img/carrinho_de_mao_vermelho.jpg" alt="Carrinho de Mão Vermelho" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">OBRA PESADA</span>
+                    <h2>Carrinho de Mão Vermelho Reforçado</h2>
+                    <p class="preco">R$ 149,90</p>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide-produto">
+                <img src="img/cimento_cp2_50kg_supremo.jpg" alt="Cimento CP2 50kg Supremo" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">OBRA CINZA</span>
+                    <h2>Cimento CP2 50kg Supremo</h2>
+                    <p class="preco">R$ 36,99</p>
+                </div>
+            </div>
+            <!-- Slide 6 -->
+            <div class="slide-produto">
+                <img src="img/cimento_cp2_50kg_votoram.jpg" alt="Cimento CP2 50kg Votoran" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">TODAS AS OBRAS</span>
+                    <h2>Cimento CP2 50kg Votoran</h2>
+                    <p class="preco">R$ 38,99</p>
+                </div>
+            </div>
+
+            <!-- Setas de Navegação -->
+            <button class="seta-carrossel anterior" onclick="mudarSlide(-1)">&#10094;</button>
+            <button class="seta-carrossel proximo" onclick="mudarSlide(1)">&#10095;</button>
+        </div>
+
+        <!-- ÁREA DE ORÇAMENTO E 4 CONTATOS WHATSAPP -->
+        <div class="whatsapp-banner-box">
+            <p class="whatsapp-chamada">Faça já seu orçamento! Fale com um de nossos vendedores!</p>
+            <div class="whatsapp-botoes">
+                <a href="https://wa.me/551532634170" target="_blank" class="btn-wpp">
+                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
+                    Loja 1 (Matriz)
+                </a>
+                <a href="https://wa.me/551533634636" target="_blank" class="btn-wpp">
+                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
+                    Loja 2
+                </a>
+                <a href="https://wa.me/551533632526" target="_blank" class="btn-wpp">
+                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
+                    Loja 3
+                </a>
+                <a href="https://wa.me/1532661054" target="_blank" class="btn-wpp">
+                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
+                    Loja 4
+                </a>
+            </div>
+        </div>
+    </header>
+<section class="categorias-flutuantes-container"></section>
+<!-- AQUI TERMINA O SEU BANNER DO TOPO (COM OS BOTÕES LOJA 1, LOJA 2...) -->
+
+<!-- ===================================================================== -->
+<!-- COLE OS ÍCONES AQUI (ACIMA DA BARRA DE MENUS)                          -->
+<!-- ===================================================================== -->
+<section class="categorias-flutuantes-container">
+    <div class="categorias-track">
+        
+        <a href="#quarto-casal" class="categoria-card" data-categoria="quarto-casal">
+            <div class="icone-box">
+                <img src="img/icone_churrasqueira.jpg" alt="Churrasqueiras e Grelhas">    
+            <i class="fa-solid fa-bed"></i></div>
+            <span>Churrasqueiras e Grelhas</span>
+        </a>
+
+        <a href="#alicerce" class="categoria-card" data-categoria="alicerce">
+            <div class="icone-box">
+                <img src="img/icone_tintas_cia.jpg" alt="Churrasqueiras e Grelhas">        
+            <i class="fa-solid fa-trowel-bricks"></i></div>
+            <span>Tintas & Cia</span>
+        </a>
+
+        <a href="#laje" class="categoria-card" data-categoria="laje">
+            <div class="icone-box">
+                <img src="img/icone_para_sua_laje.jpg" alt="Para Sua Laje">
+            <i class="fa-solid fa-layer-group"></i></div>
+            <span>Para Sua Laje</span>
+        </a>
+
+        <a href="#sala" class="categoria-card" data-categoria="sala">
+            <div class="icone-box">
+                <img src="img/icone_produtos_piscina.jpg" alt="Produtos para Piscina">
+            <i class="fa-solid fa-couch"></i>
+            </div>
+            <span>Produtos para Piscina</span>
+        </a>
+
+        <a href="#quarto-filha" class="categoria-card" data-categoria="quarto-filha">
+            <div class="icone-box">
+                <img src="img/icone_terra_cia.jpg" alt="Terra & Cia">
+            <i class="fa-solid fa-child-dress"></i>
+            </div>
+            <span>Terra & Cia</span>
+        </a>
+
+        <a href="#quarto-filho" class="categoria-card" data-categoria="quarto-filho">
+            <div class="icone-box">
+                <img src="img/icone_pias_gabinetes.jpg" alt="Pias e Gabinetes">
+            <i class="fa-solid fa-child"></i>
+            </div>
+            <span>Pias e Gabinetes</span>
+        </a>
+
+        <a href="#banheiro" class="categoria-card" data-categoria="banheiro">
+            <div class="icone-box">
+                <img src="img/icone_banheiro_cia.jpg" alt="Banheiro & Cia">
+            <i class="fa-solid fa-shower"></i>
+            </div>
+            <span>Banheiro & Cia</span>
+        </a>
+
+        <a href="#telhado" class="categoria-card" data-categoria="telhado">
+            <div class="icone-box">
+                <img src="img/icone_epis.jpg" alt="EPIs">
+            <i class="fa-solid fa-house-chimney"></i>
+            </div>
+            <span>EPIs</span>
+        </a>
+
+        <a href="#encanamento" class="categoria-card" data-categoria="encanamento">
+            <div class="icone-box">
+                <img src="img/icone_adesivos_selantes.jpg" alt="Adesivos e Selantes">
+            <i class="fa-solid fa-faucet-drip"></i>
+            </div>
+            <span>Adesivos e Selantes</span>
+        </a>
+
+        <a href="#eletrica" class="categoria-card" data-categoria="eletrica">
+            <div class="icone-box">
+                <img src="img/icone_eletrica_iluminacao.jpg" alt="Elétrica, Iluminação & Cia">
+            <i class="fa-solid fa-bolt"></i>
+            </div>
+            <span>Elétrica, Iluminação & Cia</span>
+        </a>
+
+    </div>
+</section>
+
+<!-- AQUI COMEÇA A SUA BARRA DE MENUS ESCURA (Fundação, Supraestrutura...) -->
+<!-- MENU PRINCIPAL -->
+    <nav class="navbar-construcao">
+        <ul class="menu-principal">
+           <li class="menu-item">
+    <a href="javascript:void(0);" class="menu-link">Fundação ▾</a>
+    <ul class="submenu">
+                    <li><a href="pages/areia_pedra_brita/areia_pedra_pedrisco.html" target="conteudo-frame">Areia, Pedra e Brita</a></li>
+                    <li><a href="pages/cimentos_argamassas/cimentos_argamassas.html" target="conteudo-frame">Cimentos e Argamassas</a></li>
+                    <li><a href="pages/ferragens/ferragens.html" target="conteudo-frame">Ferro, Vergalhões e Malhas</a></li>
+                    <li><a href="pages/madeiras/madeiras.html" target="conteudo-frame">Madeiras</a></li>
+                    <li><a href="pages/arames_pregos/arames_pregos.html" target="conteudo-frame">Arames,pregos e parafusos</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+    <a href="javascript:void(0);" class="menu-link">Supraestrutura ▾</a>
+    <ul class="submenu">
+                    <li><a href="pages/colunas_vigas_prontas/colunas_vigas.html" target="conteudo-frame">Colunas e Vigas Prontas</a></li>
+                    <li><a href="pages/trelicas/trelicas.html" target="conteudo-frame">Treliças</a></li>
+                    <li><a href="pages/aditivos/aditivos.html" target="conteudo-frame">Aditivos para Concreto</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link">Fechamento ▾</a>
+                <ul class="submenu">
+                    <li><a href="pages/fechamento/blocos_de_concreto.html" target="conteudo-frame">Blocos de Concreto</a></li>
+                    <li><a href="pages/fechamento/tijolos_ceramicos.html" target="conteudo-frame">Tijolos Cerâmicos e Baianos</a></li>
+                    <li><a href="pages/fechamento/forro_pvc.html" target="conteudo-frame">Forro PVC</a></li>
+                    <li><a href="pages/fechamento/telhas_eternit.html" target="conteudo-frame">Telhas Eternith</a></li>
+                    <li><a href="pages/fechamento/portas.html" target="conteudo-frame">Portas e Fechaduras</a></li>
+                </ul>
+            </li>
+            <!-- 4. TUBOS & CIA -->
+            <li class="menu-item">
+                <a href="pages/tubos_cia.html" target="conteudo-frame" class="menu-link">Tubos &amp; Cia &#9662;</a>
+                <ul class="submenu">
+                    
+<!-- ITEM COM SUBMENU NO QUADRO LARANJA À DIREITA -->
+<li class="submenu-item-lateral">
+    <a href="javascript:void(0);">Tubos PVC Esgoto ▸</a>
+    <ul class="submenu-lateral">
+        <li><a href="pages/tubos/esgoto/tigre.html" target="conteudo-frame">Tigre</a></li>
+        <li><a href="pages/tubos/esgoto/krona.html" target="conteudo-frame">Krona</a></li>
+    </ul>
+</li>
+
+<li class="submenu-item-lateral">
+    <a href="javascript:void(0);">Tubos de PVC Água ▸</a>
+    <ul class="submenu-lateral">
+        <li><a href="pages/tubos/agua/tigre.html" target="conteudo-frame">Tigre</a></li>
+        <li><a href="pages/tubos/agua/krona.html" target="conteudo-frame">Krona</a></li>
+    </ul>
+</li>
+
+<li class="submenu-item-lateral">
+    <a href="javascript:void(0);">Conexões para Esgoto ▸</a>
+    <ul class="submenu-lateral">
+                    <li><a href="pages/conexoes_esgoto/tigre.html" target="conteudo-frame">Tigre</a></li>
+                    <li><a href="pages/conexoes_esgoto/krona.html" target="conteudo-frame">Krona</a></li>
+       </ul>
+</li>                 
+
+<li class="submenu-item-lateral">
+    <a href="javascript:void(0);">Conexões para Água ▸</a>
+    <ul class="submenu-lateral">
+                    <li><a href="pages/conexoes_agua/tigre.html" target="conteudo-frame">Tigre</a></li>
+                    <li><a href="pages/conexoes_agua/krona.html" target="conteudo-frame">Krona</a></li>
+       </ul>
+</li>
+
+                    <li><a href="pages/fitas_veda_rosca_reparos.html" target="conteudo-frame">Fitas Veda Rosca e Reparos</a></li>
+                    <li><a href="pages/caixas_sifonadas_ralos.html" target="conteudo-frame">Caixas Sifonadas e Ralos</a></li>
+                    <li><a href="pages/caixas_gordura_inspecao.html" target="conteudo-frame">Caixas de Gordura e Inspeção</a></li>
+                    <li><a href="pages/registros_torneiras_valvulas.html" target="conteudo-frame">Registros, Torneiras, Válvulas, Flanges, União, Caixas Dágua</a></li>
+                    <li><a href="pages/anéis_vedacao_adesivos.html" target="conteudo-frame">Anéis de Vedação e Adesivos</a></li>
+                 </ul>
+            </li>
+            <li class="menu-item">
+    <a href="javascript:void(0);" class="menu-link">Impermeabilizantes ▾</a>
+    <ul class="submenu">
+                    <li><a href="pages/impermeabilizantes/mantas_asfalticas_liquidas.html" target="conteudo-frame">Mantas Asfálticas e Líquidas</a></li>
+                    <li><a href="pages/impermeabilizantes/impermeabilizantes_fundacao.html" target="conteudo-frame">Impermeabilizantes para Fundação</a></li>
+                    <li><a href="pages/impermeabilizantes/fitas_multiuso_vedatudo.html" target="conteudo-frame">Fitas Multiuso Vedatudo</a></li>
+                    <li><a href="pages/impermeabilizantes/aditivos_impermeabilizantes.html" target="conteudo-frame">Aditivos Impermeabilizantes</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link">Revestimentos Brutos ▾</a>
+            <ul class="submenu">
+                    <li><a href="pages/revestimentos_brutos/cal_hidratada_virgem.html" target="conteudo-frame">Cal Hidratada e Virgem</a></li>
+                    <li><a href="pages/revestimentos_brutos/massa_pronta.html" target="conteudo-frame">Massa Pronta (Chapisco/Reboco)</a></li>
+                    <li><a href="pages/revestimentos_brutos/telas_fachada.html" target="conteudo-frame">Telas para Fachada</a></li>
+                    <li><a href="pages/revestimentos_brutos/cantoneiras_protecao.html" target="conteudo-frame">Cantoneiras de Proteção</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link">Acabamentos para Pisos ▾</a>
+                <ul class="submenu">
+                    <li><a href="pages/acabamentos_para_pisos/argamassas_ac1_ac2_ac3.html" target="conteudo-frame">Argamassas (AC1, AC2, AC3)</a></li>
+                    <li><a href="pages/acabamentos_para_pisos/rejuntes_espaçadores.html" target="conteudo-frame">Rejuntes e Espaçadores</a></li>
+                    <li><a href="pages/acabamentos_para_pisos/cantoneiras.html" target="conteudo-frame">Cantoneiras</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link">Ferramentas ▾</a>
+                <ul class="submenu">
+                    <li><a href="pages/ferramentas/manuais.html" target="conteudo-frame">Manuais</a></li>
+                    <li><a href="pages/ferramentas/elétricas.html" target="conteudo-frame">Elétricas</a></li>            
+                </ul>
+            </li>
+        </ul>
+    </nav>
+<!-- FIM DO MENU -->
+
+<!-- BARRA DE PESQUISA E VITRINE DO CATÁLOGO -->
+    <main>
+        <div style="padding: 20px 20px 0 20px; max-width: 600px; margin: 0 auto;">
+            <input type="text" id="searchInput" placeholder="Buscar produtos (ex: cimento, tubo, ducha)..." style="width: 100%; padding: 12px 16px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px;">
+        </div>
+        <div id="productsGrid"></div>
+    </main>
+<main class="conteudo-principal">
+    <div class="barra-busca-container">
+        <input type="text" id="searchInput" placeholder="Buscar produtos (ex: cimento, tubo, ducha)...">
+    </div>
+
+    <!-- Iframe onde os links do menu vão abrir -->
+<iframe 
+    name="conteudo-frame"
+    id="conteudoFrame" 
+    class="iframe-conteudo" 
+    style="width: 100%; height: 100vh; border: none; display: block;">
+</iframe>
+    <!-- Sua vitrine atual -->
+    <div id="productsGrid"></div>
+</main>
+    <!-- Arquivo JavaScript Unificado -->
+    <script src="script.js"></script>
+</body>
+</html>
