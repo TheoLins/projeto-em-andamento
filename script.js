@@ -38,11 +38,11 @@ function reiniciarTempo() {
 // ================= LISTA E VITRINE DE PRODUTOS =================
 const listaProdutos = [
     { nome: "DUCHA 4T BELLA DUCHA 220V 6800W BRANCA LORENZETTI", preco: 104.90, imagem: "img/bella_ducha_4t_220v_6800w.jpeg" },
-    { nome: "CIMENTO CP2 50KG SUPREMO", preco: 36.99, imagem: "img/cimento_cp2_50kg_supremo.JPG" },
+    { nome: "CIMENTO CP2 50KG SUPREMO", preco: 36.99, imagem: "img/cimento_cp2_50kg_supremo.jpg" },
     { nome: "CIMENTO CP2 50 KG VOTORAN", preco: 38.99, imagem: "img/cimento_cp2_50kg_votoram.jpg" },
     { nome: "CARRINHO DE MAO CINZA TRAMONTINA", preco: 499.90, imagem: "img/carrinho_de_mao_tramontina_sinza.jpg" },
     { nome: "CARRINHO DE MAO VERMELHO", preco: 149.90, imagem: "img/carrinho_de_mao_vermelho.jpg" },
-    { nome: "ABAFADOR RUIDOS CONCHA SPA-3 DELTAPLUS", preco: 36.90, imagem: "img/abafador_01.JPG" },
+    { nome: "ABAFADOR RUIDOS CONCHA SPA-3 DELTAPLUS", preco: 36.90, imagem: "img/abafador_01.jpg" },
     { nome: "ABAJUR LUZ NOTURNA GOLFINHO 220V***", preco: 13.00, imagem: "img/abajur_01.JPG" },
     { nome: "ABRACADEIRA ACO LAMPADA FLUORESCENTE 20/40W", preco: 2.40, imagem: "img/abracadeira_01.jpg" },
     { nome: "ABRACADEIRA ANTENA INCA", preco: 5.99, imagem: "img/abracadeira_02.jpg" },
@@ -56,7 +56,7 @@ const listaProdutos = [
     { nome: "TUBO ESGOTO 100 MM KRONA", preco: 141.90, imagem: "img/tubo_esgoto_100_mm_krona.jpg" },
     { nome: "ASSENTO SANITARIO ALMOFADADO EMBORRACHADO BRANCO ASTRA", preco: 114.90, imagem: "img/assento_almofadado_astra_01.jpg" },
     { nome: "BACIA CAIXA ACOPLADA ONE BRANCA LORENZETTI", preco: 499.90, imagem: "img/bacia_caixa_acoplada_lorenzet_01.JPG" },
-    { nome: "DISCO CORTE ACO 4 POL REMAX", preco: 3.99, imagem: "img/disco_corte_aco_4_pol_remax.JPG" }
+    { nome: "DISCO CORTE ACO 4 POL REMAX", preco: 3.99, imagem: "img/disco_corte_aco_4_pol_remax.jpg" }
 ];
 
 const productsGrid = document.getElementById('productsGrid');
