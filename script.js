@@ -37,7 +37,7 @@ function reiniciarTempo() {
 
 // ================= LISTA E VITRINE DE PRODUTOS =================
 const listaProdutos = [
-    { nome: "DUCHA 4T BELLA DUCHA 220V 6800W BRANCA LORENZETTI", preco: 104.90, imagem: "img/bella_ducha_4t_220v_6800w.jpeg" },
+    { nome: "DUCHA 4T BELLA DUCHA 220V 6800W BRANCA LORENZETTI", preco: 104.90, imagem: "img/bella_ducha_4t_220v_6800w.jpg" },
     { nome: "CIMENTO CP2 50KG SUPREMO", preco: 36.99, imagem: "img/cimento_cp2_50kg_supremo.jpg" },
     { nome: "CIMENTO CP2 50 KG VOTORAN", preco: 38.99, imagem: "img/cimento_cp2_50kg_votoram.jpg" },
     { nome: "CARRINHO DE MAO CINZA TRAMONTINA", preco: 499.90, imagem: "img/carrinho_de_mao_tramontina_sinza.jpg" },
@@ -116,7 +116,6 @@ function renderGrid(produtos) {
 
 if (searchInput) {
     searchInput.addEventListener('input', (e) => {
-        // Limpa seleção dos ícones ao digitar na busca manualmente
         document.querySelectorAll('.categoria-card').forEach(c => c.classList.remove('ativo'));
 
         const term = e.target.value.toLowerCase();
@@ -127,78 +126,60 @@ if (searchInput) {
     });
 }
 
-// ================= INICIALIZAÇÃO E ÍCONES FLUTUANTES =================
+// ================= INICIALIZAÇÃO E CONTROLE DO IFRAME =================
 document.addEventListener('DOMContentLoaded', () => {
     iniciarCarrossel();
     renderGrid(listaProdutos);
 
-    // Mapeamento de palavras-chave para filtrar produtos por ícone
-    const filtrosPorCategoria = {
-        'cozinha': ['torneira', 'tubo', 'sifao', 'pia', 'lampada'],
-        'sala': ['lampada', 'abajur', 'antena', 'tinta', 'piso'],
-        'quarto-casal': ['abajur', 'lampada', 'tomada', 'interruptor'],
-        'quarto-filha': ['abajur', 'lampada', 'tomada', 'tinta'],
-        'quarto-filho': ['abajur', 'lampada', 'tomada', 'tinta'],
-        'banheiro': ['ducha', 'assento', 'bacia', 'tubo', 'esgoto'],
-        'alicerce': ['cimento', 'carrinho', 'ferro', 'disco'],
-        'laje': ['cimento', 'carrinho', 'tubo', 'conduite', 'abracadeira'],
-        'telhado': ['telha', 'calha', 'abracadeira', 'cinta'],
-        'encanamento': ['tubo', 'soldavel', 'esgoto', 'tigre', 'krona', 'alicate', 'abracadeira'],
-        'eletrica': ['lampada', '220v', 'abajur', 'abracadeira', 'nylon', 'antena']
-    };
-
-    const cardsCategoria = document.querySelectorAll('.categoria-card');
-
-    cardsCategoria.forEach(card => {
-        card.addEventListener('click', (event) => {
-            event.preventDefault(); // Evita o salto da página pelo "#"
-
-            const jaEstavaAtivo = card.classList.contains('ativo');
-            cardsCategoria.forEach(c => c.classList.remove('ativo'));
-
-            if (searchInput) searchInput.value = '';
-
-            // Se clicar no mesmo ícone ativo, desmarca e mostra todos os produtos novamente
-            if (jaEstavaAtivo) {
-                renderGrid(listaProdutos);
-                return;
-            }
-
-            card.classList.add('ativo');
-            const categoria = card.getAttribute('data-categoria');
-            const palavrasChave = filtrosPorCategoria[categoria] || [];
-
-            const produtosFiltrados = listaProdutos.filter(item => {
-                const nomeMinusculo = item.nome.toLowerCase();
-                return palavrasChave.some(palavra => nomeMinusculo.includes(palavra));
-            });
-
-            renderGrid(produtosFiltrados);
-        });
-    });
-
-    // ================= CONTROLE DO IFRAME PELO MENU =================
     const iframe = document.getElementById('conteudoFrame');
     const vitrine = document.getElementById('productsGrid');
     const barraBusca = document.querySelector('.barra-busca-container');
     const barraCategorias = document.querySelector('.categorias-flutuantes-container');
-    
-    // Seleciona todos os links dentro dos submenus
-    const linksMenu = document.querySelectorAll('.submenu a, .submenu-lateral a');
 
+    // Função única para abrir qualquer página no iframe e esconder a vitrine inicial
+    function abrirNoIframe(url) {
+        if (iframe) {
+            iframe.src = url;
+            iframe.classList.add('ativo');
+            iframe.style.display = 'block';
+        }
+        if (vitrine) vitrine.style.display = 'none';
+        if (barraBusca) barraBusca.style.display = 'none';
+        if (barraCategorias) barraCategorias.style.display = 'none';
+    }
+
+    // 1. Controle dos ÍCONES FLUTUANTES
+    const cardsCategoria = document.querySelectorAll('.categoria-card');
+    cardsCategoria.forEach(card => {
+        card.setAttribute('target', 'conteudo-frame');
+
+        card.addEventListener('click', (event) => {
+            const href = card.getAttribute('href');
+
+            // Se o ícone tiver uma página real (ex: pages/churrasqueiras_grelhas/...)
+            if (href && href !== '#' && !href.startsWith('#')) {
+                event.preventDefault(); // Evita abrir fora do iframe
+                cardsCategoria.forEach(c => c.classList.remove('ativo'));
+                card.classList.add('ativo');
+                abrirNoIframe(href);
+            } else {
+                // Caso o ícone ainda esteja com "#", apenas evita o salto da tela
+                event.preventDefault();
+            }
+        });
+    });
+
+    // 2. Controle dos LINKS DO MENU LATERAL
+    const linksMenu = document.querySelectorAll('.submenu a, .submenu-lateral a');
     linksMenu.forEach(link => {
-        // Garante que todo link do menu aponte para o iframe
         link.setAttribute('target', 'conteudo-frame');
 
         link.addEventListener('click', (e) => {
             const href = link.getAttribute('href');
             
-            // Só ativa se o link tiver uma página válida (ignora links vazios com "#")
-            if (href && href !== '#') {
-                if (iframe) iframe.classList.add('ativo');
-                if (vitrine) vitrine.style.display = 'none';
-                if (barraBusca) barraBusca.style.display = 'none';
-                if (barraCategorias) barraCategorias.style.display = 'none';
+            if (href && href !== '#' && !href.startsWith('#')) {
+                e.preventDefault();
+                abrirNoIframe(href);
             }
         });
     });
