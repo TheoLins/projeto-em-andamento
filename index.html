@@ -1,336 +1,186 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>São Pedro - Materiais para Construção</title>
-        <!-- 1. ADICIONE ESTA LINHA PARA OS ÍCONES APARECEREM -->
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+// ================= LÓGICA DO CARROSSEL DO TOPO =================
+let indiceAtual = 0;
+const slides = document.querySelectorAll('.slide-produto');
+let intervaloAutomatico;
 
-    <!-- BANNER TOPO COM VÍDEO, TÍTULO, CARROSSEL E WHATSAPP -->
-    <header class="banner-topo">
-        <!-- Título Animado da Loja -->
-        <h1 class="titulo-banner-animado">São Pedro Materiais Para Construção</h1>
+function mostrarSlide(index) {
+    if (slides.length === 0) return;
 
-        <!-- Carrossel de Ofertas em Primeiro Plano -->
-        <div class="carrossel-container">
-            
-            <!-- Slide 1 -->
-            <div class="slide-produto ativo">
-                <img src="img/bacia_caixa_acoplada_lorenzet_01.jpg" alt="Bacia Caixa Acoplada" class="foto-produto">
-                <div class="info-produto">
-                    <span class="etiqueta-oferta">OFERTA ESPECIAL</span>
-                    <h2>Bacia Caixa Acoplada One Branca Lorenzetti</h2>
-                    <p class="preco">R$ 499,90</p>
-                </div>
-            </div>
+    slides.forEach(slide => slide.classList.remove('ativo'));
 
-            <!-- Slide 2 -->
-            <div class="slide-produto">
-                <img src="img/bella_ducha_4t_220v_6800w.jpeg" alt="Bella Ducha 4T Lorenzetti" class="foto-produto">
-                <div class="info-produto">
-                    <span class="etiqueta-oferta">BANHO E AQUECIMENTO</span>
-                    <h2>Ducha 4T Bella Ducha 220V 6800W Lorenzetti</h2>
-                    <p class="preco">R$ 104,90</p>
-                </div>
-            </div>
+    if (index >= slides.length) {
+        indiceAtual = 0;
+    } else if (index < 0) {
+        indiceAtual = slides.length - 1;
+    } else {
+        indiceAtual = index;
+    }
 
-            <!-- Slide 3 -->
-            <div class="slide-produto">
-                <img src="img/carrinho_de_mao_tramontina_sinza.jpg" alt="Carrinho de Mão Tramontina" class="foto-produto">
-                <div class="info-produto">
-                    <span class="etiqueta-oferta">FERRAMENTAS</span>
-                    <h2>Carrinho de Mão Cinza Tramontina</h2>
-                    <p class="preco">R$ 499,90</p>
-                </div>
-            </div>
+    slides[indiceAtual].classList.add('ativo');
+}
 
-            <!-- Slide 4 -->
-            <div class="slide-produto">
-                <img src="img/carrinho_de_mao_vermelho.jpg" alt="Carrinho de Mão Vermelho" class="foto-produto">
-                <div class="info-produto">
-                    <span class="etiqueta-oferta">OBRA PESADA</span>
-                    <h2>Carrinho de Mão Vermelho Reforçado</h2>
-                    <p class="preco">R$ 149,90</p>
-                </div>
-            </div>
+function mudarSlide(direcao) {
+    mostrarSlide(indiceAtual + direcao);
+    reiniciarTempo();
+}
 
-            <!-- Slide 5 -->
-            <div class="slide-produto">
-                <img src="img/cimento_cp2_50kg_supremo.jpg" alt="Cimento CP2 50kg Supremo" class="foto-produto">
-                <div class="info-produto">
-                    <span class="etiqueta-oferta">OBRA CINZA</span>
-                    <h2>Cimento CP2 50kg Supremo</h2>
-                    <p class="preco">R$ 36,99</p>
-                </div>
-            </div>
-            <!-- Slide 6 -->
-            <div class="slide-produto">
-                <img src="img/cimento_cp2_50kg_votoram.jpg" alt="Cimento CP2 50kg Votoran" class="foto-produto">
-                <div class="info-produto">
-                    <span class="etiqueta-oferta">TODAS AS OBRAS</span>
-                    <h2>Cimento CP2 50kg Votoran</h2>
-                    <p class="preco">R$ 38,99</p>
-                </div>
-            </div>
+function iniciarCarrossel() {
+    intervaloAutomatico = setInterval(() => {
+        mostrarSlide(indiceAtual + 1);
+    }, 4000);
+}
 
-            <!-- Setas de Navegação -->
-            <button class="seta-carrossel anterior" onclick="mudarSlide(-1)">&#10094;</button>
-            <button class="seta-carrossel proximo" onclick="mudarSlide(1)">&#10095;</button>
-        </div>
+function reiniciarTempo() {
+    clearInterval(intervaloAutomatico);
+    iniciarCarrossel();
+}
 
-        <!-- ÁREA DE ORÇAMENTO E 4 CONTATOS WHATSAPP -->
-        <div class="whatsapp-banner-box">
-            <p class="whatsapp-chamada">Faça já seu orçamento! Fale com um de nossos vendedores!</p>
-            <div class="whatsapp-botoes">
-                <a href="https://wa.me/551532634170" target="_blank" class="btn-wpp">
-                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
-                    Loja 1 (Matriz)
-                </a>
-                <a href="https://wa.me/551533634636" target="_blank" class="btn-wpp">
-                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
-                    Loja 2
-                </a>
-                <a href="https://wa.me/551533632526" target="_blank" class="btn-wpp">
-                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
-                    Loja 3
-                </a>
-                <a href="https://wa.me/1532661054" target="_blank" class="btn-wpp">
-                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
-                    Loja 4
-                </a>
-            </div>
-        </div>
-    </header>
-<section class="categorias-flutuantes-container"></section>
-<!-- AQUI TERMINA O SEU BANNER DO TOPO (COM OS BOTÕES LOJA 1, LOJA 2...) -->
+// ================= LISTA E VITRINE DE PRODUTOS =================
+const listaProdutos = [
+    { nome: "DUCHA 4T BELLA DUCHA 220V 6800W BRANCA LORENZETTI", preco: 104.90, imagem: "img/bella_ducha_4t_220v_6800w.jpg" },
+    { nome: "CIMENTO CP2 50KG SUPREMO", preco: 36.99, imagem: "img/cimento_cp2_50kg_supremo.jpg" },
+    { nome: "CIMENTO CP2 50 KG VOTORAN", preco: 38.99, imagem: "img/cimento_cp2_50kg_votoram.jpg" },
+    { nome: "CARRINHO DE MAO CINZA TRAMONTINA", preco: 499.90, imagem: "img/carrinho_de_mao_tramontina_sinza.jpg" },
+    { nome: "CARRINHO DE MAO VERMELHO", preco: 149.90, imagem: "img/carrinho_de_mao_vermelho.jpg" },
+    { nome: "ABAFADOR RUIDOS CONCHA SPA-3 DELTAPLUS", preco: 36.90, imagem: "img/abafador_01.jpg" },
+    { nome: "ABAJUR LUZ NOTURNA GOLFINHO 220V***", preco: 13.00, imagem: "img/abajur_01.JPG" },
+    { nome: "ABRACADEIRA ACO LAMPADA FLUORESCENTE 20/40W", preco: 2.40, imagem: "img/abracadeira_01.jpg" },
+    { nome: "ABRACADEIRA ANTENA INCA", preco: 5.99, imagem: "img/abracadeira_02.jpg" },
+    { nome: "ABRACADEIRA CINTA PERFURADA ACO 10MT", preco: 34.00, imagem: "img/abracadeira_03.jpg" },
+    { nome: "ABRACADEIRA ENCAIXE TUBO PVC SOLDA 25MM TIGRE", preco: 15.90, imagem: "img/abracadeira_04.jpg" },
+    { nome: "ABRACADEIRA NYLON 2,5X100MM PCT BRANCA FERJA", preco: 8.80, imagem: "img/abracadeira_05.JPG" },
+    { nome: "ALFANGE ESTREITO 22 S/C", preco: 44.15, imagem: "img/alffange_01.JPG" },
+    { nome: "ALICATE BOMBA DAGUA 10 TRAMONTINA", preco: 84.90, imagem: "img/alicate_bomba_dagua_10_tramontina.jpg" },
+    { nome: "TUBO SOLDAVEL 110MM 4 POL 6MT TIGRE", preco: 84.90, imagem: "img/tubosoldavel110mm6mtstigre.jpg" },
+    { nome: "TUBO SOLDAVEL 25MM 6 METROS KRONA", preco: 31.90, imagem: "img/tubosoldavel_25mm_6_metros_krona.jpg" },
+    { nome: "TUBO ESGOTO 100 MM KRONA", preco: 141.90, imagem: "img/tubo_esgoto_100_mm_krona.jpg" },
+    { nome: "ASSENTO SANITARIO ALMOFADADO EMBORRACHADO BRANCO ASTRA", preco: 114.90, imagem: "img/assento_almofadado_astra_01.jpg" },
+    { nome: "BACIA CAIXA ACOPLADA ONE BRANCA LORENZETTI", preco: 499.90, imagem: "img/bacia_caixa_acoplada_lorenzet_01.JPG" },
+    { nome: "DISCO CORTE ACO 4 POL REMAX", preco: 3.99, imagem: "img/disco_corte_aco_4_pol_remax.jpg" }
+];
 
-<!-- ===================================================================== -->
-<!-- COLE OS ÍCONES AQUI (ACIMA DA BARRA DE MENUS)                          -->
-<!-- ===================================================================== -->
-<section class="categorias-flutuantes-container">
-    <div class="categorias-track">
+const productsGrid = document.getElementById('productsGrid');
+const searchInput = document.getElementById('searchInput');
+
+if (productsGrid) {
+    productsGrid.style.display = 'grid';
+    productsGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(200px, 1fr))';
+    productsGrid.style.gap = '20px';
+    productsGrid.style.padding = '20px';
+    productsGrid.style.fontFamily = 'Arial, sans-serif';
+}
+
+function renderGrid(produtos) {
+    if (!productsGrid) return;
+    productsGrid.innerHTML = '';
+    
+    if (produtos.length === 0) {
+        productsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color: #888;">Nenhum produto encontrado.</div>`;
+        return;
+    }
+
+    produtos.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.style.border = '1px solid #e0e0e0';
+        card.style.borderRadius = '8px';
+        card.style.padding = '16px';
+        card.style.backgroundColor = '#ffffff';
+        card.style.position = 'relative';
+        card.style.display = 'flex';
+        card.style.flexDirection = 'column';
+        card.style.justifyContent = 'space-between';
+        card.style.boxShadow = '0 2px 4px rgba(0,0,0,0.02)';
         
-        <a href="#quarto-casal" class="categoria-card" data-categoria="quarto-casal">
-            <div class="icone-box">
-                <img src="img/icone_churrasqueira.jpg" alt="Churrasqueiras e Grelhas">    
-            <i class="fa-solid fa-bed"></i></div>
-            <span>Churrasqueiras e Grelhas</span>
-        </a>
-
-        <a href="#alicerce" class="categoria-card" data-categoria="alicerce">
-            <div class="icone-box">
-                <img src="img/icone_tintas_cia.jpg" alt="Churrasqueiras e Grelhas">        
-            <i class="fa-solid fa-trowel-bricks"></i></div>
-            <span>Tintas & Cia</span>
-        </a>
-
-        <a href="#laje" class="categoria-card" data-categoria="laje">
-            <div class="icone-box">
-                <img src="img/icone_para_sua_laje.jpg" alt="Para Sua Laje">
-            <i class="fa-solid fa-layer-group"></i></div>
-            <span>Para Sua Laje</span>
-        </a>
-
-        <a href="#sala" class="categoria-card" data-categoria="sala">
-            <div class="icone-box">
-                <img src="img/icone_produtos_piscina.jpg" alt="Produtos para Piscina">
-            <i class="fa-solid fa-couch"></i>
+        card.innerHTML = `
+            <span style="position: absolute; top: 12px; right: 12px; background-color: #0c1b9e; color: white; font-size: 10px; font-weight: bold; padding: 3px 6px; border-radius: 4px; text-transform: uppercase;">Preços podem variar</span>
+            <div style="width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; margin-top: 15px;">
+                <img src="${item.imagem}" alt="${item.nome}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
             </div>
-            <span>Produtos para Piscina</span>
-        </a>
-
-        <a href="#quarto-filha" class="categoria-card" data-categoria="quarto-filha">
-            <div class="icone-box">
-                <img src="img/icone_terra_cia.jpg" alt="Terra & Cia">
-            <i class="fa-solid fa-child-dress"></i>
+            <h3 style="font-size: 13px; color: #333; font-weight: 500; margin: 0 0 6px 0; min-height: 36px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                ${item.nome}
+            </h3>
+            <span style="font-size: 11px; color: #888; display: block; margin-bottom: 6px;">Cód. 9100${100 + index}</span>
+            <div style="display: flex; align-items: center; gap: 2px; margin-bottom: 15px;">
+                <span style="color: #ff9800; font-size: 14px;">★★★★★</span>
+                <span style="font-size: 11px; color: #666; margin-left: 4px;">(5)</span>
             </div>
-            <span>Terra & Cia</span>
-        </a>
-
-        <a href="#quarto-filho" class="categoria-card" data-categoria="quarto-filho">
-            <div class="icone-box">
-                <img src="img/icone_pias_gabinetes.jpg" alt="Pias e Gabinetes">
-            <i class="fa-solid fa-child"></i>
+            <div>
+                <div style="font-size: 18px; font-weight: bold; color: #222;">
+                    R$ ${item.preco.toFixed(2).replace('.', ',')} <span style="font-size: 12px; font-weight: normal; color: #555;">cada</span>
+                </div>
             </div>
-            <span>Pias e Gabinetes</span>
-        </a>
+        `;
+        productsGrid.appendChild(card);
+    });
+}
 
-        <a href="#banheiro" class="categoria-card" data-categoria="banheiro">
-            <div class="icone-box">
-                <img src="img/icone_banheiro_cia.jpg" alt="Banheiro & Cia">
-            <i class="fa-solid fa-shower"></i>
-            </div>
-            <span>Banheiro & Cia</span>
-        </a>
+if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+        document.querySelectorAll('.categoria-card').forEach(c => c.classList.remove('ativo'));
 
-        <a href="#telhado" class="categoria-card" data-categoria="telhado">
-            <div class="icone-box">
-                <img src="img/icone_epis.jpg" alt="EPIs">
-            <i class="fa-solid fa-house-chimney"></i>
-            </div>
-            <span>EPIs</span>
-        </a>
+        const term = e.target.value.toLowerCase();
+        const filtered = listaProdutos.filter(item => 
+            item.nome.toLowerCase().includes(term)
+        );
+        renderGrid(filtered);
+    });
+}
 
-        <a href="#encanamento" class="categoria-card" data-categoria="encanamento">
-            <div class="icone-box">
-                <img src="img/icone_adesivos_selantes.jpg" alt="Adesivos e Selantes">
-            <i class="fa-solid fa-faucet-drip"></i>
-            </div>
-            <span>Adesivos e Selantes</span>
-        </a>
+// ================= INICIALIZAÇÃO E CONTROLE DO IFRAME =================
+document.addEventListener('DOMContentLoaded', () => {
+    iniciarCarrossel();
+    renderGrid(listaProdutos);
 
-        <a href="#eletrica" class="categoria-card" data-categoria="eletrica">
-            <div class="icone-box">
-                <img src="img/icone_eletrica_iluminacao.jpg" alt="Elétrica, Iluminação & Cia">
-            <i class="fa-solid fa-bolt"></i>
-            </div>
-            <span>Elétrica, Iluminação & Cia</span>
-        </a>
+    const iframe = document.getElementById('conteudoFrame');
+    const vitrine = document.getElementById('productsGrid');
+    const barraBusca = document.querySelector('.barra-busca-container');
+    const barraCategorias = document.querySelector('.categorias-flutuantes-container');
 
-    </div>
-</section>
+    // Função única para abrir qualquer página no iframe e esconder a vitrine inicial
+    function abrirNoIframe(url) {
+        if (iframe) {
+            iframe.src = url;
+            iframe.classList.add('ativo');
+            iframe.style.display = 'block';
+        }
+        if (vitrine) vitrine.style.display = 'none';
+        if (barraBusca) barraBusca.style.display = 'none';
+        if (barraCategorias) barraCategorias.style.display = 'none';
+    }
 
-<!-- AQUI COMEÇA A SUA BARRA DE MENUS ESCURA (Fundação, Supraestrutura...) -->
-<!-- MENU PRINCIPAL -->
-    <nav class="navbar-construcao">
-        <ul class="menu-principal">
-           <li class="menu-item">
-    <a href="javascript:void(0);" class="menu-link">Fundação ▾</a>
-    <ul class="submenu">
-                    <li><a href="pages/areia_pedra_brita/areia_pedra_pedrisco.html" target="conteudo-frame">Areia, Pedra e Brita</a></li>
-                    <li><a href="pages/cimentos_argamassas/cimentos_argamassas.html" target="conteudo-frame">Cimentos e Argamassas</a></li>
-                    <li><a href="pages/ferragens/ferragens.html" target="conteudo-frame">Ferro, Vergalhões e Malhas</a></li>
-                    <li><a href="pages/madeiras/madeiras.html" target="conteudo-frame">Madeiras</a></li>
-                    <li><a href="pages/arames_pregos/arames_pregos.html" target="conteudo-frame">Arames,pregos e parafusos</a></li>
-                </ul>
-            </li>
-            <li class="menu-item">
-    <a href="javascript:void(0);" class="menu-link">Supraestrutura ▾</a>
-    <ul class="submenu">
-                    <li><a href="pages/colunas_vigas_prontas/colunas_vigas.html" target="conteudo-frame">Colunas e Vigas Prontas</a></li>
-                    <li><a href="pages/trelicas/trelicas.html" target="conteudo-frame">Treliças</a></li>
-                    <li><a href="pages/aditivos/aditivos.html" target="conteudo-frame">Aditivos para Concreto</a></li>
-                </ul>
-            </li>
-            <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link">Fechamento ▾</a>
-                <ul class="submenu">
-                    <li><a href="pages/fechamento/blocos_de_concreto.html" target="conteudo-frame">Blocos de Concreto</a></li>
-                    <li><a href="pages/fechamento/tijolos_ceramicos.html" target="conteudo-frame">Tijolos Cerâmicos e Baianos</a></li>
-                    <li><a href="pages/fechamento/forro_pvc.html" target="conteudo-frame">Forro PVC</a></li>
-                    <li><a href="pages/fechamento/telhas_eternit.html" target="conteudo-frame">Telhas Eternith</a></li>
-                    <li><a href="pages/fechamento/portas.html" target="conteudo-frame">Portas e Fechaduras</a></li>
-                </ul>
-            </li>
-            <!-- 4. TUBOS & CIA -->
-            <li class="menu-item">
-                <a href="pages/tubos_cia.html" target="conteudo-frame" class="menu-link">Tubos &amp; Cia &#9662;</a>
-                <ul class="submenu">
-                    
-<!-- ITEM COM SUBMENU NO QUADRO LARANJA À DIREITA -->
-<li class="submenu-item-lateral">
-    <a href="javascript:void(0);">Tubos PVC Esgoto ▸</a>
-    <ul class="submenu-lateral">
-        <li><a href="pages/tubos/esgoto/tigre.html" target="conteudo-frame">Tigre</a></li>
-        <li><a href="pages/tubos/esgoto/krona.html" target="conteudo-frame">Krona</a></li>
-    </ul>
-</li>
+    // 1. Controle dos ÍCONES FLUTUANTES
+    const cardsCategoria = document.querySelectorAll('.categoria-card');
+    cardsCategoria.forEach(card => {
+        card.setAttribute('target', 'conteudo-frame');
 
-<li class="submenu-item-lateral">
-    <a href="javascript:void(0);">Tubos de PVC Água ▸</a>
-    <ul class="submenu-lateral">
-        <li><a href="pages/tubos/agua/tigre.html" target="conteudo-frame">Tigre</a></li>
-        <li><a href="pages/tubos/agua/krona.html" target="conteudo-frame">Krona</a></li>
-    </ul>
-</li>
+        card.addEventListener('click', (event) => {
+            const href = card.getAttribute('href');
 
-<li class="submenu-item-lateral">
-    <a href="javascript:void(0);">Conexões para Esgoto ▸</a>
-    <ul class="submenu-lateral">
-                    <li><a href="pages/conexoes_esgoto/tigre.html" target="conteudo-frame">Tigre</a></li>
-                    <li><a href="pages/conexoes_esgoto/krona.html" target="conteudo-frame">Krona</a></li>
-       </ul>
-</li>                 
+            // Se o ícone tiver uma página real (ex: pages/churrasqueiras_grelhas/...)
+            if (href && href !== '#' && !href.startsWith('#')) {
+                event.preventDefault(); // Evita abrir fora do iframe
+                cardsCategoria.forEach(c => c.classList.remove('ativo'));
+                card.classList.add('ativo');
+                abrirNoIframe(href);
+            } else {
+                // Caso o ícone ainda esteja com "#", apenas evita o salto da tela
+                event.preventDefault();
+            }
+        });
+    });
 
-<li class="submenu-item-lateral">
-    <a href="javascript:void(0);">Conexões para Água ▸</a>
-    <ul class="submenu-lateral">
-                    <li><a href="pages/conexoes_agua/tigre.html" target="conteudo-frame">Tigre</a></li>
-                    <li><a href="pages/conexoes_agua/krona.html" target="conteudo-frame">Krona</a></li>
-       </ul>
-</li>
+    // 2. Controle dos LINKS DO MENU LATERAL
+    const linksMenu = document.querySelectorAll('.submenu a, .submenu-lateral a');
+    linksMenu.forEach(link => {
+        link.setAttribute('target', 'conteudo-frame');
 
-                    <li><a href="pages/fitas_veda_rosca_reparos.html" target="conteudo-frame">Fitas Veda Rosca e Reparos</a></li>
-                    <li><a href="pages/caixas_sifonadas_ralos.html" target="conteudo-frame">Caixas Sifonadas e Ralos</a></li>
-                    <li><a href="pages/caixas_gordura_inspecao.html" target="conteudo-frame">Caixas de Gordura e Inspeção</a></li>
-                    <li><a href="pages/registros_torneiras_valvulas.html" target="conteudo-frame">Registros, Torneiras, Válvulas, Flanges, União, Caixas Dágua</a></li>
-                    <li><a href="pages/anéis_vedacao_adesivos.html" target="conteudo-frame">Anéis de Vedação e Adesivos</a></li>
-                 </ul>
-            </li>
-            <li class="menu-item">
-    <a href="javascript:void(0);" class="menu-link">Impermeabilizantes ▾</a>
-    <ul class="submenu">
-                    <li><a href="pages/impermeabilizantes/mantas_asfalticas_liquidas.html" target="conteudo-frame">Mantas Asfálticas e Líquidas</a></li>
-                    <li><a href="pages/impermeabilizantes/impermeabilizantes_fundacao.html" target="conteudo-frame">Impermeabilizantes para Fundação</a></li>
-                    <li><a href="pages/impermeabilizantes/fitas_multiuso_vedatudo.html" target="conteudo-frame">Fitas Multiuso Vedatudo</a></li>
-                    <li><a href="pages/impermeabilizantes/aditivos_impermeabilizantes.html" target="conteudo-frame">Aditivos Impermeabilizantes</a></li>
-                </ul>
-            </li>
-            <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link">Revestimentos Brutos ▾</a>
-            <ul class="submenu">
-                    <li><a href="pages/revestimentos_brutos/cal_hidratada_virgem.html" target="conteudo-frame">Cal Hidratada e Virgem</a></li>
-                    <li><a href="pages/revestimentos_brutos/massa_pronta.html" target="conteudo-frame">Massa Pronta (Chapisco/Reboco)</a></li>
-                    <li><a href="pages/revestimentos_brutos/telas_fachada.html" target="conteudo-frame">Telas para Fachada</a></li>
-                    <li><a href="pages/revestimentos_brutos/cantoneiras_protecao.html" target="conteudo-frame">Cantoneiras de Proteção</a></li>
-                </ul>
-            </li>
-            <li class="menu-item">
-            <a href="javascript:void(0);" class="menu-link">Acabamentos para Pisos ▾</a>
-                <ul class="submenu">
-                    <li><a href="pages/acabamentos_para_pisos/argamassas_ac1_ac2_ac3.html" target="conteudo-frame">Argamassas (AC1, AC2, AC3)</a></li>
-                    <li><a href="pages/acabamentos_para_pisos/rejuntes_espaçadores.html" target="conteudo-frame">Rejuntes e Espaçadores</a></li>
-                    <li><a href="pages/acabamentos_para_pisos/cantoneiras.html" target="conteudo-frame">Cantoneiras</a></li>
-                </ul>
-            </li>
-            <li class="menu-item">
-                <a href="javascript:void(0);" class="menu-link">Ferramentas ▾</a>
-                <ul class="submenu">
-                    <li><a href="pages/ferramentas/manuais.html" target="conteudo-frame">Manuais</a></li>
-                    <li><a href="pages/ferramentas/elétricas.html" target="conteudo-frame">Elétricas</a></li>            
-                </ul>
-            </li>
-        </ul>
-    </nav>
-<!-- FIM DO MENU -->
-
-<!-- BARRA DE PESQUISA E VITRINE DO CATÁLOGO -->
-    <main>
-        <div style="padding: 20px 20px 0 20px; max-width: 600px; margin: 0 auto;">
-            <input type="text" id="searchInput" placeholder="Buscar produtos (ex: cimento, tubo, ducha)..." style="width: 100%; padding: 12px 16px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px;">
-        </div>
-        <div id="productsGrid"></div>
-    </main>
-<main class="conteudo-principal">
-    <div class="barra-busca-container">
-        <input type="text" id="searchInput" placeholder="Buscar produtos (ex: cimento, tubo, ducha)...">
-    </div>
-
-    <!-- Iframe onde os links do menu vão abrir -->
-<iframe 
-    name="conteudo-frame"
-    id="conteudoFrame" 
-    class="iframe-conteudo" 
-    style="width: 100%; height: 100vh; border: none; display: block;">
-</iframe>
-    <!-- Sua vitrine atual -->
-    <div id="productsGrid"></div>
-</main>
-    <!-- Arquivo JavaScript Unificado -->
-    <script src="script.js"></script>
-</body>
-</html>
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            
+            if (href && href !== '#' && !href.startsWith('#')) {
+                e.preventDefault();
+                abrirNoIframe(href);
+            }
+        });
+    });
+});
