@@ -1,0 +1,203 @@
+:root {
+    --cor-primaria: #004aad;
+    --cor-secundaria: #ff6b00;
+    --cor-fundo: #f4f6f9;
+    --cor-texto: #222b35;
+    --cor-texto-claro: #5c6873;
+    --branco: #ffffff;
+    --borda: #e1e8ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Cabeçalho */
+.header {
+    background: linear-gradient(135deg, var(--cor-primaria), #002966);
+    color: var(--branco);
+    padding: 45px 0;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 3.4rem;
+    margin-bottom: 3px;
+    letter-spacing: 0.5px;
+}
+
+.header p {
+    font-size: 1.05rem;
+    opacity: 0.9;
+}
+
+/* Barra de Filtros */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.filtro-btn {
+    background-color: var(--branco);
+    color: var(--cor-texto);
+    border: 1px solid var(--borda);
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filtro-btn:hover,
+.filtro-btn.ativo {
+    background-color: var(--cor-primaria);
+    color: var(--branco);
+    border-color: var(--cor-primaria);
+}
+
+/* Grid Responsivo para 10+ produtos */
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 24px;
+    padding-bottom: 60px;
+}
+
+/* Card do Produto */
+.card {
+    background-color: var(--branco);
+    border-radius: 10px;
+    border: 1px solid var(--borda);
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Selo de Destaque */
+.card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: var(--cor-secundaria);
+    color: var(--branco);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+/* Imagem */
+.card-img {
+    width: 100%;
+    height: 200px;
+    background-color: #eef2f5;
+    overflow: hidden;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-img img {
+    transform: scale(1.04);
+}
+
+/* Corpo do Card */
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.categoria {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+}
+
+.card-body h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: var(--cor-texto);
+}
+
+.descricao {
+    font-size: 0.88rem;
+    color: var(--cor-texto-claro);
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+/* Embalagens */
+.tamanhos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.tamanhos span {
+    background-color: #f0f4f8;
+    color: var(--cor-primaria);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid #d9e2ec;
+}
+
+/* Botão */
+.btn {
+    display: block;
+    text-align: center;
+    background-color: var(--cor-primaria);
+    color: var(--branco);
+    text-decoration: none;
+    padding: 11px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--cor-secundaria);
+}
