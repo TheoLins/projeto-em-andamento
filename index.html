@@ -327,11 +327,25 @@
     id="conteudoFrame" 
     class="iframe-conteudo" 
     style="width: 100%; height: 100vh; border: none; display: block;">
+    
 </iframe>
     <!-- Sua vitrine atual -->
     <div id="productsGrid"></div>
 </main>
     <!-- Arquivo JavaScript Unificado -->
     <script src="script.js"></script>
+    
+<script>
+  const iframe = document.querySelector('.iframe-conteudo');
+  if (iframe) {
+    iframe.onload = function() {
+      try {
+        iframe.style.height = iframe.contentWindow.document.body.scrollHeight + 40 + 'px';
+      } catch (e) {
+        iframe.style.height = '2000px';
+      }
+    };
+  }
+</script>
 </body>
 </html>
