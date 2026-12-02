@@ -277,19 +277,20 @@ body {
     background-color: #fffaf5;
 }
 
-.icone-box {
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    border-radius: 50%;
-    background-color: #1e293b;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    transition: background-color 0.2s ease;
+/* Garante que o link não quebre o alinhamento do cartão */
+a.categoria-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex; /* Mantém o layout original do card */
 }
+
+/* Trava o tamanho da imagem dentro do círculo azul escuro */
+.icone-box img {
+    width: 24px;  /* Ajuste esse valor se achar necessário */
+    height: 24px;
+    object-fit: contain;
+}
+
 
 .categoria-card:hover .icone-box,
 .categoria-card.ativo .icone-box {
@@ -587,18 +588,17 @@ main {
 }
 
 .iframe-conteudo {
-display: none;
-width: 100% !important;
-min-width: 100%;
-height: 100vh;
-border: none !important;
-background-color: transparent;
-margin-top: 0;
-overflow: hidden;
+  display: none;
+  width: 100%;
+  min-height: 85vh;
+  border: none;
+  overflow: hidden;
 }
+
 .iframe-conteudo.ativo {
-display: block !important;
+  display: block;
 }
+
 /* ================= RESPONSIVIDADE PARA CELULARES E TABLETS ================= */
 @media (max-width: 992px) {
 .banner-topo {
