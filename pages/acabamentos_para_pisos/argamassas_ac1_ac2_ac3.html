@@ -1,25 +1,333 @@
-<html>
-    <head>
-        <title>Argamassas (AC1, AC2, AC3)</title>
-    </head>
-    <body>
-        <h1>Argamassas (AC1, AC2, AC3)</h1>
-        <div style="text-align: center; margin-top: 50px;">
-  <img 
-    src="https://flaticon.com" 
-    alt="" 
-    width="150"
-  >
-  <h2>Em Construção</h2>
-  <div style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif;">
-  
-  <!-- Ícone de Chave Inglesa e Martelo em SVG (Carrega sempre, sem depender de links) -->
-  <svg width="110" height="110" viewBox="0 0 24 24" fill="#f37021" xmlns="http://w3.org">
-    <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
-  </svg>
-  <p style="color: #666;">Estamos cadastrando os produtos desta categoria. Volte em breve!</p>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Argamassas Colantes AC-I, AC-II, AC-III e Branca - Catálogo</title>
+    <!-- Se este arquivo estiver dentro de uma subpasta (ex: pages/), use ../style.css -->
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* ================= GUIA TÉCNICO - ARGAMASSAS COLANTES (ESTILO INTERNO PADRÃO) ================= */
+        .guia-argamassas-container {
+            width: 100%;
+            grid-column: 1 / -1;
+            margin-top: 48px;
+            padding: 28px 24px;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #0c1b9e;
+            box-shadow: 0 2px 10px rgba(12, 27, 158, 0.04);
+        }
 
-</div>
-</div>
-   </body>
+        .guia-arg-header {
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .guia-arg-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+        }
+
+        .guia-arg-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0c1b9e;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .guia-arg-header p {
+            font-size: 14px;
+            color: #475569;
+            max-width: 840px;
+        }
+
+        .guia-arg-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .guia-arg-card {
+            flex: 1 1 250px;
+            min-width: 250px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #0c1b9e;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .guia-arg-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 30px rgba(12, 27, 158, 0.10);
+            border-color: #93c5fd;
+        }
+
+        .guia-arg-topo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .guia-arg-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+        }
+
+        .guia-arg-topo h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        .guia-arg-sub {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #16a34a;
+            margin-top: 2px;
+        }
+
+        .guia-arg-destaque {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            background-color: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            border-left: 3px solid #16a34a;
+        }
+
+        .guia-arg-lista {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .guia-arg-lista li {
+            position: relative;
+            padding-left: 16px;
+            font-size: 12.5px;
+            color: #64748b;
+            line-height: 1.45;
+        }
+
+        .guia-arg-lista li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #16a34a;
+        }
+
+        .guia-arg-lista li strong {
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .guia-argamassas-container {
+                padding: 18px 14px;
+            }
+            .guia-arg-header h2 {
+                font-size: 20px;
+            }
+            .guia-arg-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO DA CATEGORIA -->
+    <header class="cabecalho-categoria">
+        <h1>Argamassas Colantes (AC-I, AC-II, AC-III e Branca)</h1>
+        <p>Linha completa de argamassas colantes industrializadas (norma ABNT NBR 14081) em sacos de 20 kg para assentamento de cerâmicas, porcelanatos, pastilhas, pedras naturais, piscinas e fachadas em ambientes internos e externos.</p>
+    </header>
+
+    <!-- SEÇÃO 1: PRODUTOS (AC-I, AC-II, AC-III E AC-III BRANCA) -->
+    <h2 class="subtitulo-secao">Argamassas Colantes Cinza e Branca (Saco 20 kg)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">AC-I • Saco 20 kg</span>
+            <div class="produto-img-box">
+                <img src="imagens/argamassa-ac1-cinza-20kg.png" alt="Argamassa Colante AC-I Cinza 20 kg">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ARG-AC1-20KG</span>
+                <h3 class="produto-titulo">Argamassa Colante AC-I Cinza 20 kg</h3>
+                <p class="produto-descricao">Indicada para assentamento de revestimentos cerâmicos (azulejos e pisos) em ambientes internos secos ou úmidos, como salas, quartos, cozinhas e banheiros.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 15,90 / sc</span>
+                    <span class="produto-parcelamento">Uso Interno • Cerâmicas até 60x60 cm</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Argamassa Colante AC-I Cinza 20 kg" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">AC-II • Saco 20 kg</span>
+            <div class="produto-img-box">
+                <img src="imagens/argamassa-ac2-cinza-20kg.png" alt="Argamassa Colante AC-II Cinza 20 kg">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ARG-AC2-20KG</span>
+                <h3 class="produto-titulo">Argamassa Colante AC-II Cinza 20 kg</h3>
+                <p class="produto-descricao">Alta aderência e flexibilidade para áreas internas e externas sujeitas a sol, chuva e umidade, como varandas, garagens, calçadas e pisos comerciais.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 23,90 / sc</span>
+                    <span class="produto-parcelamento">Interno e Externo • Cerâmicas e Porcelanatos Internos</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Argamassa Colante AC-II Cinza 20 kg" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">AC-III • Saco 20 kg</span>
+            <div class="produto-img-box">
+                <img src="imagens/argamassa-ac3-cinza-20kg.png" alt="Argamassa Colante AC-III Cinza 20 kg">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ARG-AC3-20KG</span>
+                <h3 class="produto-titulo">Argamassa Colante AC-III Cinza 20 kg</h3>
+                <p class="produto-descricao">Máxima aderência e flexibilidade estrutural. Ideal para porcelanatos de grandes formatos, piscinas, saunas, fachadas e sobreposição (piso sobre piso).</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 36,90 / sc</span>
+                    <span class="produto-parcelamento">Uso Severo • Porcelanatos, Piscinas e Fachadas</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Argamassa Colante AC-III Cinza 20 kg" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">AC-III Branca • 20 kg</span>
+            <div class="produto-img-box">
+                <img src="imagens/argamassa-ac3-branca-20kg.png" alt="Argamassa Colante AC-III Branca 20 kg">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ARG-AC3B-20KG</span>
+                <h3 class="produto-titulo">Argamassa Colante AC-III Branca 20 kg</h3>
+                <p class="produto-descricao">Formulada com cimento branco para evitar manchas no verso de mármores, granitos claros, pastilhas de vidro/porcelana e porcelanatos claros em piscinas e fachadas.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 44,90 / sc</span>
+                    <span class="produto-parcelamento">Não mancha peças claras • Pastilhas e Mármores</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Argamassa Colante AC-III Branca 20 kg" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+    </section>
+        <!-- APLICAÇÕES & ESPECIFICAÇÕES TÉCNICAS -->
+    <section class="guia-argamassas-container">
+        <div class="guia-arg-header">
+            <span class="guia-arg-badge">Aplicações & Especificações Técnicas</span>
+            <h2>Qual Argamassa Escolher? AC-I, AC-II, AC-III e Branca</h2>
+            <p>Confira a diferença técnica entre cada classificação da norma ABNT NBR 14081, o rendimento médio por m² e as regras de dupla colagem para evitar peças soltas ou ocas.</p>
+        </div>
+
+        <div class="guia-arg-grid">
+            <!-- CARD 01 -->
+            <article class="guia-arg-card">
+                <div class="guia-arg-topo">
+                    <span class="guia-arg-num">01</span>
+                    <div>
+                        <h3>Argamassas AC-I e AC-II</h3>
+                        <span class="guia-arg-sub">Uso Interno x Áreas Externas</span>
+                    </div>
+                </div>
+                <p class="guia-arg-destaque">A principal diferença está na resistência à umidade e à variação de temperatura (sol e chuva):</p>
+                <ul class="guia-arg-lista">
+                    <li><strong>AC-I (Uso Exclusivo Interno):</strong> Indicada apenas para revestimentos cerâmicos comuns (absorção acima de 3%) em pisos e paredes internas de quartos, salas, cozinhas e banheiros.</li>
+                    <li><strong>AC-II (Interno e Externo):</strong> Suporta chuva, sol e umidade. Recomendada para varandas, garagens, fachadas térreas, lajes e porcelanatos em áreas internas.</li>
+                </ul>
+            </article>
+
+            <!-- CARD 02 -->
+            <article class="guia-arg-card">
+                <div class="guia-arg-topo">
+                    <span class="guia-arg-num">02</span>
+                    <div>
+                        <h3>AC-III e AC-III Branca</h3>
+                        <span class="guia-arg-sub">Alta aderência e peças claras</span>
+                    </div>
+                </div>
+                <p class="guia-arg-destaque">Classificação de maior desempenho mecânico e flexibilidade do mercado:</p>
+                <ul class="guia-arg-lista">
+                    <li><strong>AC-III Cinza:</strong> Obrigatória para porcelanatos em áreas externas, grandes formatos (acima de 80x80 cm), piscinas, saunas, churrasqueiras, fachadas altas e assentamento <strong>piso sobre piso</strong>.</li>
+                    <li><strong>AC-III Branca:</strong> Possui a mesma superaderência da AC-III, porém feita com cimento branco para <strong>não manchar</strong> mármores claros, pedras naturais, pastilhas de vidro e porcelanatos claros.</li>
+                </ul>
+            </article>
+
+            <!-- CARD 03 -->
+            <article class="guia-arg-card">
+                <div class="guia-arg-topo">
+                    <span class="guia-arg-num">03</span>
+                    <div>
+                        <h3>Consumo Médio e Desempenadeira</h3>
+                        <span class="guia-arg-sub">Rendimento por saco de 20 kg</span>
+                    </div>
+                </div>
+                <p class="guia-arg-destaque">O consumo varia conforme o tamanho da peça e a técnica de aplicação (simples ou dupla colagem):</p>
+                <ul class="guia-arg-lista">
+                    <li><strong>Colagem Simples (peças até 30x30 cm):</strong> Aproximadamente <strong>4 a 5 kg/m²</strong> (um saco de 20 kg rende cerca de 4 a 5 m²).</li>
+                    <li><strong>Dupla Colagem (peças maiores que 30x30 cm):</strong> Aproximadamente <strong>7 a 9 kg/m²</strong> (aplica-se argamassa no contrapiso e no verso da peça — rendimento de 2,2 a 2,8 m² por saco).</li>
+                    <li><strong>Norma Técnica:</strong> Todas seguem a <strong>ABNT NBR 14081</strong> (aderência ≥ 0,5 MPa na AC-I/AC-II e ≥ 1,0 MPa na AC-III).</li>
+                </ul>
+            </article>
+
+            <!-- CARD 04 -->
+            <article class="guia-arg-card">
+                <div class="guia-arg-topo">
+                    <span class="guia-arg-num">04</span>
+                    <div>
+                        <h3>Preparo, Uso e Rejuntamento</h3>
+                        <span class="guia-arg-sub">Boas práticas na obra</span>
+                    </div>
+                </div>
+                <p class="guia-arg-destaque">Nunca adicione cimento, areia ou água depois que a argamassa começar a endurecer:</p>
+                <ul class="guia-arg-lista">
+                    <li><strong>Mistura e descanso:</strong> Misture o saco de 20 kg com cerca de <strong>4,0 a 4,4 litros de água limpa</strong>, aguarde <strong>15 minutos</strong> de descanso e misture novamente antes de aplicar.</li>
+                    <li><strong>Tempo de uso (Pot-life):</strong> Utilize a massa preparada em até <strong>2 horas e 30 minutos</strong>.</li>
+                    <li><strong>Liberação para tráfego:</strong> Aguarde <strong>72 horas</strong> para rejuntar e liberar tráfego leve (e 7 dias para encher piscinas).</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+    <script src="../../ajusta-iframe.js"></script>
+</body>
 </html>
