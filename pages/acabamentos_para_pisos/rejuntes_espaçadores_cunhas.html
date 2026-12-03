@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rejuntes, Cruzetas e Espaçadores Niveladores - Catálogo</title>
+    <!-- Se este arquivo estiver dentro de uma subpasta (ex: pages/), use ../style.css -->
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* ================= GUIA TÉCNICO - REJUNTES E ESPAÇADORES (ESTILO INTERNO PADRÃO) ================= */
+        .guia-rejuntes-container {
+            width: 100%;
+            grid-column: 1 / -1;
+            margin-top: 48px;
+            padding: 28px 24px;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #0c1b9e;
+            box-shadow: 0 2px 10px rgba(12, 27, 158, 0.04);
+        }
+
+        .guia-rej-header {
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .guia-rej-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+        }
+
+        .guia-rej-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0c1b9e;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .guia-rej-header p {
+            font-size: 14px;
+            color: #475569;
+            max-width: 840px;
+        }
+
+        .guia-rej-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .guia-rej-card {
+            flex: 1 1 260px;
+            min-width: 260px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #0c1b9e;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .guia-rej-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 30px rgba(12, 27, 158, 0.10);
+            border-color: #93c5fd;
+        }
+
+        .guia-rej-topo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .guia-rej-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+        }
+
+        .guia-rej-topo h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        .guia-rej-sub {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #16a34a;
+            margin-top: 2px;
+        }
+
+        .guia-rej-destaque {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            background-color: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            border-left: 3px solid #16a34a;
+        }
+
+        .guia-rej-lista {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .guia-rej-lista li {
+            position: relative;
+            padding-left: 16px;
+            font-size: 12.5px;
+            color: #64748b;
+            line-height: 1.45;
+        }
+
+        .guia-rej-lista li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #16a34a;
+        }
+
+        .guia-rej-lista li strong {
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .guia-rejuntes-container {
+                padding: 18px 14px;
+            }
+            .guia-rej-header h2 {
+                font-size: 20px;
+            }
+            .guia-rej-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO DA CATEGORIA -->
+    <header class="cabecalho-categoria">
+        <h1>Rejuntes, Cruzetas e Espaçadores Niveladores</h1>
+        <p>Linha completa de rejuntes flexíveis em pacotes de 1 kg e 5 kg nas principais cores do mercado, rejunte especial para piscinas e sistemas completos de nivelamento (cruzetas, espaçadores clips e cunhas vermelhas) para assentamento perfeito de pisos e porcelanatos.</p>
+    </header>
+
+    <!-- SEÇÃO 1: REJUNTES FLEXÍVEIS 1 KG -->
+    <h2 class="subtitulo-secao">Rejuntes Flexíveis 1 kg (Diversas Cores)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">1 kg • Cinza Platina</span>
+            <div class="produto-img-box">
+                <img src="imagens/rejunte-1kg-cinza-platina.png" alt="Rejunte Flexível 1 kg Cinza Platina">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: REJ-1KG-PLT</span>
+                <h3 class="produto-titulo">Rejunte Flexível 1 kg — Cor Cinza Platina</h3>
+                <p class="produto-descricao">Acabamento liso, impermeável e antimofo. Tonalidade neutra moderna ideal para porcelanatos acetinados, polidos e pisos cimentícios.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 7,90 / un</span>
+                    <span class="produto-parcelamento">Juntas de 1 a 10 mm • Interno e Externo</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Rejunte 1 kg Cinza Platina" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">1 kg • Preto Grafite</span>
+            <div class="produto-img-box">
+                <img src="imagens/rejunte-1kg-preto-grafite.png" alt="Rejunte Flexível 1 kg Preto Grafite">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: REJ-1KG-GRF</span>
+                <h3 class="produto-titulo">Rejunte Flexível 1 kg — Cor Preto Grafite</h3>
+                <p class="produto-descricao">Pigmentação intensa de alta durabilidade para revestimentos escuros, pedras naturais, áreas gourmet e fachadas modernas.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 8,50 / un</span>
+                    <span class="produto-parcelamento">Não desbota • Proteção Antimofo</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Rejunte 1 kg Preto Grafite" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">1 kg • Corda</span>
+            <div class="produto-img-box">
+                <img src="imagens/rejunte-1kg-corda.png" alt="Rejunte Flexível 1 kg Corda">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: REJ-1KG-CRD</span>
+                <h3 class="produto-titulo">Rejunte Flexível 1 kg — Cor Corda</h3>
+                <p class="produto-descricao">Tonalidade amadeirada/terrosa perfeita para porcelanatos que imitam madeira, réguas cerâmicas e revestimentos rústicos.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 8,50 / un</span>
+                    <span class="produto-parcelamento">Ideal para pisos amadeirados</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Rejunte 1 kg Cor Corda" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">1 kg • Branco</span>
+            <div class="produto-img-box">
+                <img src="imagens/rejunte-1kg-branco.png" alt="Rejunte Flexível 1 kg Branco">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: REJ-1KG-BRC</span>
+                <h3 class="produto-titulo">Rejunte Flexível 1 kg — Cor Branco</h3>
+                <p class="produto-descricao">Alvura intensa com aditivos hidrorrepelentes que facilitam a limpeza diária em banheiros, cozinhas e lavanderias.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 7,90 / un</span>
+                    <span class="produto-parcelamento">Fácil limpeza • Antimofo e Impermeável</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Rejunte 1 kg Branco" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">1 kg • Cinza Ártico</span>
+            <div class="produto-img-box">
+                <img src="imagens/rejunte-1kg-cinza-artico.png" alt="Rejunte Flexível 1 kg Cinza Ártico"> 
+            </div>
+            <div class="produto-info">  
+                <span class="produto-codigo">CÓD: REJ-1KG-ART</span>
+                <h3 class="produto-titulo">Rejunte Flexível 1 kg — Cor Cinza Ártico</h3>
+                <p class="produto-descricao">Tonalidade clara e moderna, ideal para porcelanatos polidos, acetinados e áreas internas de alto padrão.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 8,50 / un</span>
+                    <span class="produto-parcelamento">Acabamento liso • Antimofo</span>
+                </div>
+                <a href="https://wa.me/5511999999999?text=Gostaria%20de%20um%20orçamento%20para%20Rejunte%201%20kg%20Cinza%20Ártico" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+                <!-- COLE ESTES 2 CARDS DENTRO DA PRIMEIRA <section class="vitrine-categoria"> (LOGO APÓS O CARD BRANCO 1 KG) -->
+        <article class="produto-card">
+            <span class="selo-destaque">1 kg • Cinza Ártico</span>
+            <div class="produto-img-box">
+                <img src="imagens/rejunte-1kg-cinza-artico.png" alt="Rejunte Flexível 1 kg Cinza Ártico">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: REJ-1KG-ART</span>
+                <h3 class="produto-titulo">Rejunte Flexível 1 kg — Cor Cinza Ártico</h3>
+                <p class="produto-descricao">Cinza bem claro e suave, muito utilizado em porcelanatos marmorizados claros (Calacatta/Carrara) e revestimentos acetinados.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 8,20 / un</span>
+                    <span class="produto-parcelamento">Tom suave • Disfarça sujeira melhor que o branco</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Rejunte Flexível 1 kg Cinza Ártico" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">1 kg • Bege</span>
+            <div class="produto-img-box">
+                <img src="imagens/rejunte-1kg-bege.png" alt="Rejunte Flexível 1 kg Bege">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: REJ-1KG-BEG</span>
+                <h3 class="produto-titulo">Rejunte Flexível 1 kg — Cor Bege</h3>
+                <p class="produto-descricao">Cor clássica para pisos cerâmicos claros, travertinos, mármores bege e revestimentos residenciais internos ou externos.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 7,90 / un</span>
+                    <span class="produto-parcelamento">Textura fina • Alta aderência</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Rejunte Flexível 1 kg Bege" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+    </section> <!-- ⬅️ CERTIFIQUE-SE DE FECHAR A VITRINE DE 1 KG AQUI -->
+
+    <!-- SEÇÃO 2: REJUNTES EMBALAGEM ECONÔMICA 5 KG E LINHA PISCINA -->
+    <h2 class="subtitulo-secao">Rejuntes Embalagem Econômica 5 kg e Linha Piscina</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">5 kg • Cinza Platina</span>
+            <div class="produto-img-box">
+                <img src="imagens/rejunte-5kg-cinza-platina.png" alt="Rejunte Flexível 5 kg Cinza Platina">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: REJ-5KG-PLT</span>
+                <h3 class="produto-titulo">Rejunte Flexível 5 kg — Cor Cinza Platina</h3>
+                <p class="produto-descricao">Embalagem econômica de 5 kg com alto rendimento para obras completas, garagens, salões e grandes áreas de piso.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 29,90 / sc</span>
+                    <span class="produto-parcelamento">Alto rendimento • Uso Interno e Externo</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Rejunte Flexível 5 kg Cinza Platina" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">5 kg • Branco</span>
+            <div class="produto-img-box">
+                <img src="imagens/rejunte-5kg-branco.png" alt="Rejunte Flexível 5 kg Branco">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: REJ-5KG-BRC</span>
+                <h3 class="produto-titulo">Rejunte Flexível 5 kg — Cor Branco</h3>
+                <p class="produto-descricao">Saco de 5 kg ideal para rejuntamento de paredes inteiras de banheiros, cozinhas, áreas de serviço e fachadas comerciais.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 29,90 / sc</span>
+                    <span class="produto-parcelamento">Embalagem econômica • Antimofo</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Rejunte Flexível 5 kg Branco" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Piscinas • Submerso</span>
+            <div class="produto-img-box">
+                <img src="imagens/rejunte-piscina-submerso.png" alt="Rejunte Especial para Piscinas">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: REJ-PSC-1KG</span>
+                <h3 class="produto-titulo">Rejunte Especial para Piscinas (Azul / Branco)</h3>
+                <p class="produto-descricao">Formulação resistente ao cloro, produtos químicos de tratamento e pressão constante da água em áreas submersas (pastilhas e azulejos).</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 16,90 / un</span>
+                    <span class="produto-parcelamento">Resistente ao cloro • Não esfarela na água</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Rejunte Especial para Piscinas" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- SEÇÃO 3: CRUZETAS, ESPAÇADORES NIVELADORES E CUNHA VERMELHA -->
+    <h2 class="subtitulo-secao">Cruzetas, Espaçadores Niveladores e Cunha Vermelha</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">1mm, 1.5mm e 2mm</span>
+            <div class="produto-img-box">
+                <img src="imagens/cruzeta-espacador-piso-fino.png" alt="Cruzetas Espaçadores para Piso 1mm 1.5mm 2mm">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ESP-CRZ-1020</span>
+                <h3 class="produto-titulo">Cruzetas Espaçadoras 1,0mm / 1,5mm / 2,0mm (Pct 100 un)</h3>
+                <p class="produto-descricao">Indicadas para porcelanatos retificados (borda reta) que exigem juntas finas e alinhamento preciso entre as peças.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 6,90 / pct</span>
+                    <span class="produto-parcelamento">Pacote c/ 100 unidades • Porcelanato Retificado</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Cruzetas Espaçadoras 1mm, 1.5mm ou 2mm" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">3mm, 4mm e 5mm</span>
+            <div class="produto-img-box">
+                <img src="imagens/cruzeta-espacador-piso-largo.png" alt="Cruzetas Espaçadores para Piso 3mm 4mm 5mm">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ESP-CRZ-3050</span>
+                <h3 class="produto-titulo">Cruzetas Espaçadoras 3,0mm / 4,0mm / 5,0mm (Pct 100 un)</h3>
+                <p class="produto-descricao">Recomendadas para pisos cerâmicos tradicionais (borda bold/arredondada), áreas externas e revestimentos rústicos com maior dilatação.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 7,90 / pct</span>
+                    <span class="produto-parcelamento">Pacote c/ 100 unidades • Cerâmicas e Externas</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Cruzetas Espaçadoras 3mm, 4mm ou 5mm" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">1mm, 1.5mm e 2mm • Clip</span>
+            <div class="produto-img-box">
+                <img src="imagens/espacador-nivelador-clip-piso.png" alt="Espaçador Nivelador Clip para Porcelanato">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ESP-NIV-CLIP</span>
+                <h3 class="produto-titulo">Espaçador Nivelador (Clip) para Piso (Pct 100 un)</h3>
+                <p class="produto-descricao">Garante o espaçamento exato e o nivelamento perfeito entre peças grandes de porcelanato, eliminando degraus ("dentes") no piso.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 14,90 / pct</span>
+                    <span class="produto-parcelamento">Medidas: 1,0mm, 1,5mm e 2,0mm (100 unid)</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Espaçador Nivelador Clip (100 unid)" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Reutilizável • Pct 50 un</span>
+            <div class="produto-img-box">
+                <img src="imagens/cunha-niveladora-vermelha-piso.png" alt="Cunha Niveladora Vermelha Reutilizável">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ESP-CNH-VRM</span>
+                <h3 class="produto-titulo">Cunha Niveladora Vermelha Reutilizável (Pct 50 un)</h3>
+                <p class="produto-descricao">Cunha plástica resistente, reutilizável  e ideal para nivelamento de porcelanatos, cerâmicas e pedras naturais em pisos e paredes.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 12,90 / pct</span>
+                    <span class="produto-parcelamento">Pacote c/ 50 unidades • Reutilizável</span>  
+              </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Cunha Niveladora Vermelha Reutilizável (50 unid)" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+    </section>
+    <script src="../../ajusta-iframe.js"></script>  
+</body>
+</html>
