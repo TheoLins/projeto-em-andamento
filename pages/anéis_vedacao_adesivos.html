@@ -1,26 +1,593 @@
-<html>
-    <head>
-        <title>Krona - Anéis de Vedação e Adesivos</title>
-    </head>
-    <body>
-        <h1>Anéis de Vedação e Adesivos Krona</h1>
-        <div style="text-align: center; margin-top: 50px;">
-  <img 
-    src="https://flaticon.com" 
-    alt="" 
-    width="150"
-  >
-  <h2>Em Construção</h2>
-  <div style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif;">
-  
-  <!-- Ícone de Chave Inglesa e Martelo em SVG (Carrega sempre, sem depender de links) -->
-  <svg width="110" height="110" viewBox="0 0 24 24" fill="#f37021" xmlns="http://w3.org">
-    <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
-  </svg>
-  <p style="color: #666;">Estamos cadastrando os produtos desta categoria. Volte em breve!</p>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anéis de Vedação Krona e Adesivos Tigre e Krona - Catálogo</title>
+    <!-- Se este arquivo estiver dentro de uma subpasta (ex: pages/), use ../style.css -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+/* ================= GUIA TÉCNICO - ANÉIS E ADESIVOS (ESTILO INTERNO PADRÃO) ================= */
+.guia-vedacao-container {
+    width: 100%;
+    grid-column: 1 / -1;
+    margin-top: 48px;
+    padding: 28px 24px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #0c1b9e;
+    box-shadow: 0 2px 10px rgba(12, 27, 158, 0.04);
+}
 
-</div>
-</div>
-<script src="../../ajusta-iframe.js"></script>
-   </body>
+.guia-ved-header {
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.guia-ved-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+}
+
+.guia-ved-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0c1b9e;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+}
+
+.guia-ved-header p {
+    font-size: 14px;
+    color: #475569;
+    max-width: 820px;
+}
+
+.guia-ved-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.guia-ved-card {
+    flex: 1 1 260px;
+    min-width: 260px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #0c1b9e;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.guia-ved-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px rgba(12, 27, 158, 0.10);
+    border-color: #93c5fd;
+}
+
+.guia-ved-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #cbd5e1;
+}
+
+.guia-ved-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+}
+
+.guia-ved-topo h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.3;
+}
+
+.guia-ved-sub {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #16a34a;
+    margin-top: 2px;
+}
+
+.guia-ved-destaque {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e293b;
+    background-color: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    border-left: 3px solid #16a34a;
+}
+
+.guia-ved-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.guia-ved-lista li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+.guia-ved-lista li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #16a34a;
+}
+
+.guia-ved-lista li strong {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .guia-vedacao-container {
+        padding: 18px 14px;
+    }
+    .guia-ved-header h2 {
+        font-size: 20px;
+    }
+    .guia-ved-card {
+        min-width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+
+    <!-- CABEÇALHO DA CATEGORIA -->
+    <header class="cabecalho-categoria">
+        <h1>Anéis de Vedação Krona e Adesivos para Tubos</h1>
+        <p>Linha completa de anéis de borracha para juntas elásticas de esgoto da marca Krona (40mm a 200mm) e adesivos plásticos nos tamanhos pequeno, médio e grande das marcas Krona e Tigre para água fria, esgoto e água quente (CPVC).</p>
+    </header>
+
+    <!-- SEÇÃO 1: ANÉIS DE VEDAÇÃO KRONA (TODAS AS BITOLAS) -->
+    <h2 class="subtitulo-secao">Anéis de Vedação para Esgoto Krona (Todas as Medidas)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">40 mm • DN 40</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-anel-vedacao-40mm.png" alt="Anel de Vedação 40mm Esgoto Krona">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-ANL-40</span>
+                <h3 class="produto-titulo">Anel de Vedação para Esgoto 40mm Krona</h3>
+                <p class="produto-descricao">Anel labial em borracha nitrílica para encaixe em bolsas de tubos e conexões de 40mm (pias, lavatórios e tanques).</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 1,30 / un</span>
+                    <span class="produto-parcelamento">Marca Krona • Junta elástica estanque</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Anel de Vedação 40mm Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">50 mm • DN 50</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-anel-vedacao-50mm.png" alt="Anel de Vedação 50mm Esgoto Krona">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-ANL-50</span>
+                <h3 class="produto-titulo">Anel de Vedação para Esgoto 50mm Krona</h3>
+                <p class="produto-descricao">Garante vedação total contra vazamentos e retorno de mau cheiro em ramais de descarga de 50mm sem necessidade de cola.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 1,60 / un</span>
+                    <span class="produto-parcelamento">Marca Krona • Alta elasticidade</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Anel de Vedação 50mm Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">75 mm • DN 75</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-anel-vedacao-75mm.png" alt="Anel de Vedação 75mm Esgoto Krona">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-ANL-75</span>
+                <h3 class="produto-titulo">Anel de Vedação para Esgoto 75mm Krona</h3>
+                <p class="produto-descricao">Indicado para colunas de ventilação, tubos de queda e ramais secundários de 75mm na linha Série Normal e Reforçada.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 2,20 / un</span>
+                    <span class="produto-parcelamento">Marca Krona • Borracha nitrílica</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Anel de Vedação 75mm Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">100 mm • DN 100</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-anel-vedacao-100mm.png" alt="Anel de Vedação 100mm Esgoto Krona">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-ANL-100</span>
+                <h3 class="produto-titulo">Anel de Vedação para Esgoto 100mm Krona</h3>
+                <p class="produto-descricao">Medida padrão mais utilizada em saídas de bacias sanitárias, prumadas principais e subcoletores residenciais de 100mm.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 2,90 / un</span>
+                    <span class="produto-parcelamento">Marca Krona • Mais vendido</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Anel de Vedação 100mm Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">150 mm • DN 150</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-anel-vedacao-150mm.png" alt="Anel de Vedação 150mm Esgoto Krona">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-ANL-150</span>
+                <h3 class="produto-titulo">Anel de Vedação para Esgoto 150mm Krona</h3>
+                <p class="produto-descricao">Ideal para ramais prediais de esgoto, caixas de inspeção e conexões de 150mm em redes coletoras.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 4,50 / un</span>
+                    <span class="produto-parcelamento">Marca Krona • Alta resistência</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Anel de Vedação 150mm Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>  
+          </div>
+        </article>
+
+                <!-- COLE ESTES 2 CARDS DENTRO DA PRIMEIRA <section class="vitrine-categoria"> (LOGO APÓS O CARD DE 100MM) -->
+        <article class="produto-card">
+            <span class="selo-destaque">150 mm • DN 150</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-anel-vedacao-150mm.png" alt="Anel de Vedação 150mm Esgoto Krona">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-ANL-150</span>
+                <h3 class="produto-titulo">Anel de Vedação para Esgoto 150mm Krona</h3>
+                <p class="produto-descricao">Vedação reforçada para redes coletoras principais, condomínios e tubulações enterradas de 150mm sujeitas a movimentação do solo.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 5,90 / un</span>
+                    <span class="produto-parcelamento">Marca Krona • Linha Predial</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Anel de Vedação para Esgoto 150mm Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">200 mm • DN 200</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-anel-vedacao-200mm.png" alt="Anel de Vedação 200mm Esgoto Krona">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-ANL-200</span>
+                <h3 class="produto-titulo">Anel de Vedação para Esgoto 200mm Krona</h3>
+                <p class="produto-descricao">Anel de grande diâmetro para coletores troncos, galerias pluviais e redes comerciais/industriais de 200mm.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 9,90 / un</span>
+                    <span class="produto-parcelamento">Marca Krona • Grande porte</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Anel de Vedação para Esgoto 200mm Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+    </section> <!-- ⬅️ CERTIFIQUE-SE DE FECHAR A PRIMEIRA VITRINE AQUI -->
+
+    <!-- SEÇÃO 2: COLAS / ADESIVOS PLÁSTICOS KRONA (ÁGUA FRIA E ESGOTO) -->
+    <h2 class="subtitulo-secao">Colas / Adesivos Plásticos Krona (Água Fria e Esgoto)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">Pequeno • 17g</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-adesivo-pvc-17g.png" alt="Adesivo Plástico PVC Krona 17g">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-COL-17G</span>
+                <h3 class="produto-titulo">Adesivo Plástico PVC Krona 17g (Pequeno)</h3>
+                <p class="produto-descricao">Bisnaga compacta ideal para pequenos reparos domésticos e colagem a frio de tubos e conexões soldáveis de água fria.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 4,20 / un</span>
+                    <span class="produto-parcelamento">Água Fria e Esgoto • Secagem rápida</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Plástico PVC Krona 17g" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Médio • 75g</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-adesivo-pvc-75g.png" alt="Adesivo Plástico PVC Krona 75g">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-COL-75G</span>
+                <h3 class="produto-titulo">Adesivo Plástico PVC Krona 75g (Médio)</h3>
+                <p class="produto-descricao">Tamanho intermediário para manutenção hidráulica e instalações de banheiros e cozinhas em PVC soldável marrom ou branco.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 9,90 / un</span>
+                    <span class="produto-parcelamento">Água Fria e Esgoto • Fusão química</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Plástico PVC Krona 75g" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Médio c/ Pincel • 175g</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-adesivo-pvc-175g.png" alt="Adesivo Plástico PVC Krona 175g c/ Pincel">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-COL-175G</span>
+                <h3 class="produto-titulo">Adesivo Plástico PVC Krona 175g c/ Pincel</h3>
+                <p class="produto-descricao">Frasco com pincel aplicador integrado na tampa para aplicação uniforme e sem desperdício em tubos de 20mm a 60mm.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 21,90 / un</span>
+                    <span class="produto-parcelamento">Acompanha pincel • Água Fria/Esgoto</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Plástico PVC Krona 175g c/ Pincel" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Grande • 850g</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-adesivo-pvc-850g.png" alt="Adesivo Plástico PVC Krona 850g">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-COL-850G</span>
+                <h3 class="produto-titulo">Adesivo Plástico PVC Krona 850g (Grande)</h3>
+                <p class="produto-descricao">Embalagem grande de alto rendimento para instaladores hidráulicos e obras residenciais ou comerciais completas.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 59,90 / un</span>
+                    <span class="produto-parcelamento">Uso Profissional • Água Fria/Esgoto</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Plástico PVC Krona 850g" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- SEÇÃO 3: COLAS / ADESIVOS PLÁSTICOS TIGRE (ÁGUA FRIA E ESGOTO) -->
+    <h2 class="subtitulo-secao">Colas / Adesivos Plásticos Tigre (Água Fria e Esgoto)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">Pequeno • 17g</span>
+            <div class="produto-img-box">
+                <img src="imagens/tigre-adesivo-pvc-17g.png" alt="Adesivo Plástico PVC Tigre 17g">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TGR-COL-17G</span>
+                <h3 class="produto-titulo">Adesivo Plástico PVC Tigre 17g (Pequeno)</h3>
+                <p class="produto-descricao">Bisnaga prática para pequenos consertos e soldagem a frio de tubos e conexões soldáveis Tigre de água fria e esgoto.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 4,90 / un</span>
+                    <span class="produto-parcelamento">Água Fria e Esgoto • Marca Tigre</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Plástico PVC Tigre 17g" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Médio • 75g</span>
+            <div class="produto-img-box">
+                <img src="imagens/tigre-adesivo-pvc-75g.png" alt="Adesivo Plástico PVC Tigre 75g">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TGR-COL-75G</span>
+                <h3 class="produto-titulo">Adesivo Plástico PVC Tigre 75g (Médio)</h3>
+                <p class="produto-descricao">Promove a fusão química entre tubo e conexão em segundos, garantindo estanqueidade total sem necessidade de ferramentas.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 11,90 / un</span>
+                    <span class="produto-parcelamento">Água Fria e Esgoto • Mais vendido</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Plástico PVC Tigre 75g" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Médio c/ Pincel • 175g</span>
+            <div class="produto-img-box">
+                <img src="imagens/tigre-adesivo-pvc-175g.png" alt="Adesivo Plástico PVC Tigre 175g c/ Pincel">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TGR-COL-175G</span>
+                <h3 class="produto-titulo">Adesivo Plástico PVC Tigre 175g c/ Pincel</h3>
+                <p class="produto-descricao">Frasco com pincel aplicador para colagem precisa e uniforme em tubos e conexões de 20mm a 60mm, evitando desperdício.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 24,90 / un</span>
+                    <span class="produto-parcelamento">Acompanha pincel • Água Fria/Esgoto</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Plástico PVC Tigre 175g c/ Pincel" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+                <!-- COLE ESTE CARD DENTRO DA VITRINE ANTERIOR (LOGO APÓS O CARD DE 175G DA TIGRE) -->
+        <article class="produto-card">
+            <span class="selo-destaque">Grande • 850g</span>
+            <div class="produto-img-box">
+                <img src="imagens/tigre-adesivo-pvc-850g.png" alt="Adesivo Plástico PVC Tigre 850g">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TGR-COL-850G</span>
+                <h3 class="produto-titulo">Adesivo Plástico PVC Tigre 850g (Grande)</h3>
+                <p class="produto-descricao">Lata/frasco grande para obras de grande porte, garantindo economia e alta resistência nas juntas soldáveis.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 68,90 / un</span>
+                    <span class="produto-parcelamento">Alto rendimento • Água Fria/Esgoto</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Plástico PVC Tigre 850g (Grande)" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+    </section> <!-- ⬅️ CERTIFIQUE-SE DE FECHAR A VITRINE DE ÁGUA FRIA AQUI -->
+
+    <!-- SEÇÃO: COLAS PARA ÁGUA QUENTE CPVC (KRONA ULTRATERM E TIGRE AQUATHERM) -->
+    <h2 class="subtitulo-secao">Colas para Água Quente CPVC (Krona Ultraterm e Tigre Aquatherm)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">Água Quente • 75g</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-ultraterm-75g.png" alt="Adesivo Água Quente CPVC Ultraterm Krona 75g">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-ULT-75G</span>
+                <h3 class="produto-titulo">Adesivo Água Quente CPVC Ultraterm Krona 75g</h3>
+                <p class="produto-descricao">Adesivo específico para soldagem a frio de tubos e conexões de água quente CPVC (suporta até 80°C), dispensando maçarico.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 29,90 / un</span>
+                    <span class="produto-parcelamento">Linha Ultraterm® Krona • Até 80°C</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Água Quente CPVC Ultraterm Krona 75g" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Água Quente • 175g</span>
+            <div class="produto-img-box">
+                <img src="imagens/krona-ultraterm-175g.png" alt="Adesivo Água Quente CPVC Ultraterm Krona 175g">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: KRN-ULT-175G</span>
+                <h3 class="produto-titulo">Adesivo Água Quente CPVC Ultraterm Krona 175g</h3>
+                <p class="produto-descricao">Frasco médio com pincel aplicador para redes completas de água quente em banheiros, cozinhas, aquecedores e boilers.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 54,90 / un</span>
+                    <span class="produto-parcelamento">Com pincel • Linha Ultraterm® Krona</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Água Quente CPVC Ultraterm Krona 175g" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Água Quente • 75g</span>
+            <div class="produto-img-box">
+                <img src="imagens/tigre-aquatherm-75g.png" alt="Adesivo Água Quente CPVC Aquatherm Tigre 75g">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TGR-AQT-75G</span>
+                <h3 class="produto-titulo">Adesivo Água Quente CPVC Aquatherm Tigre 75g</h3>
+                <p class="produto-descricao">Formulação exclusiva para tubos e conexões CPVC Aquatherm® Tigre de água quente até 80°C com máxima segurança térmica.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 34,90 / un</span>
+                    <span class="produto-parcelamento">Linha Aquatherm® Tigre • Até 80°C</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Água Quente CPVC Aquatherm Tigre 75g" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Água Quente • 175g</span>
+            <div class="produto-img-box">
+                <img src="imagens/tigre-aquatherm-175g.png" alt="Adesivo Água Quente CPVC Aquatherm Tigre 175g">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TGR-AQT-175G</span>
+                <h3 class="produto-titulo">Adesivo Água Quente CPVC Aquatherm Tigre 175g</h3>
+                <p class="produto-descricao">Frasco com pincel aplicador para instalações residenciais e prediais de água quente sob pressão e alta temperatura.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 64,90 / un</span>
+                    <span class="produto-parcelamento">Com pincel • Linha Aquatherm® Tigre</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Adesivo Água Quente CPVC Aquatherm Tigre 175g" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+    </section>
+<!-- GUIA TÉCNICO: ANÉIS DE VEDAÇÃO E ADESIVOS -->
+<section class="guia-vedacao-container">
+    <div class="guia-ved-header">
+        <span class="guia-ved-badge">Guia Técnico & Aplicação</span>
+        <h2>Dicas para Colagem de Tubos e Uso de Anéis de Vedação</h2>
+        <p>Aplicar a cola correta e encaixar o anel de vedação na posição certa evita vazamentos ocultos nas paredes e mau cheiro na rede de esgoto.</p>
+    </div>
+
+    <div class="guia-ved-grid">
+        <!-- CARD 01 -->
+        <article class="guia-ved-card">
+            <div class="guia-ved-topo">
+                <span class="guia-ved-num">01</span>
+                <div>
+                    <h3>Encaixe do Anel de Vedação</h3>
+                    <span class="guia-ved-sub">Junta elástica para esgoto</span>
+                </div>
+            </div>
+            <p class="guia-ved-destaque">Nos tubos e conexões de esgoto com virola (bolsa com canaleta), nunca use cola; use apenas o anel de borracha:</p>
+            <ul class="guia-ved-lista">
+                <li><strong>Posição correta do lábio:</strong> Encaixe o anel na canaleta da bolsa deixando a parte mais grossa/labial voltada para o lado de fora (entrada do tubo).</li>
+                <li><strong>Lubrificação:</strong> Passe pasta lubrificante própria para PVC ou detergente neutro na ponta chanfrada do tubo antes de empurrar (nunca use graxa ou óleo mineral, pois ressecam a borracha).</li>
+                <li><strong>Vantagem:</strong> Absorve a dilatação térmica e movimentações do solo sem trincar a conexão.</li>
+            </ul>
+        </article>
+
+        <!-- CARD 02 -->
+        <article class="guia-ved-card">
+            <div class="guia-ved-topo">
+                <span class="guia-ved-num">02</span>
+                <div>
+                    <h3>Soldagem a Frio (Água Fria)</h3>
+                    <span class="guia-ved-sub">Lixamento, limpeza e tempo de secagem</span>
+                </div>
+            </div>
+            <p class="guia-ved-destaque">O adesivo plástico funde quimicamente o tubo e a conexão, transformando-os em uma peça única:</p>
+            <ul class="guia-ved-lista">
+                <li><strong>Lixe e limpe antes:</strong> Lixe levemente a ponta do tubo e o interior da bolsa para tirar o brilho e remova a poeira/gordura com solução preparadora ou álcool.</li>
+                <li><strong>Encaixe sem girar:</strong> Espalhe o adesivo nas duas superfícies, encaixe até o fundo e segure firme por 30 segundos <strong>sem torcer</strong> o tubo.</li>
+                <li><strong>Tempo de cura:</strong> Aguarde pelo menos <strong>1 hora</strong> para encher a tubulação e <strong>12 horas</strong> antes de submeter à pressão máxima.</li>
+            </ul>
+        </article>
+
+        <!-- CARD 03 -->
+        <article class="guia-ved-card">
+            <div class="guia-ved-topo">
+                <span class="guia-ved-num">03</span>
+                <div>
+                    <h3>Cola Água Fria x Água Quente</h3>
+                    <span class="guia-ved-sub">Por que nunca misturar os adesivos</span>
+                </div>
+            </div>
+            <p class="guia-ved-destaque">Cada linha de tubulação exige sua formulação química específica para não soltar com o tempo:</p>
+            <ul class="guia-ved-lista">
+                <li><strong>Água Fria / Esgoto (PVC):</strong> Usa adesivo plástico tradicional (frasco vermelho/azul) para tubos marrons e brancos em temperatura ambiente.</li>
+                <li><strong>Água Quente (CPVC):</strong> Exige adesivo especial (como <strong>Krona Ultraterm</strong> ou <strong>Tigre Aquatherm</strong>), formulado para resistir a temperaturas de até 80°C sem amolecer.</li>
+                <li><strong>Nunca use cola comum no CPVC:</strong> A cola de água fria não funde o material CPVC e provoca vazamentos assim que a água quente passar pelo tubo.</li>
+            </ul>
+        </article>
+    </div>
+</section>
+<script src="../ajusta-iframe.js"></script>
+</body>
 </html>
+
