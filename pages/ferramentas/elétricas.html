@@ -1,26 +1,387 @@
-<html>
-    <head>
-        <title>Ferramentas Elétricas</title>
-    </head>
-    <body>
-        <h1>Ferramentas Elétricas</h1>
-        <div style="text-align: center; margin-top: 50px;">
-  <img 
-    src="https://flaticon.com" 
-    alt="" 
-    width="150"
-  >
-  <h2>Em Construção</h2>
-  <div style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif;">
-  
-  <!-- Ícone de Chave Inglesa e Martelo em SVG (Carrega sempre, sem depender de links) -->
-  <svg width="110" height="110" viewBox="0 0 24 24" fill="#f37021" xmlns="http://w3.org">
-    <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
-  </svg>
-  <p style="color: #666;">Estamos cadastrando os produtos desta categoria. Volte em breve!</p>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferramentas Elétricas (Black+Decker, Vonder, Bosch e Makita) - Catálogo</title>
+    <!-- Se este arquivo estiver dentro de uma subpasta (ex: pages/), use ../style.css -->
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* ================= GUIA TÉCNICO - FERRAMENTAS ELÉTRICAS (ESTILO INTERNO PADRÃO) ================= */
+        .guia-eletricas-container {
+            width: 100%;
+            grid-column: 1 / -1;
+            margin-top: 48px;
+            padding: 28px 24px;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #0c1b9e;
+            box-shadow: 0 2px 10px rgba(12, 27, 158, 0.04);
+        }
 
-</div>
-</div>
-  <script src="../../ajusta-iframe.js"></script>
-   </body>
+        .guia-elt-header {
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .guia-elt-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+        }
+
+        .guia-elt-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0c1b9e;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .guia-elt-header p {
+            font-size: 14px;
+            color: #475569;
+            max-width: 840px;
+        }
+
+        .guia-elt-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .guia-elt-card {
+            flex: 1 1 260px;
+            min-width: 260px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #0c1b9e;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .guia-elt-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 30px rgba(12, 27, 158, 0.10);
+            border-color: #93c5fd;
+        }
+
+        .guia-elt-topo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .guia-elt-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+        }
+
+        .guia-elt-topo h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        .guia-elt-sub {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #16a34a;
+            margin-top: 2px;
+        }
+
+        .guia-elt-destaque {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            background-color: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            border-left: 3px solid #16a34a;
+        }
+
+        .guia-elt-lista {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .guia-elt-lista li {
+            position: relative;
+            padding-left: 16px;
+            font-size: 12.5px;
+            color: #64748b;
+            line-height: 1.45;
+        }
+
+        .guia-elt-lista li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #16a34a;
+        }
+
+        .guia-elt-lista li strong {
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .guia-eletricas-container {
+                padding: 18px 14px;
+            }
+            .guia-elt-header h2 {
+                font-size: 20px;
+            }
+            .guia-elt-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO DA CATEGORIA -->
+    <header class="cabecalho-categoria">
+        <h1>Ferramentas Elétricas e a Bateria</h1>
+        <p>Linha completa das melhores marcas (Black+Decker, Vonder, Bosch e Makita) com especificações técnicas detalhadas: Kits multifuncionais Matrix 6 em 1, furadeiras e parafusadeiras com fio e sem fio, esmerilhadeiras, serras mármore e aparadores de grama.</p>
+    </header>
+
+    <!-- SEÇÃO 1: KITS MULTIFUNCIONAIS, FURADEIRAS E PARAFUSADEIRAS -->
+    <h2 class="subtitulo-secao">Kits Multifuncionais, Furadeiras e Parafusadeiras (Com e Sem Fio)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">Black+Decker • 20V MAX</span>
+            <div class="produto-img-box">
+                <img src="imagens/black-decker-kit-matrix-6-em-1.png" alt="Kit Ferramentas Black+Decker Matrix 6 em 1">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-BDK-MTX6</span>
+                <h3 class="produto-titulo">Kit Ferramentas Black+Decker Matrix 6 em 1 (20V MAX)</h3>
+                <p class="produto-descricao">Sistema Quick-Connect com 6 cabeçotes intercambiáveis: Furadeira/Parafusadeira (mandril 3/8" 10mm), Chave de Impacto, Tupia, Serra Tico-Tico, Lixadeira Triangular e Multiferramenta Oscilante. Acompanha bateria 20V Íons de Lítio, carregador bivolt e maleta.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 1.190,00 / kit</span>
+                    <span class="produto-parcelamento">6 funções em 1 • Bateria 20V Lítio + Maleta</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Kit Ferramentas Black+Decker Matrix 6 em 1" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Black+Decker • 560W Com Fio</span>
+            <div class="produto-img-box">
+                <img src="imagens/black-decker-furadeira-impacto-560w.png" alt="Furadeira de Impacto Black+Decker 560W TM500">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-BDK-560W</span>
+                <h3 class="produto-titulo">Furadeira de Impacto 3/8" (10mm) 560W Black+Decker</h3>
+                <p class="produto-descricao">Potência de 560W, velocidade 2.800 RPM, função com e sem impacto para alvenaria, madeira (até 20mm) e metal (até 10mm). Trava de gatilho para uso contínuo. Disponível em 127V ou 220V.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 189,90 / un</span>
+                    <span class="produto-parcelamento">560W • Mandril 3/8" (10mm) • 127V ou 220V</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Furadeira de Impacto Black+Decker 560W" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Vonder • 650W Com Fio</span>
+            <div class="produto-img-box">
+                <img src="imagens/vonder-furadeira-impacto-650w.png" alt="Furadeira de Impacto Vonder 650W FIV 650">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-VND-650W</span>
+                <h3 class="produto-titulo">Furadeira de Impacto 1/2" (13mm) 650W Vonder FIV 650</h3>
+                <p class="produto-descricao">Mandril reforçado de 1/2" (13mm), velocidade variável e reversível (0 a 3.000 RPM), 48.000 IPM de impacto, empunhadura auxiliar e limitador de profundidade. Capacidade: concreto 13mm, aço 10mm, madeira 25mm.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 249,90 / un</span>
+                    <span class="produto-parcelamento">650W • Mandril 1/2" • Reversível (127V/220V)</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Furadeira de Impacto Vonder 650W" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Vonder • 12V / 20V Sem Fio</span>
+            <div class="produto-img-box">
+                <img src="imagens/vonder-parafusadeira-furadeira-bateria.png" alt="Parafusadeira e Furadeira Sem Fio Bateria Lítio Vonder">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-VND-PFV12</span>
+                <h3 class="produto-titulo">Parafusadeira/Furadeira Sem Fio Bateria Lítio Vonder</h3>
+                <p class="produto-descricao">Bateria de Lítio 12V ou 20V, velocidade variável (0 a 1.500 RPM), torque ajustável em 18 posições, reversível e luz LED. Ideal para perfuração em madeira, metal e alvenaria leve. Acompanha carregador bivolt e maleta.</p>
+                <div class="produto-preco-box"> 
+                    <span class="produto-preco">R$ 329,90 / un</span>
+                    <span class="produto-parcelamento">12V ou 20V • Torque 18 posições • Maleta + Carregador</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Parafusadeira/Furadeira Sem Fio Bateria Lítio Vonder" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+        <article class="produto-card">
+            <span class="selo-destaque">Bosch • 750W Profissional</span>
+            <div class="produto-img-box">
+                <img src="imagens/bosch-furadeira-impacto-gsb13re.png" alt="Furadeira de Impacto Bosch GSB 13 RE 750W">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-BSH-750W</span>
+                <h3 class="produto-titulo">Furadeira de Impacto Bosch GSB 13 RE 750W (1/2")</h3>
+                <p class="produto-descricao">Linha Heavy Duty com motor de 750W, mandril metálico 1/2" (13mm), rotação até 3.800 RPM, botão-trava e interruptor eletrônico reversível para uso contínuo em obras.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 369,90 / un</span>
+                    <span class="produto-parcelamento">750W • Linha Profissional (127V ou 220V)</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Furadeira de Impacto Bosch GSB 13 RE 750W" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+    </section> <!-- ⬅️ CERTIFIQUE-SE DE FECHAR A PRIMEIRA VITRINE AQUI -->
+
+    <!-- SEÇÃO 2: CORTE, DESBASTE E ACABAMENTO (ESMERILHADEIRAS E SERRAS) -->
+    <h2 class="subtitulo-secao">Corte, Desbaste e Acabamento (Esmerilhadeiras e Serras)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">Black+Decker • 820W</span>
+            <div class="produto-img-box">
+                <img src="imagens/black-decker-esmerilhadeira-4-1-2-820w.png" alt="Esmerilhadeira Angular Black+Decker 4.1/2 820W">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-BDK-ESM820</span>
+                <h3 class="produto-titulo">Esmerilhadeira Angular 4.1/2" (115mm) 820W Black+Decker</h3>
+                <p class="produto-descricao">Motor de 820W com 11.000 RPM, caixa de engrenagens metálica, empunhadura lateral de 3 posições e guarda de proteção sem chave para corte e desbaste em metais e alvenaria.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 259,90 / un</span>
+                    <span class="produto-parcelamento">Disco 4.1/2" (115mm) • 11.000 RPM</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Esmerilhadeira Angular 4.1/2 820W Black+Decker" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Makita • 1.300W</span>
+            <div class="produto-img-box">
+                <img src="imagens/makita-serra-marmore-4100nh3z.png" alt="Serra Mármore Makita 4100NH3Z 1300W">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-MKT-SM1300</span>
+                <h3 class="produto-titulo">Serra Mármore 4.3/8" (110mm) 1.300W Makita 4100NH3Z</h3>
+                <p class="produto-descricao">Potência de 1.300W e 13.000 RPM para corte preciso de pisos cerâmicos, porcelanatos, mármores, granitos e tijolos. Capacidade máxima de corte de 32 mm a 90°.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 429,90 / un</span>
+                    <span class="produto-parcelamento">1.300W • Disco 110mm (127V ou 220V)</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Serra Mármore 1.300W Makita 4100NH3Z" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Vonder • 450W</span>
+            <div class="produto-img-box">
+                <img src="imagens/vonder-serra-tico-tico-450w.png" alt="Serra Tico-Tico Vonder 450W STV 450">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-VND-STT450</span>
+                <h3 class="produto-titulo">Serra Tico-Tico 450W Velocidade Variável Vonder</h3>
+                <p class="produto-descricao">Base inclinável de 0° a 45° para cortes retos e curvos em madeira (até 55mm), plásticos e chapas metálicas finas (até 6mm). Encaixe universal de lâminas.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 199,90 / un</span>
+                    <span class="produto-parcelamento">450W • Cortes em ângulo até 45°</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Serra Tico-Tico 450W Vonder" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Black+Decker • 200W</span>
+            <div class="produto-img-box">
+                <img src="imagens/black-decker-lixadeira-orbital-200w.png" alt="Lixadeira Orbital Palma Black+Decker 200W">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-BDK-LIX200</span>
+                <h3 class="produto-titulo">Lixadeira Orbital de Palma 1/4 Lixa 200W Black+Decker</h3>
+                <p class="produto-descricao">14.000 OPM (oscilações por minuto) com coletor de pó integrado e interruptor selado contra poeira. Ideal para acabamento em madeiras, massa corrida e preparação de pintura.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 219,90 / un</span>
+                    <span class="produto-parcelamento">200W • Com coletor de pó (127V/220V)</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Lixadeira Orbital de Palma 200W Black+Decker" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- SEÇÃO 3: JARDINAGEM E MANUTENÇÃO EXTERNA (APARADORES DE GRAMA) -->
+    <h2 class="subtitulo-secao">Jardinagem e Manutenção Externa (Aparadores de Grama)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">Black+Decker • 500W / 700W</span>
+            <div class="produto-img-box">
+                <img src="imagens/black-decker-aparador-grama-500w.png" alt="Aparador de Grama Black+Decker GL300P / GL700">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-BDK-APG500</span>
+                <h3 class="produto-titulo">Aparador de Grama Elétrico 500W / 700W Black+Decker</h3>
+                <p class="produto-descricao">Largura de corte de 25 cm a 30 cm, sistema de alimentação automática do fio de nylon (1,6mm), cabeçote giratório para acabamento de bordas/canteiros e tubo telescópico ajustável.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">A partir de R$ 229,90 / un</span>
+                    <span class="produto-parcelamento">Corte 25cm a 30cm • Acabamento de bordas</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Aparador de Grama Elétrico Black+Decker" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">Vonder • 1.000W / 1.500W</span>
+            <div class="produto-img-box">
+                <img src="imagens/vonder-aparador-grama-1000w.png" alt="Aparador de Grama Elétrico Vonder APV 1000">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: ELT-VND-APG1000</span>
+                <h3 class="produto-titulo">Aparador de Grama Elétrico 1.000W / 1.500W Vonder</h3>
+                <p class="produto-descricao">Motor de alta potência (10.500 RPM) com diâmetro de corte de 28 cm, carretel com saída dupla de fio de nylon (1,8mm) e trava de extensão elétrica para jardins residenciais e chácaras.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">A partir de R$ 249,90 / un</span>
+                    <span class="produto-parcelamento">Alta potência • 127V ou 220V</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Aparador de Grama Elétrico Vonder" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+    </section>
+    <script src="../../ajusta-iframe.js"></script>
+</body>
 </html>
