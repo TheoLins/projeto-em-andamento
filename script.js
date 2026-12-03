@@ -1,3 +1,18 @@
+const btnInicio = document.getElementById('btnInicioTopo');
+if (btnInicio) {
+    btnInicio.addEventListener('click', function(e) {
+        e.preventDefault(); // Evita recarregar a página toda
+        if (iframe) {
+            iframe.style.display = 'none'; // Esconde o iframe da categoria aberta
+            iframe.src = 'about:blank';    // Limpa a página interna
+        }
+        if (vitrineInicial) {
+            vitrineInicial.style.display = 'grid'; // Volta a mostrar a vitrine inicial (ou 'block')
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' }); // Sobe suavemente para o topo
+    });
+}
+
 // ================= LÓGICA DO CARROSSEL DO TOPO =================
 let indiceAtual = 0;
 const slides = document.querySelectorAll('.slide-produto');

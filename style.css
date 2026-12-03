@@ -5,6 +5,59 @@
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
 }
+/* ================= BOTÃO HOME CASINHA NO TOPO ================= */
+.btn-home-topo {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    background: rgba(12, 27, 158, 0.88); /* Azul da marca com leve transparência */
+    backdrop-filter: blur(6px); /* Efeito vidro moderno sobre a imagem de fundo */
+    -webkit-backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 30px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-home-topo svg {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.btn-home-topo:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(12, 27, 158, 0.45);
+    border-color: #ffffff;
+}
+
+.btn-home-topo:hover svg {
+    transform: scale(1.12);
+}
+
+/* Ajuste para celular */
+@media (max-width: 600px) {
+    .btn-home-topo {
+        top: 10px;
+        left: 10px;
+        padding: 7px 12px;
+        font-size: 12.5px;
+    }
+
+    .btn-home-topo svg {
+        width: 18px;
+        height: 18px;
+    }
+}
 
 body {
     background-color: #f8fafc;
