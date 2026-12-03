@@ -1,9 +1,243 @@
-<html>
-    <head>
-        <title>Forro PVC</title>
-    </head>
-    <body>
-        <h1>Forro PVC</h1>
-        <p>Informações sobre forro PVC.</p>
-    </body>
-</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forro PVC - Catálogo e Calculadora</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos complementares para a Calculadora e Guia de Instalação (mesma identidade visual) */
+        .calculadora-box {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid #0c1b9e;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .calc-campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .calc-campo label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .calc-campo input, .calc-campo select {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+
+        .btn-calcular {
+            margin-top: 18px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.2s ease;
+        }
+
+        .btn-calcular:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        .resultado-calc {
+            margin-top: 20px;
+            padding: 18px;
+            background-color: #ffffff;
+            border: 1px solid #93c5fd;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .resultado-calc h4 {
+            color: #0c1b9e;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .resultado-lista {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            font-size: 13.5px;
+            color: #334155;
+        }
+
+        .resultado-lista li {
+            background-color: #f8fafc;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .guia-instalacao {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .passo-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .passo-card h3 {
+            color: #0c1b9e;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .passo-card p {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.55;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= CABEÇALHO DA CATEGORIA ================= -->
+    <header class="cabecalho-categoria">
+        <h1>Forro PVC e Acessórios</h1>
+        <p>Lâminas de forro PVC branco liso nas medidas de 4m, 5m e 6m por 20cm de largura, além de cantoneiras, emendas e estrutura completa para instalação rápida, lavável e resistente à umidade.</p>
+    </header>
+
+    <!-- ================= SEÇÃO 1: LÂMINAS DE FORRO PVC ================= -->
+    <h2 class="subtitulo-secao">Lâminas de Forro PVC (Largura 20 cm)</h2>
+
+    <section class="vitrine-categoria">
+        <!-- Produto 1 -->
+        <article class="produto-card">
+            <span class="selo-destaque">4,00m x 20cm</span>
+            <div class="produto-img-box">
+                <img src="imagens/forro-pvc-4m.png" alt="Forro PVC 4 metros x 20 cm">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: FOR-PVC-4M</span>
+                <h3 class="produto-titulo">Lâmina de Forro PVC Branco 4,00m x 20cm</h3>
+                <p class="produto-descricao">Cobre 0,80 m² por régua. Ideal para quartos, banheiros, corredores e ambientes menores com menor perda de corte.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 24,90 / régua</span>
+                    <span class="produto-parcelamento">Equivale a R$ 31,12 / m²</span>
+                </div>
+            </div>
+            <a href="https://wa.me! Gostaria de um orçamento do Forro PVC 4m x 20cm" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        </article>
+
+        <!-- Produto 2 -->
+        <article class="produto-card">
+            <span class="selo-destaque">5,00m x 20cm</span>
+            <div class="produto-img-box">
+                <img src="imagens/forro-pvc-5m.png" alt="Forro PVC 5 metros x 20 cm">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: FOR-PVC-5M</span>
+                <h3 class="produto-titulo">Lâmina de Forro PVC Branco 5,00m x 20cm</h3>
+                <p class="produto-descricao">Cobre 1,00 m² exato por régua. Medida intermediária versátil para salas, cozinhas e garagens residenciais.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 30,90 / régua</span>
+                    <span class="produto-parcelamento">Equivale a R$ 30,90 / m²</span>
+                </div>
+            </div>
+            <a href="https://wa.me! Gostaria de um orçamento do Forro PVC 5m x 20cm" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        </article>
+
+        <!-- Produto 3 -->
+        <article class="produto-card">
+            <span class="selo-destaque">6,00m x 20cm</span>
+            <div class="produto-img-box">
+                <img src="imagens/forro-pvc-6m.png" alt="Forro PVC 6 metros x 20 cm">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: FOR-PVC-6M</span>
+                <h3 class="produto-titulo">Lâmina de Forro PVC Branco 6,00m x 20cm</h3>
+                <p class="produto-descricao">Cobre 1,20 m² por régua. Indicada para grandes vãos, salões comerciais e varandas sem necessidade de emendas.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 36,90 / régua</span>
+                    <span class="produto-parcelamento">Equivale a R$ 30,75 / m²</span>
+                </div>
+            </div>
+            <a href="https://wa.me! Gostaria de um orçamento do Forro PVC 6m x 20cm" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        </article>
+    </section>
+
+    <!-- ================= SEÇÃO 2: CANTONEIRAS E PEÇAS DE INSTALAÇÃO ================= -->
+    <h2 class="subtitulo-secao">Cantoneiras e Peças de Instalação</h2>
+
+    <section class="vitrine-categoria">
+        <!-- Produto 4 -->
+        <article class="produto-card">
+            <span class="selo-destaque">Barra 6m</span>
+            <div class="produto-img-box">
+                <img src="imagens/cantoneira-pvc-u.png" alt="Cantoneira Rodaforro PVC Tipo U">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: FOR-CNT-U6</span>
+                <h3 class="produto-titulo">Cantoneira Rodaforro PVC Tipo U (Barra 6m)</h3>
+                <p class="produto-descricao">Perfil de acabamento perimetral fixado nas paredes para encaixe e sustentação das pontas das lâminas.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 16,50 / barra</span>
+                    <span class="produto-parcelamento">Disponível também em barras de 3m</span>
+                </div>
+            </div>
+            <a href="https://wa.me! Gostaria de um orçamento da Cantoneira Rodaforro PVC" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        </article>
+
+        <!-- Produto 5 -->
+        <article class="produto-card">
+            <span class="selo-destaque">Barra 6m</span>
+            <div class="produto-img-box">
+                <img src="imagens/emenda-pvc-h.png" alt="Perfil Emenda PVC Tipo H">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: FOR-EMD-H6</span>
+                <h3 class="produto-titulo">Perfil Emenda PVC Tipo H (Barra 6m)</h3>
+                <p class="produto-descricao">Conector para unir duas lâminas de forro no sentido do comprimento em ambientes maiores que 6 metros.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 19,90 / barra</span>
+                    <span class="produto-parcelamento">Acabamento discreto e alinhado</span>
+                </div>
+            </div>
+            <a href="https://wa.me! Gostaria de um orçamento do Perfil Emenda Tipo H" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        </article>
+
+        <!-- Produto 6 -->
+        <article class="produto-card">
+            <span class="selo-destaque">Barra 3m</span>
+            <div class="produto-img-box">
+                <img src="imagens/metalon-galvanizado.png" alt="Metalon Galvanizado para Estrutura">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: FOR-MET-2020</span>
+            </div>
+        </article>
+    </section>
+</body>
