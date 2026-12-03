@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela de Amarração para Alvenaria Galvanizada 7,5 x 50cm - Catálogo</title>
+    <!-- Se este arquivo estiver dentro de uma subpasta (ex: pages/), use ../style.css -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ================= ESPECIFICAÇÕES TÉCNICAS - TELA DE AMARRAÇÃO (ESTILO INTERNO PADRÃO) ================= */
+        .guia-tela-container {
+            width: 100%;
+            grid-column: 1 / -1;
+            margin-top: 48px;
+            padding: 28px 24px;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #0c1b9e;
+            box-shadow: 0 2px 10px rgba(12, 27, 158, 0.04);
+        }
+
+        .guia-tla-header {
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .guia-tla-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+        }
+
+        .guia-tla-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0c1b9e;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .guia-tla-header p {
+            font-size: 14px;
+            color: #475569;
+            max-width: 820px;
+        }
+
+        .guia-tla-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .guia-tla-card {
+            flex: 1 1 260px;
+            min-width: 260px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #0c1b9e;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .guia-tla-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 30px rgba(12, 27, 158, 0.10);
+            border-color: #93c5fd;
+        }
+
+        .guia-tla-topo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .guia-tla-num {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+        }
+
+        .guia-tla-topo h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        .guia-tla-sub {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #16a34a;
+            margin-top: 2px;
+        }
+
+        .guia-tla-destaque {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+            background-color: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            border-left: 3px solid #16a34a;
+        }
+
+        .guia-tla-lista {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .guia-tla-lista li {
+            position: relative;
+            padding-left: 16px;
+            font-size: 12.5px;
+            color: #64748b;
+            line-height: 1.45;
+        }
+
+        .guia-tla-lista li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #16a34a;
+        }
+
+        .guia-tla-lista li strong {
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .guia-tela-container {
+                padding: 18px 14px;
+            }
+            .guia-tla-header h2 {
+                font-size: 20px;
+            }
+            .guia-tla-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO DA CATEGORIA -->
+    <header class="cabecalho-categoria">
+        <h1>Tela de Amarração para Alvenaria Galvanizada</h1>
+        <p>Tela metálica eletrosoldada galvanizada na medida de 7,5 x 50 cm para amarração estrutural entre pilares de concreto e alvenaria (tijolos ou blocos) e encontro entre paredes, evitando trincas e fissuras na obra.</p>
+    </header>
+
+    <!-- SEÇÃO 1: PRODUTO (UNIDADE OU CAIXA COM 50 UNIDADES) -->
+    <h2 class="subtitulo-secao">Tela Amarração 7,5 x 50 cm Galvanizada (Unidade ou Caixa c/ 50 Unid)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">7,5 x 50 cm • Unid / Cx 50</span>
+            <div class="produto-img-box">
+                <img src="imagens/tela-amarracao-alvenaria-7-5x50cm.png" alt="Tela Amarração 7,5 x 50cm Para Alvenaria Galvanizada 50 Unid">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TLA-ALV-7550</span>
+                <h3 class="produto-titulo">Tela Amarração 7,5 x 50 cm Para Alvenaria Galvanizada (Unid ou Caixa 50 Unid)</h3>
+                <p class="produto-descricao">Tela eletrosoldada em aço galvanizado anticorrosão. Vendida por unidade avulsa ou na caixa fechada com 50 peças para amarração de alvenaria em pilares e encontros de paredes.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 1,80 / un • R$ 79,90 / cx</span>
+                    <span class="produto-parcelamento">Venda avulsa (1 un) ou Caixa fechada (50 unid)</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para Tela Amarração 7,5 x 50cm Para Alvenaria Galvanizada (Unidade ou Caixa 50 Unid)" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- ESPECIFICAÇÕES TÉCNICAS DE INSTALAÇÃO -->
+    <section class="guia-tela-container">
+        <div class="guia-tla-header">
+            <span class="guia-tla-badge">Especificações Técnicas & Instalação</span>
+            <h2>Ficha Técnica e Como Instalar a Tela de Amarração 7,5 x 50 cm</h2>
+            <p>A tela de amarração absorve as tensões entre a estrutura de concreto (pilares) e a parede de alvenaria, prevenindo as rachaduras verticais tão comuns nas obras.</p>
+        </div>
+
+        <div class="guia-tla-grid">
+            <!-- CARD 01: ESPECIFICAÇÕES DO MATERIAL -->
+            <article class="guia-tla-card">
+                <div class="guia-tla-topo">
+                    <span class="guia-tla-num">01</span>
+                    <div>
+                        <h3>Especificações Técnicas</h3>
+                        <span class="guia-tla-sub">Dimensões, malha e proteção</span>
+                    </div>
+                </div>
+                <p class="guia-tla-destaque">Fabricada em arame de aço galvanizado eletrosoldado de alta aderência à argamassa:</p>
+                <ul class="guia-tla-lista">
+                    <li><strong>Dimensões da peça:</strong> <strong>7,5 cm de largura x 50 cm de comprimento</strong> (ideal para blocos de 9 cm, 11,5 cm e 14 cm).</li>
+                    <li><strong>Malha e Fio:</strong> Malha quadriculada de <strong>15 x 15 mm</strong> com fio galvanizado de <strong>1,24 mm (BWG 18)</strong> ou 1,65 mm.</li>
+                    <li><strong>Proteção Galvanizada:</strong> Revestimento de zinco que impede a ferrugem em contato com a umidade da argamassa e cimento.</li>
+                    <li><strong>Apresentação:</strong> Disponível por <strong>unidade</strong> para pequenos reparos ou <strong>caixa fechada com 50 unidades</strong>.</li>
+                </ul>
+            </article>
+
+            <!-- CARD 02: FIXAÇÃO NO PILAR (AMARRAÇÃO PILAR-ALVENARIA) -->
+            <article class="guia-tla-card">
+                <div class="guia-tla-topo">
+                    <span class="guia-tla-num">02</span>
+                    <div>
+                        <h3>Amarração Pilar x Alvenaria</h3>
+                        <span class="guia-tla-sub">Fixação mecânica e dobra em "L"</span>
+                    </div>
+                </div>
+                <p class="guia-tla-destaque">Substitui os antigos ferros chumbados (ferros-cabelo) com muito mais eficiência e rapidez:</p>
+                <ul class="guia-tla-lista">
+                    <li><strong>Dobra e fixação:</strong> Dobre cerca de <strong>10 cm</strong> da ponta da tela em ângulo de 90° (formato "L") e fixe no pilar de concreto previamente chapiscado usando <strong>finca-pinos (pistola)</strong> ou <strong>parafuso com bucha e arruela</strong>.</li>
+                    <li><strong>Embutimento na junta:</strong> Os outros <strong>40 cm</strong> ficam estendidos na horizontal exatamente sobre a junta de argamassa entre as fiadas de tijolos ou blocos.</li>
+                    <li><strong>Reboco:</strong> A tela deve ser totalmente coberta com argamassa de reboco, garantindo a proteção contra corrosão e a perfeita amarração estrutural.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+  <script src="../../ajusta-iframe.js"></script>   
+</body>
+</html>
