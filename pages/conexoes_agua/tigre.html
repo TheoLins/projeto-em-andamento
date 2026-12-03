@@ -5,6 +5,160 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conexões para Água Tigre - Catálogo</title>
     <link rel="stylesheet" href="../style.css">
+    <style>
+/* ================= GUIA TÉCNICO - UNIÕES HIDRÁULICAS (ESTILO INTERNO PADRÃO) ================= */
+.guia-unioes-container {
+    margin-top: 48px;
+    padding: 28px 24px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #0c1b9e;
+    box-shadow: 0 2px 10px rgba(12, 27, 158, 0.04);
+}
+
+.guia-unioes-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.guia-unioes-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+}
+
+.guia-unioes-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0c1b9e;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+}
+
+.guia-unioes-resumo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: #475569;
+    max-width: 850px;
+    line-height: 1.55;
+}
+
+.guia-unioes-destaque {
+    background-color: #ffffff;
+    border-left: 3px solid #16a34a;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #1e293b;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+
+.guia-unioes-subtitulo {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.guia-unioes-subtitulo::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 20px;
+    background-color: #16a34a;
+    border-radius: 4px;
+}
+
+.guia-unioes-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.uniao-app-card {
+    flex: 1 1 200px; /* Permite caber vários lado a lado e quebra quando atingir o limite */
+    min-width: 200px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #0c1b9e;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.uniao-app-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 30px rgba(12, 27, 158, 0.10);
+    border-color: #93c5fd;
+}
+
+.uniao-app-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #cbd5e1;
+}
+
+.uniao-app-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(12, 27, 158, 0.25);
+}
+
+.uniao-app-card h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.3;
+}
+
+.uniao-app-card p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .guia-unioes-container {
+        padding: 18px 14px;
+    }
+
+    .guia-unioes-header h2 {
+        font-size: 20px;
+    }
+
+    .guia-unioes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
 <body>
 
@@ -175,6 +329,126 @@
                 <h3 class="produto-titulo">Luva de Correr Água Fria Tigre</h3>
             </div>
         </article>
+    </section>
+        <!-- SEÇÃO: UNIÕES SOLDÁVEIS TIGRE (TAMANHOS PADRÕES) -->
+    <h2 class="subtitulo-secao">Uniões Soldáveis Tigre (Tamanhos Padrões)</h2>
+    <section class="vitrine-categoria">
+
+        <article class="produto-card">
+            <span class="selo-destaque">20mm (1/2")</span>
+            <div class="produto-img-box">
+                <img src="imagens/tigre-uniao-soldavel-20mm.png" alt="União Soldável 20mm Tigre">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TGR-AGU-UNI20</span>
+                <h3 class="produto-titulo">União Soldável 20mm (1/2") Água Fria Tigre</h3>
+                <p class="produto-descricao">Permite desconectar facilmente registros, filtros e ramais residenciais de 20mm sem precisar cortar a tubulação.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 8,90 / un</span>
+                    <span class="produto-parcelamento">Bitola 20mm • Com anel de vedação</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para União Soldável 20mm Tigre" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">25mm (3/4")</span>
+            <div class="produto-img-box">
+                <img src="imagens/tigre-uniao-soldavel-25mm.png" alt="União Soldável 25mm Tigre">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TGR-AGU-UNI25</span>
+                <h3 class="produto-titulo">União Soldável 25mm (3/4") Água Fria Tigre</h3>
+                <p class="produto-descricao">Padrão mais utilizado em cavaletes de hidrômetro, saídas de caixa d'água e bombas residenciais para manutenção rápida.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 11,90 / un</span>
+                    <span class="produto-parcelamento">Bitola 25mm • Mais vendida</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para União Soldável 25mm Tigre" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">32mm (1")</span>
+            <div class="produto-img-box">
+                <img src="imagens/tigre-uniao-soldavel-32mm.png" alt="União Soldável 32mm Tigre">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TGR-AGU-UNI32</span>
+                <h3 class="produto-titulo">União Soldável 32mm (1") Água Fria Tigre</h3>
+                <p class="produto-descricao">Indicada para colunas de distribuição, bombas pressurizadoras e barriletes com maior vazão de água.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 18,90 / un</span>
+                    <span class="produto-parcelamento">Bitola 32mm • Rosca central reforçada</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para União Soldável 32mm Tigre" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+
+        <article class="produto-card">
+            <span class="selo-destaque">50mm (1.1/2")</span>
+            <div class="produto-img-box">
+                <img src="imagens/tigre-uniao-soldavel-50mm.png" alt="União Soldável 50mm Tigre">
+            </div>
+            <div class="produto-info">
+                <span class="produto-codigo">CÓD: TGR-AGU-UNI50</span>
+                <h3 class="produto-titulo">União Soldável 50mm (1.1/2") Água Fria Tigre</h3>
+                <p class="produto-descricao">Alta capacidade de vazão para barriletes principais de caixas d'água, piscinas e sistemas de recalque predial.</p>
+                <div class="produto-preco-box">
+                    <span class="produto-preco">R$ 34,90 / un</span>
+                    <span class="produto-parcelamento">Bitola 50mm • Uso predial e piscinas</span>
+                </div>
+                <a href="https://wa.me! Gostaria de um orçamento para União Soldável 50mm Tigre" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+            </div>
+        </article>
+    </section>
+        <!-- INFORMAÇÕES TÉCNICAS SOBRE UNIÕES HIDRÁULICAS -->
+<section class="guia-unioes-container">
+    <div class="guia-unioes-header">
+        <span class="guia-unioes-badge">Guia Técnico & Manutenção</span>
+        <h2>Para que servem as Uniões Soldáveis?</h2>
+        <div class="guia-unioes-resumo">
+            <p>As uniões são conexões desmontáveis usadas para ligar dois trechos de tubulação permitindo desconectá-los facilmente para manutenção, limpeza ou troca de equipamentos sem precisar serrar ou quebrar os canos.</p>
+            <p class="guia-unioes-destaque">Diferente de uma luva comum (que é colada ou rosqueada de forma fixa), a união possui uma porca central e um anel de vedação interno. Basta desrosquear essa porca para separar os tubos naquele ponto exato.</p>
+        </div>
+    </div>
+
+    <h3 class="guia-unioes-subtitulo">Principais Aplicações</h3>
+
+    <div class="guia-unioes-grid">
+        <article class="uniao-app-card">
+            <div class="uniao-app-topo">
+                <span class="uniao-app-num">01</span>
+                <h4>Instalação de bombas e motores</h4>
+            </div>
+            <p>Colocadas na entrada e na saída de motobombas (como em piscinas, poços ou pressurizadores) para que o equipamento possa ser retirado para conserto e recolocado no mesmo lugar em minutos.</p>
+        </article>
+
+        <article class="uniao-app-card">
+            <div class="uniao-app-topo">
+                <span class="uniao-app-num">02</span>
+                <h4>Filtros, cavaletes e hidrômetros</h4>
+            </div>
+            <p>Facilitam a desmontagem periódica para troca de elementos filtrantes, areia de filtro ou substituição de medidores e registros.</p>
+        </article>
+
+        <article class="uniao-app-card">
+            <div class="uniao-app-topo">
+                <span class="uniao-app-num">03</span>
+                <h4>Fechamento de circuitos (anéis hidráulicos)</h4>
+            </div>
+            <p>Quando dois tubos rígidos já estão fixos nas extremidades e precisam ser interligados no meio, a união permite fechar a linha sem precisar dobrar ou forçar os canos.</p>
+        </article>
+
+        <article class="uniao-app-card">
+            <div class="uniao-app-topo">
+                <span class="uniao-app-num">04</span>
+                <h4>Transição entre materiais diferentes</h4>
+            </div>
+            <p>Ajudam a conectar tubulações de materiais distintos (como PVC com metal ou cobre) em pontos que exigem acesso futuro.</p>
+        </article>
+    </div>
+</section>
     </section>
   <script src="../../ajusta-iframe.js"></script>
 </body>
