@@ -220,7 +220,7 @@
                     <ul class="submenu">
                     <li><a href="pages/impermeabilizantes/mantas_asfalticas_liquidas.html" target="conteudo-frame">Mantas Asfálticas e Líquidas</a></li>
                     <li><a href="pages/impermeabilizantes/impermeabilizantes_fundacao.html" target="conteudo-frame">Impermeabilizantes para Fundação</a></li>
-                    <li><a href="pages/impermeabilizantes/fitas_multiuso_vedatudo.html" target="conteudo-frame">Fitas Multiuso Vedatudo</a></li>
+                    <li><a href="pages/impermeabilizantes/fitas_multiuso_vedatudo.html" target="conteudo-frame">Fitas Multiuso & Vedatudo</a></li>
                     <li><a href="pages/impermeabilizantes/aditivos_impermeabilizantes.html" target="conteudo-frame">Aditivos Impermeabilizantes</a></li>
                 </ul>
             </li>
@@ -321,31 +321,45 @@
     </div>
 
     <!-- Iframe onde os links do menu vão abrir -->
-<iframe
-    scrolling="no"
-    name="conteudo-frame"
-    id="conteudoFrame" 
-    class="iframe-conteudo" 
-    style="width: 100%; height: 100vh; border: none; display: block;">
-    
-</iframe>
-    <!-- Sua vitrine atual -->
+        <!-- Seu iframe e a vitrine inicial -->
+    <iframe
+        scrolling="no"
+        name="conteudo-frame"
+        id="conteudoFrame" 
+        class="iframe-conteudo" 
+        style="width: 100%; border: none; display: none; overflow: hidden;">
+    </iframe>
+
     <div id="productsGrid"></div>
 </main>
-    <!-- Arquivo JavaScript Unificado -->
-    <script src="script.js"></script>
-    
+
+<!-- Arquivo JavaScript Unificado -->
+<script src="script.js"></script>
+
+<!-- BLOCO DO CÓDIGO DE AJUSTE DO IFRAME -->
 <script>
-  const iframe = document.querySelector('.iframe-conteudo');
-  if (iframe) {
-    iframe.onload = function() {
-      try {
-        iframe.style.height = iframe.contentWindow.document.body.scrollHeight + 40 + 'px';
-      } catch (e) {
-        iframe.style.height = '2000px';
-      }
-    };
-  }
+    const iframe = document.getElementById('conteudoFrame');
+    const vitrineInicial = document.getElementById('productsGrid');
+
+    // Abre o iframe ao clicar nos menus ou nos ícones flutuantes
+    document.querySelectorAll('a[target="conteudo-frame"]').forEach(link => {
+        link.addEventListener('click', function() {
+            if (iframe) {
+                iframe.style.height = '200px';
+                iframe.style.display = 'block';
+            }
+            if (vitrineInicial) {
+                vitrineInicial.style.display = 'none';
+            }
+        });
+    });
+
+    // 👇 SEU CÓDIGO ENTRA EXATAMENTE AQUI 👇
+    window.addEventListener('message', function(event) {
+        if (event.data && event.data.tipo === 'alturaIframe' && iframe) {
+            iframe.style.height = event.data.valor + 'px';
+        }
+    });
 </script>
 </body>
 </html>
