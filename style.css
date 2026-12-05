@@ -6,17 +6,19 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 /* ================= BOTÃO HOME CASINHA NO TOPO ================= */
+/* ================= BOTÃO HOME CASINHA NO TOPO ================= */
 .btn-home-topo {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 999;
+    position: absolute !important;
+    top: 50% !important;
+    left: 12px !important;
+    transform: translateY(-50%) !important;
+    z-index: 9999;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 9px 16px;
-    background: rgba(12, 27, 158, 0.88); /* Azul da marca com leve transparência */
-    backdrop-filter: blur(6px); /* Efeito vidro moderno sobre a imagem de fundo */
+    background: rgba(12, 27, 158, 0.88);
+    backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     color: #ffffff;
     font-size: 14px;
@@ -28,36 +30,24 @@
     transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-home-topo svg {
-    flex-shrink: 0;
-    transition: transform 0.2s ease;
-}
-
 .btn-home-topo:hover {
     background: #1d4ed8;
-    transform: translateY(-2px);
+    transform: translateY(calc(-50% - 2px)) !important;
     box-shadow: 0 6px 18px rgba(12, 27, 158, 0.45);
     border-color: #ffffff;
 }
 
-.btn-home-topo:hover svg {
-    transform: scale(1.12);
-}
-
-/* Ajuste para celular */
 @media (max-width: 600px) {
     .btn-home-topo {
-        position: absolute;
-        top: 230px; /* Ajusta para o meio exato da altura do banner no celular */
-        left: 10px;
-        transform: translateY(-50%);
-        padding: 7px 12px;
+        top: 55px !important; /* Sobe o botão para ficar acima do carrossel e abaixo do título */
+        left: 8px !important;
+        transform: none !important; /* Remove o deslocamento vertical do PC */
+        padding: 6px 11px;
         font-size: 12px;
-        z-index: 999;
     }
 
     .btn-home-topo:hover {
-        transform: translateY(calc(-50% - 2px));
+        transform: translateY(-2px) !important;
     }
 
     .btn-home-topo svg {
@@ -65,6 +55,7 @@
         height: 16px;
     }
 }
+
 
     .carrossel-container {
         order: 3; /* Carrossel vem depois do botão */
@@ -82,7 +73,7 @@
         width: 16px;
         height: 16px;
     }
-}
+
 
 
 body {
