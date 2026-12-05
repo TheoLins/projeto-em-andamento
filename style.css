@@ -255,26 +255,30 @@ body {
     display: block !important;
 }
 
-/* Ajuste no celular */
+/* ================= AJUSTE PARA APARELHOS MÓVEIS (CELULAR) ================= */
 @media (max-width: 600px) {
-    .btn-home-topo {
-        top: 90px !important;
-        left: 8px !important;
-        transform: none !important;
-        padding: 6px 11px;
-        font-size: 12px;
+    .titulo-banner-animado {
+        /* 1. Controla o comprimento (largura) do fundo branco */
+        min-width: unset !important;
+        width: fit-content !important;     /* Encurta o fundo ao tamanho exato do conteúdo */
+        max-width: 90% !important;         /* Impede de encostar nas bordas da tela, mostrando os cantos arredondados */
+        padding: 4px 14px !important;      /* Espaço interno nas laterais (14px) */
+
+        /* 2. Centraliza a caixa branca e a palavra "São Pedro" dentro dela */
+        margin: 0 auto !important;         /* Centraliza o fundo branco no meio da tela */
+        display: flex !important;
+        justify-content: center !important;/* Centraliza o ícone + texto dentro do fundo branco */
+        align-items: center !important;
+        text-align: center !important;
     }
 
-    .btn-home-topo:hover {
-        transform: translateY(-2px) !important;
-    }
-
-    .btn-home-topo svg {
-        width: 16px;
-        height: 16px;
+    /* Garante que o conteúdo interno (imagem ou texto) não estoure a largura no celular */
+    .titulo-banner-animado img {
+        height: 26px !important;           /* Reduz proporcionalmente no celular */
+        width: auto !important;
+        max-width: 100% !important;
     }
 }
-
 /* 4. Garante que o banner no PC tenha espaço suficiente sem cortar os botões do WhatsApp */
 .banner-topo {
     height: auto !important;
