@@ -1,3 +1,37 @@
+// ================= CONTROLE DO IFRAME E BARRA DE BUSCA =================
+const iframe = document.getElementById('conteudo-frame');
+const vitrineInicial = document.getElementById('productsGrid');
+const searchInput = document.getElementById('searchInput');
+
+function abrirNoIframe(url) {
+    if (vitrineInicial) {
+        vitrineInicial.style.display = 'none'; // Esconde a vitrine inicial
+    }
+    if (searchInput) {
+        searchInput.value = ''; // Limpa a busca ao abrir nova página
+    }
+    if (iframe) {
+        iframe.src = url;
+        iframe.style.display = 'block';
+        iframe.classList.add('ativo');
+    }
+}
+
+// Esconde a barra de pesquisa duplicada dentro da página carregada no iframe
+if (iframe) {
+    iframe.addEventListener('load', () => {
+        try {
+            const docInterno = iframe.contentDocument || iframe.contentWindow.document;
+            const containerInterno = docInterno.querySelector('.barra-busca-container');
+            if (containerInterno) {
+                containerInterno.style.display = 'none';
+            }
+        } catch (err) {
+            console.warn('Acesso ao iframe restrito pelo navegador:', err);
+        }
+    });
+}
+
 const btnInicio = document.getElementById('btnInicioTopo');
 if (btnInicio) {
     btnInicio.addEventListener('click', function(e) {
@@ -5,9 +39,14 @@ if (btnInicio) {
         if (iframe) {
             iframe.style.display = 'none'; // Esconde o iframe da categoria aberta
             iframe.src = 'about:blank';    // Limpa a página interna
+            iframe.classList.remove('ativo');
         }
         if (vitrineInicial) {
-            vitrineInicial.style.display = 'grid'; // Volta a mostrar a vitrine inicial (ou 'block')
+            vitrineInicial.style.display = 'grid'; // Volta a mostrar a vitrine inicial
+        }
+        if (searchInput) {
+            searchInput.value = '';
+            renderGrid(listaProdutos); // Restaura todos os produtos na tela inicial
         }
         window.scrollTo({ top: 0, behavior: 'smooth' }); // Sobe suavemente para o topo
     });
@@ -75,7 +114,6 @@ const listaProdutos = [
 ];
 
 const productsGrid = document.getElementById('productsGrid');
-const searchInput = document.getElementById('searchInput');
 
 if (productsGrid) {
     productsGrid.style.display = 'grid';
@@ -129,28 +167,41 @@ function renderGrid(produtos) {
     });
 }
 
+// ================= BUSCA UNIFICADA (PÁGINA INICIAL + IFRAME) =================
 if (searchInput) {
     searchInput.addEventListener('input', (e) => {
-        document.querySelectorAll('.categoria-card').forEach(c => c.classList.remove('ativo'));
+        const term = e.target.value;
+        const iframeAberto = iframe && iframe.classList.contains('ativo') && iframe.style.display !== 'none';
 
-        const term = e.target.value.toLowerCase();
-        const filtered = listaProdutos.filter(item => 
-            item.nome.toLowerCase().includes(term)
-        );
-        renderGrid(filtered);
+        if (iframeAberto) {
+            try {
+                const docInterno = iframe.contentDocument || iframe.contentWindow.document;
+                const inputInterno = docInterno.querySelector('#searchInput, input[type="search"], input[type="text"]');
+                
+                if (inputInterno) {
+                    inputInterno.value = term;
+                    inputInterno.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+            } catch (err) {
+                console.warn('Não foi possível filtrar dentro do iframe:', err);
+            }
+        } else {
+            document.querySelectorAll('.categoria-card').forEach(c => c.classList.remove('ativo'));
+            const filtered = listaProdutos.filter(item => 
+                item.nome.toLowerCase().includes(term.toLowerCase())
+            );
+            renderGrid(filtered);
+        }
     });
 }
 
-// ================= INICIALIZAÇÃO E CONTROLE DO IFRAME =================
-document.addEventListener('DOMContentLoaded', () => {
-    iniciarCarrossel();
-    // ================= EFEITO QUADRINHOS NO LOGO DO TOPO =================
+// ================= EFEITO QUADRINHOS NO LOGO DO TOPO =================
 function iniciarLogoQuadrinhos() {
     const gridOverlay = document.getElementById('logoGridOverlay');
     if (!gridOverlay) return;
 
-    const cols = 20; // Acompanha o formato mais comprido
-    const rows = 4;  // Acompanha o formato menos alto
+    const cols = 20;
+    const rows = 4;
     gridOverlay.innerHTML = '';
 
     for (let r = 0; r < rows; r++) {
@@ -171,25 +222,26 @@ function iniciarLogoQuadrinhos() {
             const atraso = (r * 90) + (c * 15);
 
             setTimeout(() => {
-                tile.classList.add('revelado');
-            }, atraso);
-        });
-    });
+tile.classList.add('revelado');
+}, atraso);
+});
+});
 }
-
-
-    // 2. Controle dos LINKS DO MENU LATERAL
-    const linksMenu = document.querySelectorAll('.submenu a, .submenu-lateral a');
-    linksMenu.forEach(link => {
-        link.setAttribute('target', 'conteudo-frame');
-
-        link.addEventListener('click', (e) => {
-            const href = link.getAttribute('href');
-            
-            if (href && href !== '#' && !href.startsWith('#')) {
-                e.preventDefault();
-                abrirNoIframe(href);
-            }
-        });
-    });
+// ================= INICIALIZAÇÃO E CONTROLE DO IFRAME =================
+document.addEventListener('DOMContentLoaded', () => {
+iniciarCarrossel();
+iniciarLogoQuadrinhos();
+renderGrid(listaProdutos);
+// Controle dos LINKS DO MENU e CARDS DE CATEGORIA
+const linksMenu = document.querySelectorAll('.submenu a, .submenu-lateral a, .categoria-card');
+linksMenu.forEach(link => {
+link.setAttribute('target', 'conteudo-frame');
+link.addEventListener('click', (e) => {
+const href = link.getAttribute('href');
+if (href && href !== '#' && !href.startsWith('#')) {
+e.preventDefault();
+abrirNoIframe(href);
+}
+});
+});
 });
