@@ -99,7 +99,7 @@
 /* ================= BOTÃO HOME CASINHA NO TOPO ================= */
 .btn-home-topo {
     position: absolute !important;
-    top: 33px !important; /* Metade exata dos 260px do banner no PC */
+    top: 55px !important; /* Metade exata dos 260px do banner no PC */
     left: 16px !important;
     transform: translateY(-50%) !important;
     z-index: 9999;
