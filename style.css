@@ -143,10 +143,6 @@
         max-width: 100% !important;
     }
 }
-
-
-
-
     .carrossel-container {
         order: 3; /* Carrossel vem depois do botão */
     }
@@ -163,8 +159,6 @@
         width: 16px;
         height: 16px;
     }
-
-
 
 body {
     background-color: #f8fafc;
@@ -257,6 +251,12 @@ body {
 
 /* ================= AJUSTE PARA APARELHOS MÓVEIS (CELULAR) ================= */
 @media (max-width: 600px) {
+    /* Esconde o botão Início somente no celular */
+    .btn-home-topo,
+    #btnInicioTopo {
+        display: none !important;
+    }
+
     .titulo-banner-animado {
         /* 1. Controla o comprimento (largura) do fundo branco */
         min-width: unset !important;
@@ -279,6 +279,7 @@ body {
         max-width: 100% !important;
     }
 }
+
 /* 4. Garante que o banner no PC tenha espaço suficiente sem cortar os botões do WhatsApp */
 .banner-topo {
     height: auto !important;
