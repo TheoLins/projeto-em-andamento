@@ -132,7 +132,7 @@
     .titulo-banner-animado {
         min-width: unset !important;
         width: fit-content !important;   /* Encurta o fundo branco exatamente ao tamanho da logo */
-        max-width: 94% !important;       /* Garante margem nas duas laterais da tela do celular */
+        max-width: 78% !important;       /* Garante margem nas duas laterais da tela do celular */
         padding: padding: 4px 10px !important;   /* Bordas laterais mais compactas */
         margin: 0 auto !important;
     }
