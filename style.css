@@ -130,7 +130,7 @@
 /* Mantém exatamente como você aprovou no celular */
 @media (max-width: 600px) {
     .btn-home-topo {
-        top: 55px !important;
+        top: 90px !important;
         left: 8px !important;
         transform: none !important;
         padding: 6px 11px;
@@ -259,13 +259,23 @@ body {
 
 /* Ajuste no celular */
 @media (max-width: 600px) {
-    .titulo-banner-animado {
-        min-width: unset !important;
-        width: 92% !important;
-        padding: 5px 16px !important;
+    .btn-home-topo {
+        top: 90px !important;
+        left: 8px !important;
+        transform: none !important;
+        padding: 6px 11px;
+        font-size: 12px;
+    }
+
+    .btn-home-topo:hover {
+        transform: translateY(-2px) !important;
+    }
+
+    .btn-home-topo svg {
+        width: 16px;
+        height: 16px;
     }
 }
-
 
 /* 4. Garante que o banner no PC tenha espaço suficiente sem cortar os botões do WhatsApp */
 .banner-topo {
