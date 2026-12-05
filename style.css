@@ -46,12 +46,25 @@
 
 /* Ajuste para celular */
 @media (max-width: 600px) {
+    .titulo-banner-animado {
+        order: 1; /* Título fica primeiro (no topo) */
+    }
+
     .btn-home-topo {
-        top: 10px;
-        left: 10px;
-        transform: none; /* Remove o deslocamento vertical no celular */
-        padding: 7px 12px;
-        font-size: 12.5px;
+        position: static; /* Deixa de flutuar sobre os elementos */
+        transform: none;
+        order: 2; /* Botão fica logo abaixo do título */
+        align-self: flex-start; /* Alinha o botão à esquerda */
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .carrossel-container {
+        order: 3; /* Carrossel vem depois do botão */
+    }
+
+    .whatsapp-banner-box {
+        order: 4; /* Caixa do WhatsApp fica por último */
     }
 
     .btn-home-topo:hover {
@@ -59,8 +72,8 @@
     }
 
     .btn-home-topo svg {
-        width: 18px;
-        height: 18px;
+        width: 16px;
+        height: 16px;
     }
 }
 
