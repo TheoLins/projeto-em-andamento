@@ -891,3 +891,50 @@ padding-left: 50px;
 flex: 1 1 150px;
 }
 }
+/* ================= AJUSTE COMPLETO PARA APARELHOS MÓVEIS ================= */
+@media (max-width: 600px) {
+    /* 1. Desce mais o botão Início no celular */
+    .btn-home-topo {
+        top: 88px !important;           /* Desce o botão para ficar bem abaixo da pílula branca */
+        left: 10px !important;
+        transform: none !important;
+        padding: 6px 12px !important;
+        font-size: 12px !important;
+    }
+
+    .btn-home-topo:hover {
+        transform: translateY(-2px) !important;
+    }
+
+    /* 2. Diminui a largura do fundo branco e centraliza ele inteiro na tela do celular */
+    .logo-banner-wrapper {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 0 10px !important;
+        margin: 0 auto !important;
+    }
+
+    .logo-pilula-hd {
+        width: 88% !important;          /* Encurta o fundo branco para os dois cantos arredondados aparecerem */
+        max-width: 310px !important;
+        height: auto !important;
+        aspect-ratio: 5.3 / 1 !important;
+        padding: 4px 12px !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+    }
+
+    /* 3. Centraliza a casinha e a frase SÃO PEDRO dentro do fundo branco sem cortar a letra O */
+    .logo-svg-hd {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        display: block !important;
+        margin: 0 auto !important;
+    }
+}
