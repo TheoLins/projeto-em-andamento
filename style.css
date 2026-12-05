@@ -127,25 +127,23 @@
     border-color: #ffffff;
 }
 
-/* Mantém exatamente como você aprovou no celular */
+/* Ajuste no celular para mostrar os cantos arredondados dos dois lados */
 @media (max-width: 600px) {
-    .btn-home-topo {
-        top: 90px !important;
-        left: 8px !important;
-        transform: none !important;
-        padding: 6px 11px;
-        font-size: 12px;
+    .titulo-banner-animado {
+        min-width: unset !important;
+        width: fit-content !important;   /* Encurta o fundo branco exatamente ao tamanho da logo */
+        max-width: 94% !important;       /* Garante margem nas duas laterais da tela do celular */
+        padding: 4px 16px !important;    /* Bordas laterais mais compactas */
+        margin: 0 auto !important;
     }
 
-    .btn-home-topo:hover {
-        transform: translateY(-2px) !important;
-    }
-
-    .btn-home-topo svg {
-        width: 16px;
-        height: 16px;
+    .titulo-banner-animado img {
+        height: 28px !important;         /* Diminui proporcionalmente a imagem no celular */
+        width: auto !important;
+        max-width: 100% !important;
     }
 }
+
 
 
 
