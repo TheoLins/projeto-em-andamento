@@ -255,25 +255,27 @@ body {
     display: block !important;
 }
 
-/* Ajuste do botão Início apenas para aparelhos móveis */
-@media (max-width: 600px) {
-    .btn-home-topo {
-        top: 78px !important; /* Desce o botão para ficar com folga abaixo do logotipo São Pedro */
-        left: 8px !important;
-        transform: none !important;
-        padding: 6px 11px;
-        font-size: 12px;
+/* ================= AJUSTE DO LOGOTIPO NO CELULAR ================= */
+@media (max-width: 992px) {
+    .logo-banner-wrapper {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important; /* Centraliza o fundo branco na tela do celular */
+        align-items: center !important;
+        padding: 0 8px !important;
     }
 
-    .btn-home-topo:hover {
-        transform: translateY(-2px) !important;
+    .logo-pilula-hd {
+        width: 94% !important;             /* Faz o fundo branco caber com folga nos dois lados da tela */
+        max-width: 340px !important;       /* Mantém a proporção exata para a palavra SÃO PEDRO não cortar */
+        height: auto !important;
+        aspect-ratio: 5.3 / 1 !important;
+        padding: 4px 14px !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
     }
-
-    .btn-home-topo svg {
-        width: 16px;
-        height: 16px;
-    }
-}
 
     .logo-svg-hd {
         width: 100% !important;
