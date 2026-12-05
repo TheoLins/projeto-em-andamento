@@ -6,11 +6,10 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 /* ================= BOTÃO HOME CASINHA NO TOPO ================= */
-/* ================= BOTÃO HOME CASINHA NO TOPO ================= */
 .btn-home-topo {
     position: absolute !important;
-    top: 50% !important;
-    left: 12px !important;
+    top: 130px !important; /* Metade exata dos 260px do banner no PC */
+    left: 16px !important;
     transform: translateY(-50%) !important;
     z-index: 9999;
     display: inline-flex;
@@ -37,11 +36,12 @@
     border-color: #ffffff;
 }
 
+/* Mantém exatamente como você aprovou no celular */
 @media (max-width: 600px) {
     .btn-home-topo {
-        top: 55px !important; /* Sobe o botão para ficar acima do carrossel e abaixo do título */
+        top: 55px !important;
         left: 8px !important;
-        transform: none !important; /* Remove o deslocamento vertical do PC */
+        transform: none !important;
         padding: 6px 11px;
         font-size: 12px;
     }
@@ -55,6 +55,7 @@
         height: 16px;
     }
 }
+
 
 
     .carrossel-container {
