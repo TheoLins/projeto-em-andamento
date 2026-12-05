@@ -144,45 +144,39 @@ if (searchInput) {
 // ================= INICIALIZAÇÃO E CONTROLE DO IFRAME =================
 document.addEventListener('DOMContentLoaded', () => {
     iniciarCarrossel();
-    renderGrid(listaProdutos);
+    // ================= EFEITO QUADRINHOS NO LOGO DO TOPO =================
+function iniciarLogoQuadrinhos() {
+    const gridOverlay = document.getElementById('logoGridOverlay');
+    if (!gridOverlay) return;
 
-    const iframe = document.getElementById('conteudoFrame');
-    const vitrine = document.getElementById('productsGrid');
-    const barraBusca = document.querySelector('.barra-busca-container');
-    const barraCategorias = document.querySelector('.categorias-flutuantes-container');
+    const cols = 20; // Acompanha o formato mais comprido
+    const rows = 4;  // Acompanha o formato menos alto
+    gridOverlay.innerHTML = '';
 
-    // Função única para abrir qualquer página no iframe e esconder a vitrine inicial
-    function abrirNoIframe(url) {
-        if (iframe) {
-            iframe.src = url;
-            iframe.classList.add('ativo');
-            iframe.style.display = 'block';
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            const tile = document.createElement('div');
+            tile.classList.add('logo-tile');
+            tile.dataset.row = r;
+            tile.dataset.col = c;
+            gridOverlay.appendChild(tile);
         }
-        if (vitrine) vitrine.style.display = 'none';
-        if (barraBusca) barraBusca.style.display = 'none';
-        if (barraCategorias) barraCategorias.style.display = 'none';
     }
 
-    // 1. Controle dos ÍCONES FLUTUANTES
-    const cardsCategoria = document.querySelectorAll('.categoria-card');
-    cardsCategoria.forEach(card => {
-        card.setAttribute('target', 'conteudo-frame');
+    const tiles = gridOverlay.querySelectorAll('.logo-tile');
+    requestAnimationFrame(() => {
+        tiles.forEach((tile) => {
+            const r = parseInt(tile.dataset.row, 10);
+            const c = parseInt(tile.dataset.col, 10);
+            const atraso = (r * 90) + (c * 15);
 
-        card.addEventListener('click', (event) => {
-            const href = card.getAttribute('href');
-
-            // Se o ícone tiver uma página real (ex: pages/churrasqueiras_grelhas/...)
-            if (href && href !== '#' && !href.startsWith('#')) {
-                event.preventDefault(); // Evita abrir fora do iframe
-                cardsCategoria.forEach(c => c.classList.remove('ativo'));
-                card.classList.add('ativo');
-                abrirNoIframe(href);
-            } else {
-                // Caso o ícone ainda esteja com "#", apenas evita o salto da tela
-                event.preventDefault();
-            }
+            setTimeout(() => {
+                tile.classList.add('revelado');
+            }, atraso);
         });
     });
+}
+
 
     // 2. Controle dos LINKS DO MENU LATERAL
     const linksMenu = document.querySelectorAll('.submenu a, .submenu-lateral a');
