@@ -255,37 +255,30 @@ body {
     display: block !important;
 }
 
-/* ================= AJUSTE DO LOGOTIPO NO CELULAR ================= */
-@media (max-width: 992px) {
-    .logo-banner-wrapper {
-        width: 100% !important;
+/* ================= AJUSTE PARA APARELHOS MÓVEIS (CELULAR) ================= */
+@media (max-width: 600px) {
+    .titulo-banner-animado {
+        /* 1. Controla o comprimento (largura) do fundo branco */
+        min-width: unset !important;
+        width: fit-content !important;     /* Encurta o fundo ao tamanho exato do conteúdo */
+        max-width: 78% !important;         /* Impede de encostar nas bordas da tela, mostrando os cantos arredondados */
+        padding: 4px 10px !important;      /* Espaço interno nas laterais (14px) */
+
+        /* 2. Centraliza a caixa branca e a palavra "São Pedro" dentro dela */
+        margin: 0 auto !important;         /* Centraliza o fundo branco no meio da tela */
         display: flex !important;
-        justify-content: center !important; /* Centraliza o fundo branco na tela do celular */
+        justify-content: center !important;/* Centraliza o ícone + texto dentro do fundo branco */
         align-items: center !important;
-        padding: 0 8px !important;
+        text-align: center !important;
     }
 
-    .logo-pilula-hd {
-        width: 94% !important;             /* Faz o fundo branco caber com folga nos dois lados da tela */
-        max-width: 340px !important;       /* Mantém a proporção exata para a palavra SÃO PEDRO não cortar */
-        height: auto !important;
-        aspect-ratio: 5.3 / 1 !important;
-        padding: 4px 14px !important;
-        margin: 0 auto !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-    }
-
-    .logo-svg-hd {
-        width: 100% !important;
-        height: 100% !important;
+    /* Garante que o conteúdo interno (imagem ou texto) não estoure a largura no celular */
+    .titulo-banner-animado img {
+        height: 26px !important;           /* Reduz proporcionalmente no celular */
+        width: auto !important;
         max-width: 100% !important;
-        display: block !important;
-        margin: 0 auto !important;
     }
 }
-
 /* 4. Garante que o banner no PC tenha espaço suficiente sem cortar os botões do WhatsApp */
 .banner-topo {
     height: auto !important;
