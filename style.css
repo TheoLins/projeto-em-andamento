@@ -160,8 +160,8 @@
         height: 16px;
     }
 
-body {
-    background-color: #f8fafc;
+html, body {
+    overflow: hidden !important;
 }
 
 /* Container do Topo com Imagem Laranja em Segundo Plano */
@@ -939,3 +939,17 @@ flex: 1 1 150px;
         margin: 0 auto !important;
     }
 }
+
+/* ================= FOTOS DO CARROSSEL NO TAMANHO ORIGINAL ================= */
+.carrossel-container .foto-produto {
+    width: auto !important;
+    height: auto !important;
+    max-width: 28% !important; /* Evita que uma imagem gigante quebre o layout da tela */
+    max-height: none !important;
+    padding: 0 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background-color: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
