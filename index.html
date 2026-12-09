@@ -361,8 +361,7 @@
     <!-- Iframe onde os links do menu vão abrir -->
         <!-- Seu iframe e a vitrine inicial -->
    <iframe id="conteudo-frame" name="conteudo-frame" class="iframe-conteudo" src="about:blank" scrolling="no"></iframe>
-
-    <div id="productsGrid"></div>
+     <div id="productsGrid"></div>
 </main>
 
 <!-- Arquivo JavaScript Unificado -->
@@ -392,6 +391,45 @@
             iframe.style.height = event.data.valor + 'px';
         }
     });
-</script>
+    <!-- código JS termina aqui -->
+    </script>
+
+<style>
+    .rodape-discreto {
+        display: block !important;
+        width: 100% !important;
+        margin-top: 35px !important;
+        padding: 14px 15px !important;
+        border-top: 1px solid #cbd5e1 !important;
+        text-align: center !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 12px !important;
+        color: #64748b !important;
+        background-color: #f8fafc !important;
+        line-height: 1.5 !important;
+        clear: both !important;
+    }
+
+    .rodape-discreto a {
+        color: #475569 !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+    }
+
+    .rodape-discreto a:hover {
+        color: #f97316 !important;
+        text-decoration: underline !important;
+    }
+</style>
+
+<footer class="rodape-discreto">
+    Todos os direitos reservados à 
+    <a href="mailto:thelmolinhares@gmail.com">thelmolinhares@gmail.com</a> 
+    (desenvolvedor frontend) • 
+    <a href="https://universotera.blogspot.com/" target="_blank" rel="noopener noreferrer">
+        https://universotera.blogspot.com/
+    </a>
+</footer>
+
 </body>
 </html>
