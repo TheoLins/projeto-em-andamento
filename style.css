@@ -963,64 +963,68 @@ flex: 1 1 150px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
-/* ================= AJUSTE DO CARROSSEL PARA TABLETS E CELULARES ================= */
+/* ================= CARROSSEL NO CELULAR E TABLET IGUAL AO PC ================= */
 @media (max-width: 992px) {
     .carrossel-container {
         padding: 4px 36px !important;
     }
 
+    /* Mantém foto e texto lado a lado e com a mesma altura, igual ao PC */
     .slide-produto {
-        flex-direction: column !important;
-        align-items: center !important;
-        gap: 8px !important;
+        flex-direction: row !important;
+        align-items: stretch !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        text-align: left !important;
     }
 
-    /* Aumenta o tamanho da foto do produto no celular e tablet */
+    /* Imagem cheia, sem fundo/padding branco e com cantos arredondados */
     .carrossel-container .foto-produto {
-        width: 170px !important;
-        height: 170px !important;
-        max-width: 65% !important;
-        max-height: 170px !important;
-        object-fit: contain !important;
-        padding: 8px !important;
-        background-color: #ffffff !important;
+        width: 115px !important;
+        height: auto !important;
+        max-width: 38% !important;
+        max-height: none !important;
+        object-fit: cover !important;
+        padding: 0 !important;
+        background-color: transparent !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+    }
+
+    /* Caixa escura compacta ao lado da imagem */
+    .info-produto {
+        flex: 1 !important;
+        width: auto !important;
+        max-width: 240px !important;
+        padding: 8px 12px !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+        border-top: none !important;
+        border-left: 4px solid #f97316 !important;
         border-radius: 12px !important;
     }
 
-    /* Deixa a caixa escura de texto mais compacta e proporcional */
-    .info-produto {
-        width: 100% !important;
-        max-width: 290px !important;
-        padding: 8px 14px !important;
-        align-items: center !important;
-        text-align: center !important;
-        border-left: none !important;
-        border-top: 4px solid #f97316 !important;
-    }
-
-    /* Diminui a etiqueta laranja */
+    /* Textos proporcionais para caberem sem esticar a altura */
     .etiqueta-oferta {
-        font-size: 9px !important;
-        padding: 2px 7px !important;
+        font-size: 8.5px !important;
+        padding: 2px 6px !important;
         margin-bottom: 4px !important;
     }
 
-    /* Diminui o nome do produto */
     .info-produto h2 {
-        font-size: 13px !important;
+        font-size: 12px !important;
         line-height: 1.2 !important;
         margin-bottom: 4px !important;
     }
 
-    /* Diminui o valor do preço */
     .info-produto .preco {
-        font-size: 18px !important;
+        font-size: 17px !important;
     }
 
-    /* Ajusta o tamanho das setas laterais para não cobrir a foto maior */
+    /* Setas laterais compactas */
     .seta-carrossel {
-        font-size: 16px !important;
-        padding: 7px 11px !important;
+        font-size: 15px !important;
+        padding: 6px 10px !important;
     }
 
     .seta-carrossel.anterior {
