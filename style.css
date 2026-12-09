@@ -172,7 +172,7 @@ html::-webkit-scrollbar,
 body::-webkit-scrollbar {
     display: none; /* Chrome, Safari e Opera */
 }
-
+    
 
 /* Container do Topo com Imagem Laranja em Segundo Plano */
 .banner-topo {
@@ -963,3 +963,71 @@ flex: 1 1 150px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
+/* ================= AJUSTE DO CARROSSEL PARA TABLETS E CELULARES ================= */
+@media (max-width: 992px) {
+    .carrossel-container {
+        padding: 4px 36px !important;
+    }
+
+    .slide-produto {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    /* Aumenta o tamanho da foto do produto no celular e tablet */
+    .carrossel-container .foto-produto {
+        width: 170px !important;
+        height: 170px !important;
+        max-width: 65% !important;
+        max-height: 170px !important;
+        object-fit: contain !important;
+        padding: 8px !important;
+        background-color: #ffffff !important;
+        border-radius: 12px !important;
+    }
+
+    /* Deixa a caixa escura de texto mais compacta e proporcional */
+    .info-produto {
+        width: 100% !important;
+        max-width: 290px !important;
+        padding: 8px 14px !important;
+        align-items: center !important;
+        text-align: center !important;
+        border-left: none !important;
+        border-top: 4px solid #f97316 !important;
+    }
+
+    /* Diminui a etiqueta laranja */
+    .etiqueta-oferta {
+        font-size: 9px !important;
+        padding: 2px 7px !important;
+        margin-bottom: 4px !important;
+    }
+
+    /* Diminui o nome do produto */
+    .info-produto h2 {
+        font-size: 13px !important;
+        line-height: 1.2 !important;
+        margin-bottom: 4px !important;
+    }
+
+    /* Diminui o valor do preço */
+    .info-produto .preco {
+        font-size: 18px !important;
+    }
+
+    /* Ajusta o tamanho das setas laterais para não cobrir a foto maior */
+    .seta-carrossel {
+        font-size: 16px !important;
+        padding: 7px 11px !important;
+    }
+
+    .seta-carrossel.anterior {
+        left: 4px !important;
+    }
+
+    .seta-carrossel.proximo {
+        right: 4px !important;
+    }
+}
