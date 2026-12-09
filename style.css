@@ -13,11 +13,12 @@
     padding: 0;
 }
 
+/* Trecho 1 (no topo do style.css) */
 .logo-pilula-hd {
     position: relative;
-    width: 340px; /* Mais comprido */
+    width: 360px;
     max-width: 90vw;
-    aspect-ratio: 5.3 / 1; /* Proporção bem mais baixa e horizontal */
+    aspect-ratio: 5.9 / 1; /* Proporção exata de 796 / 135 */
     background-color: #ffffff;
     border-radius: 999px;
     padding: 4px 18px;
@@ -27,6 +28,7 @@
     align-items: center;
     justify-content: center;
 }
+
 
 .logo-svg-hd {
     width: 100%;
@@ -89,12 +91,22 @@
     transform: scale(0.4);
 }
 
-@media (max-width: 992px) {
+/* Trecho 2 (dentro de @media (max-width: 600px) no final do style.css) */
+@media (max-width: 600px) {
     .logo-pilula-hd {
-        width: 260px;
-        padding: 3px 12px;
+        width: 88% !important;
+        max-width: 310px !important;
+        height: auto !important;
+        aspect-ratio: 5.9 / 1 !important; /* Atualizado de 5.3 / 1 para 5.9 / 1 */
+        padding: 4px 14px !important;
+        margin: 0 auto !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
     }
 }
+
 
 /* ================= BOTÃO HOME CASINHA NO TOPO ================= */
 .btn-home-topo {
@@ -1034,4 +1046,5 @@ flex: 1 1 150px;
     .seta-carrossel.proximo {
         right: 4px !important;
     }
+
 }
