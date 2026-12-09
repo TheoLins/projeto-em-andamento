@@ -5,17 +5,29 @@ const searchInput = document.getElementById('searchInput');
 
 function abrirNoIframe(url) {
     if (vitrineInicial) {
-        vitrineInicial.style.display = 'none'; // Esconde a vitrine inicial
+        vitrineInicial.style.display = 'none';
     }
     if (searchInput) {
-        searchInput.value = ''; // Limpa a busca ao abrir nova página
+        searchInput.value = '';
     }
     if (iframe) {
+        iframe.style.height = '100px'; // Reseta a altura antes de carregar a nova página
         iframe.src = url;
         iframe.style.display = 'block';
         iframe.classList.add('ativo');
     }
 }
+
+// Aplica a altura exata enviada pelo ajusta-iframe.js sem somar pixels extras
+window.addEventListener('message', (event) => {
+    if (event.data && event.data.tipo === 'alturaIframe') {
+        if (iframe && iframe.classList.contains('ativo')) {
+            iframe.style.height = event.data.valor + 'px';
+        }
+    }
+});
+
+
 
 // Esconde a barra de pesquisa duplicada dentro da página carregada no iframe
 if (iframe) {

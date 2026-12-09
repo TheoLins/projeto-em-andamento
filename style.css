@@ -160,9 +160,19 @@
         height: 16px;
     }
 
+/* Mantém a rolagem funcionando, mas esconde visualmente a barra lateral */
 html, body {
-    overflow: hidden !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Edge / IE */
 }
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari e Opera */
+}
+
 
 /* Container do Topo com Imagem Laranja em Segundo Plano */
 .banner-topo {

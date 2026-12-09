@@ -1,8 +1,14 @@
 function avisarAltura() {
-    // Mede apenas a altura real do conteúdo (sem considerar a altura esticada do iframe)
+    // Garante que o conteúdo interno não esteja cortado por overflow: hidden
+    document.documentElement.style.overflow = 'visible';
+    document.body.style.overflow = 'visible';
+    document.body.style.height = 'auto';
+
+    // Mede a altura real de todo o conteúdo
     const alturaReal = Math.max(
         document.body.scrollHeight,
-        document.body.offsetHeight
+        document.body.offsetHeight,
+        document.documentElement.scrollHeight
     );
     window.parent.postMessage({ tipo: 'alturaIframe', valor: alturaReal }, '*');
 }
@@ -10,6 +16,6 @@ function avisarAltura() {
 window.addEventListener('load', avisarAltura);
 window.addEventListener('resize', avisarAltura);
 
-// Observa mudanças no tamanho real do conteúdo interno
+// Observa mudanças no tamanho real do conteúdo interno (imagens, buscas, etc.)
 const observador = new ResizeObserver(avisarAltura);
 observador.observe(document.body);
