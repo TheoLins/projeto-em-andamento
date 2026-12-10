@@ -899,11 +899,10 @@ main {
 
 /* ================= AJUSTE ESPECÍFICO PARA CELULARES ================= */
 @media (max-width: 600px) {
-    .logo-svg-hd {
-        transform: scale(0.85) !important;
-        transform-origin: center center !important;
+    .btn-home-topo,
+    #btnInicioTopo {
+        display: none !important;
     }
-}
 
     .titulo-banner-animado {
         min-width: unset !important;
