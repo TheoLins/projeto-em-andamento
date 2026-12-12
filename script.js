@@ -234,26 +234,100 @@ function iniciarLogoQuadrinhos() {
             const atraso = (r * 90) + (c * 15);
 
             setTimeout(() => {
-tile.classList.add('revelado');
-}, atraso);
-});
-});
+                tile.classList.add('revelado');
+            }, atraso);
+        });
+    });
 }
+
+// ================= FUNÇÃO DA LUPA NOS PRODUTOS =================
+function iniciarLupaProdutos(zoom = 2.5) {
+    // Injeta o estilo da lupa automaticamente na página
+    if (!document.getElementById('estilo-lupa-global')) {
+        const style = document.createElement('style');
+        style.id = 'estilo-lupa-global';
+        style.textContent = `
+            #lupa-global {
+                position: fixed;
+                border: 3px solid #ff6600;
+                border-radius: 50%;
+                width: 170px;
+                height: 170px;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+                pointer-events: none;
+                display: none;
+                background-repeat: no-repeat;
+                background-color: #ffffff;
+                z-index: 999999;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    // Cria o círculo da lupa no body caso ainda não exista
+    let lupa = document.getElementById('lupa-global');
+    if (!lupa) {
+        lupa = document.createElement('div');
+        lupa.id = 'lupa-global';
+        document.body.appendChild(lupa);
+    }
+
+    // Monitora o movimento do mouse sobre qualquer produto
+    document.addEventListener('mousemove', function(e) {
+        const img = e.target.closest('img');
+
+        // Ignora logotipos, ícones de categoria e imagens pequenas
+        if (
+            !img ||
+            img.src.includes('icone_') ||
+            img.src.includes('logo') ||
+            img.width < 90
+        ) {
+            lupa.style.display = 'none';
+            return;
+        }
+
+        const rect = img.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+            lupa.style.display = 'none';
+            return;
+        }
+
+        img.style.cursor = 'crosshair';
+        lupa.style.display = 'block';
+        lupa.style.backgroundImage = `url('${img.src}')`;
+        lupa.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+
+        const metade = lupa.offsetWidth / 2;
+        lupa.style.left = `${e.clientX - metade}px`;
+        lupa.style.top = `${e.clientY - metade}px`;
+
+        const bgX = (x * zoom) - metade;
+        const bgY = (y * zoom) - metade;
+        lupa.style.backgroundPosition = `-${bgX}px -${bgY}px`;
+    });
+}
+
 // ================= INICIALIZAÇÃO E CONTROLE DO IFRAME =================
 document.addEventListener('DOMContentLoaded', () => {
-iniciarCarrossel();
-iniciarLogoQuadrinhos();
-renderGrid(listaProdutos);
-// Controle dos LINKS DO MENU e CARDS DE CATEGORIA
-const linksMenu = document.querySelectorAll('.submenu a, .submenu-lateral a, .categoria-card');
-linksMenu.forEach(link => {
-link.setAttribute('target', 'conteudo-frame');
-link.addEventListener('click', (e) => {
-const href = link.getAttribute('href');
-if (href && href !== '#' && !href.startsWith('#')) {
-e.preventDefault();
-abrirNoIframe(href);
-}
-});
-});
+    iniciarCarrossel();
+    iniciarLogoQuadrinhos();
+    renderGrid(listaProdutos);
+    iniciarLupaProdutos(2.5); // Ativa a lupa em todos os produtos (2.5x de zoom)
+
+    // Controle dos LINKS DO MENU e CARDS DE CATEGORIA
+    const linksMenu = document.querySelectorAll('.submenu a, .submenu-lateral a, .categoria-card');
+    linksMenu.forEach(link => {
+        link.setAttribute('target', 'conteudo-frame');
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (href && href !== '#' && !href.startsWith('#')) {
+                e.preventDefault();
+                abrirNoIframe(href);
+            }
+        });
+    });
 });
