@@ -1,183 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tubos de PVC Esgoto Tigre</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #333;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cabecalho-categoria {
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 24px;
+      border-left: 5px solid #004a99;
+    }
+
+    .cabecalho-categoria h1 {
+      font-size: 26px;
+      color: #004a99;
+      margin-bottom: 10px;
+    }
+
+    .cabecalho-categoria p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .subtitulo-secao {
+      font-size: 20px;
+      color: #222;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e0e4e8;
+    }
+
+    .grid-produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card-produto {
+      background-color: #ffffff;
+      border: 1px solid #e0e4e8;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card-produto:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .tag-medida {
+      display: inline-block;
+      background-color: #e6f0fa;
+      color: #004a99;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .img-container {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background-color: #fff;
+    }
+
+    .img-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .codigo-produto {
+      font-size: 12px;
+      color: #888;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-produto h3 {
+      font-size: 17px;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .descricao-produto {
+      font-size: 13.5px;
+      color: #666;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .caixa-precos {
+      background-color: #f8f9fa;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      border: 1px solid #edf0f2;
+    }
+
+    .caixa-precos p {
+      font-size: 14px;
+      color: #333;
+      margin: 4px 0;
+    }
+
+    .caixa-precos strong {
+      color: #004a99;
+    }
+
+    .valor-destaque {
+      font-weight: 700;
+      color: #1b7e3c;
+    }
+
+    .btn-orcamento {
+      display: block;
+      text-align: center;
+      background-color: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-orcamento:hover {
+      background-color: #1ebe5d;
+    }
+  </style>
+</head>
 <body>
 
-    <!-- ================= CABEÇALHO DA CATEGORIA ================= -->
+  <div class="container">
     <header class="cabecalho-categoria">
-        <h1>Tubos de PVC Esgoto Tigre</h1>
-        <p>Linha completa de tubos de PVC para esgoto predial (branco) da marca Tigre em milímetros e polegadas para redes de coleta e escoamento. Escolha entre a barra inteira de 6 metros ou a venda fracionada por metro.</p>
+      <h1>Tubos de PVC Esgoto Tigre</h1>
+      <p>Linha completa de tubos de PVC para esgoto predial (branco) da marca Tigre em milímetros e polegadas para redes de coleta e escoamento. Escolha entre a barra inteira de 6 metros ou a venda fracionada por metro.</p>
     </header>
-    <link rel="stylesheet" href="../style.css">
-    <style>
-        /* Separação visual interna dos dois preços na mesma div */
-        .preco-opcao {
-            display: flex;
-            flex-direction: column;
-            padding: 4px 0;
-        }
-        .preco-opcao + .preco-opcao {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px solid #e2e8f0;
-        }
-        .preco-rotulo {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #64748b;
-            letter-spacing: 0.4px;
-        }
-        .produto-preco-metro {
-            font-size: 16px;
-            font-weight: 800;
-            color: #16a34a;
-        }
-    </style>
-    <!-- ================= SEÇÃO: TUBOS DE ESGOTO TIGRE ================= -->
+
     <h2 class="subtitulo-secao">Tubos de Esgoto Tigre • Barra 6m e Por Metro</h2>
 
-    <section class="vitrine-categoria">
-        <!-- Produto 1: 40mm (1.1/2") -->
-        <article class="produto-card">
-            <span class="selo-destaque">40mm • 1.1/2"</span>
-            <div class="produto-img-box">
-                <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 40mm 1.1/2 polegada">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TIG-ESG-40</span>
-                <h3 class="produto-titulo">Tubo de Esgoto Tigre 40mm (1.1/2")</h3>
-                <p class="produto-descricao">Indicado para ramais de descarga de pias de cozinha, lavatórios, tanques e máquinas de lavar.</p>
-                <div class="produto-preco-box">
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Barra inteira (6 metros):</span>
-                        <span class="produto-preco">Sobre Consulta</span>
-                    </div>
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Venda fracionada:</span>
-                        <span class="produto-preco-metro">Sobre Consulta</span>
-                    </div>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento do Tubo de Esgoto Tigre 40mm (1.1/2) - Barra 6m ou Metro" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
+    <div class="grid-produtos">
 
-        <!-- Produto 2: 50mm (2") -->
-        <article class="produto-card">
-            <span class="selo-destaque">50mm • 2"</span>
-            <div class="produto-img-box">
-                <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 50mm 2 polegadas">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TIG-ESG-50</span>
-                <h3 class="produto-titulo">Tubo de Esgoto Tigre 50mm (2")</h3>
-                <p class="produto-descricao">Utilizado em ramais de esgoto secundário, saída de caixas sifonadas, ralos e sistemas de ventilação.</p>
-                <div class="produto-preco-box">
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Barra inteira (6 metros):</span>
-                        <span class="produto-preco">Sobre Consulta</span>
-                    </div>
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Venda fracionada:</span>
-                        <span class="produto-preco-metro">Sobre Consulta</span>
-                    </div>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento do Tubo de Esgoto Tigre 50mm (2) - Barra 6m ou Metro" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
+      <!-- 40mm -->
+      <div class="card-produto">
+        <span class="tag-medida">40mm • 1.1/2"</span>
+        <div class="img-container">
+          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 40mm 1.1/2 polegada">
+        </div>
+        <span class="codigo-produto">CÓD: TIG-ESG-40</span>
+        <h3>Tubo de Esgoto Tigre 40mm (1.1/2")</h3>
+        <p class="descricao-produto">Indicado para ramais de descarga de pias de cozinha, lavatórios, tanques e máquinas de lavar.</p>
+        <div class="caixa-precos">
+          <p><strong>Barra inteira (6m):</strong> <span class="valor-destaque">R$ 69,90</span></p>
+          <p><strong>Venda fracionada (1m):</strong> <span class="valor-destaque">R$ 11,90</span></p>
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+      </div>
 
-        <!-- Produto 3: 75mm (3") -->
-        <article class="produto-card">
-            <span class="selo-destaque">75mm • 3"</span>
-            <div class="produto-img-box">
-                <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 75mm 3 polegadas">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TIG-ESG-75</span>
-                <h3 class="produto-titulo">Tubo de Esgoto Tigre 75mm (3")</h3>
-                <p class="produto-descricao">Ideal para colunas de ventilação, tubos de queda de águas servidas e escoamento pluvial residencial.</p>
-                <div class="produto-preco-box">
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Barra inteira (6 metros):</span>
-                        <span class="produto-preco">Sobre Consulta</span>
-                    </div>
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Venda fracionada:</span>
-                        <span class="produto-preco-metro">Sobre Consulta</span>
-                    </div>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento do Tubo de Esgoto Tigre 75mm (3) - Barra 6m ou Metro" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
+      <!-- 50mm -->
+      <div class="card-produto">
+        <span class="tag-medida">50mm • 2"</span>
+        <div class="img-container">
+          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 50mm 2 polegadas">
+        </div>
+        <span class="codigo-produto">CÓD: TIG-ESG-50</span>
+        <h3>Tubo de Esgoto Tigre 50mm (2")</h3>
+        <p class="descricao-produto">Utilizado em ramais de esgoto secundário, saída de caixas sifonadas, ralos e sistemas de ventilação.</p>
+        <div class="caixa-precos">
+          <p><strong>Barra inteira (6m):</strong> <span class="valor-destaque">R$ 94,90</span></p>
+          <p><strong>Venda fracionada (1m):</strong> <span class="valor-destaque">R$ 18,90</span></p>
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+      </div>
 
-        <!-- Produto 4: 100mm (4") -->
-        <article class="produto-card">
-            <span class="selo-destaque">100mm • 4"</span>
-            <div class="produto-img-box">
-                <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 100mm 4 polegadas">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TIG-ESG-100</span>
-                <h3 class="produto-titulo">Tubo de Esgoto Tigre 100mm (4")</h3>
-                <p class="produto-descricao">Bitola principal para saída de vasos sanitários, coletores prediais, subcoletores e tubos de queda.</p>
-                <div class="produto-preco-box">
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Barra inteira (6 metros):</span>
-                        <span class="produto-preco">Sobre Consulta</span>
-                    </div>
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Venda fracionada:</span>
-                        <span class="produto-preco-metro">Sobre Consulta</span>
-                    </div>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento do Tubo de Esgoto Tigre 100mm (4) - Barra 6m ou Metro" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
+      <!-- 75mm -->
+      <div class="card-produto">
+        <span class="tag-medida">75mm • 3"</span>
+        <div class="img-container">
+          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 75mm 3 polegadas">
+        </div>
+        <span class="codigo-produto">CÓD: TIG-ESG-75</span>
+        <h3>Tubo de Esgoto Tigre 75mm (3")</h3>
+        <p class="descricao-produto">Ideal para colunas de ventilação, tubos de queda de águas servidas e escoamento pluvial residencial.</p>
+        <div class="caixa-precos">
+          <p><strong>Barra inteira (6m):</strong> <span class="valor-destaque">R$ 159,90</span></p>
+          <p><strong>Venda fracionada (1m):</strong> <span class="valor-destaque">R$ 28,90</span></p>
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+      </div>
 
-        <!-- Produto 5: 150mm (6") -->
-        <article class="produto-card">
-            <span class="selo-destaque">150mm • 6"</span>
-            <div class="produto-img-box">
-                <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 150mm 6 polegadas">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TIG-ESG-150</span>
-                <h3 class="produto-titulo">Tubo de Esgoto Tigre 150mm (6")</h3>
-                <p class="produto-descricao">Indicado para coletores gerais de edifícios, condomínios, galpões comerciais e redes de drenagem.</p>
-                <div class="produto-preco-box">
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Barra inteira (6 metros):</span>
-                        <span class="produto-preco">Sobre Consulta</span>
-                    </div>
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Venda fracionada:</span>
-                        <span class="produto-preco-metro">Sobre Consulta</span>
-                    </div>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento do Tubo de Esgoto Tigre 150mm (6) - Barra 6m ou Metro" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
+      <!-- 100mm -->
+      <div class="card-produto">
+        <span class="tag-medida">100mm • 4"</span>
+        <div class="img-container">
+          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 100mm 4 polegadas">
+        </div>
+        <span class="codigo-produto">CÓD: TIG-ESG-100</span>
+        <h3>Tubo de Esgoto Tigre 100mm (4")</h3>
+        <p class="descricao-produto">Bitola principal para saída de vasos sanitários, coletores prediais, subcoletores e tubos de queda.</p>
+        <div class="caixa-precos">
+          <p><strong>Barra inteira (6m):</strong> <span class="valor-destaque">R$ 129,90</span></p>
+          <p><strong>Venda fracionada (1m):</strong> <span class="valor-destaque">R$ 25,90</span></p>
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+      </div>
 
-        <!-- Produto 6: 200mm (8") -->
-        <article class="produto-card">
-            <span class="selo-destaque">200mm • 8"</span>
-            <div class="produto-img-box">
-                <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 200mm 8 polegadas">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TIG-ESG-200</span>
-                <h3 class="produto-titulo">Tubo de Esgoto Tigre 200mm (8")</h3>
-                <p class="produto-descricao">Bitola de alta vazão para redes coletoras principais, obras comerciais, industriais e drenagem pluvial.</p>
-                <div class="produto-preco-box">
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Barra inteira (6 metros):</span>
-                        <span class="produto-preco">Sobre Consulta</span>
-                    </div>
-                    <div class="preco-opcao">
-                        <span class="preco-rotulo">Venda fracionada:</span>
-                        <span class="produto-preco-metro">Sobre Consulta</span>
-                    </div>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento do Tubo de Esgoto Tigre 200mm (8) - Barra 6m ou Metro" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
-    </section>
-<script src="../../../ajusta-iframe.js"></script>
+      <!-- 150mm -->
+      <div class="card-produto">
+        <span class="tag-medida">150mm • 6"</span>
+        <div class="img-container">
+          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 150mm 6 polegadas">
+        </div>
+        <span class="codigo-produto">CÓD: TIG-ESG-150</span>
+        <h3>Tubo de Esgoto Tigre 150mm (6")</h3>
+        <p class="descricao-produto">Indicado para coletores gerais de edifícios, condomínios, galpões comerciais e redes de drenagem.</p>
+        <div class="caixa-precos">
+          <p><strong>Barra inteira (6m):</strong> <span class="valor-destaque">R$ 419,90</span></p>
+          <p><strong>Venda fracionada (1m):</strong> <span class="valor-destaque">R$ 81,90</span></p>
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+      </div>
+
+      <!-- 200mm -->
+      <div class="card-produto">
+        <span class="tag-medida">200mm • 8"</span>
+        <div class="img-container">
+          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 200mm 8 polegadas">
+        </div>
+        <span class="codigo-produto">CÓD: TIG-ESG-200</span>
+        <h3>Tubo de Esgoto Tigre 200mm (8")</h3>
+        <p class="descricao-produto">Bitola de alta vazão para redes coletoras principais, obras comerciais, industriais e drenagem pluvial.</p>
+        <div class="caixa-precos">
+          <p><strong>Barra inteira (6m):</strong> Sobre Consulta</p>
+          <p><strong>Venda fracionada (1m):</strong> Sobre Consulta</p>
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+      </div>
+
+    </div>
+  </div>
+      <script src="../../../ajusta-iframe.js"></script>
 </body>
+</html>
