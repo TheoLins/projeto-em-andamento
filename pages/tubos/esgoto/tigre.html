@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tubos de PVC Esgoto Tigre</title>
+  <title>Tubos de PVC Esgoto Tigre - São Pedro Materiais para Construção</title>
   <style>
     * {
       box-sizing: border-box;
@@ -164,118 +164,370 @@
     .btn-orcamento:hover {
       background-color: #1ebe5d;
     }
-  </style>
+    /* Fundo escuro da tela suspensa */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.65);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal-overlay.ativo {
+  display: flex;
+}
+
+/* Caixa branca central */
+.modal-box {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: abrirModal 0.25s ease-out;
+}
+
+@keyframes abrirModal {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.btn-fechar-modal {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-fechar-modal:hover {
+  color: #111;
+}
+
+.modal-box h3 {
+  color: #004a99;
+  font-size: 20px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.modal-subtitulo {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 18px;
+}
+
+/* Lista vertical das lojas */
+.lista-lojas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-loja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #f8f9fa;
+  border: 1px solid #e0e4e8;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Botão verde do WhatsApp (esquerda) */
+.btn-whats-loja {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #25d366;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 50px;
+  white-space: nowrap;
+  min-width: 155px;
+  transition: background-color 0.2s;
+}
+
+.btn-whats-loja:hover {
+  background-color: #1ebe5d;
+}
+
+/* Endereço e link do Maps (direita) */
+.info-endereco {
+  flex: 1;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.35;
+}
+
+.link-maps {
+  display: inline-block;
+  margin-top: 4px;
+  color: #004a99;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 12.5px;
+}
+
+.link-maps:hover {
+  text-decoration: underline;
+}
+
+/* Ajuste para celular */
+@media (max-width: 480px) {
+  .item-loja {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btn-whats-loja {
+    width: 100%;
+  }
+}
+</style>
 </head>
 <body>
 
   <div class="container">
-    <header class="cabecalho-categoria">
+    <div class="cabecalho-categoria">
       <h1>Tubos de PVC Esgoto Tigre</h1>
       <p>Linha completa de tubos de PVC para esgoto predial (branco) da marca Tigre em milímetros e polegadas para redes de coleta e escoamento. Escolha entre a barra inteira de 6 metros ou a venda fracionada por metro.</p>
-    </header>
+    </div>
 
     <h2 class="subtitulo-secao">Tubos de Esgoto Tigre • Barra 6m e Por Metro</h2>
 
     <div class="grid-produtos">
-
       <!-- 40mm -->
       <div class="card-produto">
-        <span class="tag-medida">40mm • 1.1/2"</span>
-        <div class="img-container">
-          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 40mm 1.1/2 polegada">
-        </div>
-        <span class="codigo-produto">CÓD: TIG-ESG-40</span>
+        <span class="badge-medida">40mm • 1.1/2"</span>
+        <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 40mm 1.1/2 polegada">
+        <div class="codigo-produto">CÓD: TIG-ESG-40</div>
         <h3>Tubo de Esgoto Tigre 40mm (1.1/2")</h3>
         <p class="descricao-produto">Indicado para ramais de descarga de pias de cozinha, lavatórios, tanques e máquinas de lavar.</p>
-        <div class="caixa-precos">
-          <p><strong>Barra inteira (6m):</strong> <span class="valor-destaque">R$ 69,90</span></p>
-          <p><strong>Venda fracionada (1m):</strong> <span class="valor-destaque">R$ 11,90</span></p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span><strong>Barra inteira (6m):</strong></span>
+            <span class="preco-valor">R$ 69,90</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda fracionada (1m):</strong></span>
+            <span class="preco-valor">R$ 11,90</span>
+          </div>
         </div>
-        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        <button class="btn-orcamento" onclick="abrirModal('Tubo de Esgoto Tigre 40mm (1.1/2&quot;)')">Solicitar Orçamento</button>
       </div>
 
       <!-- 50mm -->
       <div class="card-produto">
-        <span class="tag-medida">50mm • 2"</span>
-        <div class="img-container">
-          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 50mm 2 polegadas">
-        </div>
-        <span class="codigo-produto">CÓD: TIG-ESG-50</span>
+        <span class="badge-medida">50mm • 2"</span>
+        <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 50mm 2 polegadas">
+        <div class="codigo-produto">CÓD: TIG-ESG-50</div>
         <h3>Tubo de Esgoto Tigre 50mm (2")</h3>
         <p class="descricao-produto">Utilizado em ramais de esgoto secundário, saída de caixas sifonadas, ralos e sistemas de ventilação.</p>
-        <div class="caixa-precos">
-          <p><strong>Barra inteira (6m):</strong> <span class="valor-destaque">R$ 94,90</span></p>
-          <p><strong>Venda fracionada (1m):</strong> <span class="valor-destaque">R$ 18,90</span></p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span><strong>Barra inteira (6m):</strong></span>
+            <span class="preco-valor">R$ 94,90</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda fracionada (1m):</strong></span>
+            <span class="preco-valor">R$ 18,90</span>
+          </div>
         </div>
-        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        <button class="btn-orcamento" onclick="abrirModal('Tubo de Esgoto Tigre 50mm (2&quot;)')">Solicitar Orçamento</button>
       </div>
 
       <!-- 75mm -->
       <div class="card-produto">
-        <span class="tag-medida">75mm • 3"</span>
-        <div class="img-container">
-          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 75mm 3 polegadas">
-        </div>
-        <span class="codigo-produto">CÓD: TIG-ESG-75</span>
+        <span class="badge-medida">75mm • 3"</span>
+        <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 75mm 3 polegadas">
+        <div class="codigo-produto">CÓD: TIG-ESG-75</div>
         <h3>Tubo de Esgoto Tigre 75mm (3")</h3>
         <p class="descricao-produto">Ideal para colunas de ventilação, tubos de queda de águas servidas e escoamento pluvial residencial.</p>
-        <div class="caixa-precos">
-          <p><strong>Barra inteira (6m):</strong> <span class="valor-destaque">R$ 159,90</span></p>
-          <p><strong>Venda fracionada (1m):</strong> <span class="valor-destaque">R$ 28,90</span></p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span><strong>Barra inteira (6m):</strong></span>
+            <span class="preco-valor">R$ 159,90</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda fracionada (1m):</strong></span>
+            <span class="preco-valor">R$ 28,90</span>
+          </div>
         </div>
-        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        <button class="btn-orcamento" onclick="abrirModal('Tubo de Esgoto Tigre 75mm (3&quot;)')">Solicitar Orçamento</button>
       </div>
 
       <!-- 100mm -->
       <div class="card-produto">
-        <span class="tag-medida">100mm • 4"</span>
-        <div class="img-container">
-          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 100mm 4 polegadas">
-        </div>
-        <span class="codigo-produto">CÓD: TIG-ESG-100</span>
+        <span class="badge-medida">100mm • 4"</span>
+        <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 100mm 4 polegadas">
+        <div class="codigo-produto">CÓD: TIG-ESG-100</div>
         <h3>Tubo de Esgoto Tigre 100mm (4")</h3>
         <p class="descricao-produto">Bitola principal para saída de vasos sanitários, coletores prediais, subcoletores e tubos de queda.</p>
-        <div class="caixa-precos">
-          <p><strong>Barra inteira (6m):</strong> <span class="valor-destaque">R$ 129,90</span></p>
-          <p><strong>Venda fracionada (1m):</strong> <span class="valor-destaque">R$ 25,90</span></p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span><strong>Barra inteira (6m):</strong></span>
+            <span class="preco-valor">R$ 129,90</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda fracionada (1m):</strong></span>
+            <span class="preco-valor">R$ 25,90</span>
+          </div>
         </div>
-        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        <button class="btn-orcamento" onclick="abrirModal('Tubo de Esgoto Tigre 100mm (4&quot;)')">Solicitar Orçamento</button>
       </div>
 
       <!-- 150mm -->
       <div class="card-produto">
-        <span class="tag-medida">150mm • 6"</span>
-        <div class="img-container">
-          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 150mm 6 polegadas">
-        </div>
-        <span class="codigo-produto">CÓD: TIG-ESG-150</span>
+        <span class="badge-medida">150mm • 6"</span>
+        <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 150mm 6 polegadas">
+        <div class="codigo-produto">CÓD: TIG-ESG-150</div>
         <h3>Tubo de Esgoto Tigre 150mm (6")</h3>
         <p class="descricao-produto">Indicado para coletores gerais de edifícios, condomínios, galpões comerciais e redes de drenagem.</p>
-        <div class="caixa-precos">
-          <p><strong>Barra inteira (6m):</strong> <span class="valor-destaque">R$ 419,90</span></p>
-          <p><strong>Venda fracionada (1m):</strong> <span class="valor-destaque">R$ 81,90</span></p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span><strong>Barra inteira (6m):</strong></span>
+            <span class="preco-valor">R$ 419,90</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda fracionada (1m):</strong></span>
+            <span class="preco-valor">R$ 81,90</span>
+          </div>
         </div>
-        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        <button class="btn-orcamento" onclick="abrirModal('Tubo de Esgoto Tigre 150mm (6&quot;)')">Solicitar Orçamento</button>
       </div>
 
       <!-- 200mm -->
       <div class="card-produto">
-        <span class="tag-medida">200mm • 8"</span>
-        <div class="img-container">
-          <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 200mm 8 polegadas">
-        </div>
-        <span class="codigo-produto">CÓD: TIG-ESG-200</span>
+        <span class="badge-medida">200mm • 8"</span>
+        <img src="img/tubo_esgoto_tigre.jpg" alt="Tubo de Esgoto Tigre 200mm 8 polegadas">
+        <div class="codigo-produto">CÓD: TIG-ESG-200</div>
         <h3>Tubo de Esgoto Tigre 200mm (8")</h3>
         <p class="descricao-produto">Bitola de alta vazão para redes coletoras principais, obras comerciais, industriais e drenagem pluvial.</p>
-        <div class="caixa-precos">
-          <p><strong>Barra inteira (6m):</strong> Sobre Consulta</p>
-          <p><strong>Venda fracionada (1m):</strong> Sobre Consulta</p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span><strong>Barra inteira (6m):</strong></span>
+            <span class="preco-valor">Sobre Consulta</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda fracionada (1m):</strong></span>
+            <span class="preco-valor">Sobre Consulta</span>
+          </div>
         </div>
-        <a href="https://wa.me." target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
+        <button class="btn-orcamento" onclick="abrirModal('Tubo de Esgoto Tigre 200mm (8&quot;)')">Solicitar Orçamento</button>
       </div>
-
     </div>
   </div>
-      <script src="../../../ajusta-iframe.js"></script>
+
+<script src="../../../ajusta-iframe.js"></script>
+<!-- Tela Suspensa (Modal) -->
+<div id="modalOrcamento" class="modal-overlay" onclick="fecharModalFora(event)">
+  <div class="modal-box">
+    <button class="btn-fechar-modal" onclick="fecharModal()">&times;</button>
+    <h3>Escolha a loja mais perto de você</h3>
+    <p class="modal-subtitulo" id="produtoSelecionadoTexto">Solicitar orçamento</p>
+
+    <div class="lista-lojas">
+      <!-- LOJA 1 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551532634170" data-telefone="551532634170" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 1 (Matriz)
+        </a>
+        <div class="info-endereco">
+          <span>R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/dir/-23.3570304,-47.6910218/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o,+R.+Cel.+Eug%C3%AAnio+Motta,+713+-+Centro,+Boituva+-+SP,+18550-000/@-23.3355714,-47.7010298,12.13z/data=!4m9!4m8!1m1!4e1!1m5!1m1!1s0x94c5e3558926d9d1:0x9f55b8bf62a6ac17!2m2!1d-47.6685513!2d-23.2828733?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+
+      <!-- LOJA 2 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551533634636" data-telefone="551533634636" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 2
+        </a>
+        <div class="info-endereco">
+          <span>Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.3006107,-47.6497839,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e23494cdb29f:0x3650644b2e8496af!8m2!3d-23.3006107!4d-47.6497839!16s%2Fg%2F1tdx574s?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+
+      <!-- LOJA 3 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551533632526" data-telefone="551533632526" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 3
+        </a>
+        <div class="info-endereco">
+          <span>Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.2868844,-47.6809073,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e371b20204f7:0x3e1b79ac70073d53!8m2!3d-23.2868893!4d-47.6783324!16s%2Fg%2F11q1d9p0q5?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+
+      <!-- LOJA 4 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551532661054" data-telefone="551532661054" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 4
+        </a>
+        <div class="info-endereco">
+          <span>Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.3540517,-47.696038,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e75e313e1a7d:0xa19114ff3793e429!8m2!3d-23.3540517!4d-47.6934631!16s%2Fg%2F11r8v56prb?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const botoesOrcamento = document.querySelectorAll(".btn-orcamento");
+    const modal = document.getElementById("modalOrcamento");
+    const textoProduto = document.getElementById("produtoSelecionadoTexto");
+    const linksWhats = document.querySelectorAll(".link-dinamico-whats");
+
+    botoesOrcamento.forEach(function (botao) {
+      botao.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const card = botao.closest(".card-produto");
+        const nomeProduto = card ? card.querySelector("h3").innerText : "um produto";
+
+        textoProduto.innerText = "Orçamento: " + nomeProduto;
+
+        const mensagem = encodeURIComponent("Olá! Gostaria de solicitar um orçamento para: " + nomeProduto);
+        linksWhats.forEach(function (link) {
+          const numero = link.getAttribute("data-telefone");
+          link.href = "https://wa.me/" + numero + "?text=" + mensagem;
+        });
+
+        modal.classList.add("ativo");
+      });
+    });
+  });
+
+  function fecharModal() {
+    document.getElementById("modalOrcamento").classList.remove("ativo");
+  }
+
+  function fecharModalFora(event) {
+    if (event.target.id === "modalOrcamento") {
+      fecharModal();
+    }
+  }
+</script>
 </body>
 </html>
