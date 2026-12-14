@@ -414,7 +414,7 @@
     </div>
   </div>
       <script src="../../../ajusta-iframe.js"></script>
-      <!-- Tela Suspensa (Modal) -->
+<!-- Tela Suspensa (Modal) -->
 <div id="modalOrcamento" class="modal-overlay" onclick="fecharModalFora(event)">
   <div class="modal-box">
     <button class="btn-fechar-modal" onclick="fecharModal()">&times;</button>
@@ -424,7 +424,7 @@
     <div class="lista-lojas">
       <!-- LOJA 1 -->
       <div class="item-loja">
-        <a href="#" data-telefone="https://wa.me/551532634170" class="btn-whats-loja link-dinamico-whats" target="_blank">
+        <a href="https://wa.me/551532634170" data-telefone="551532634170" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
           <span>💬</span> Loja 1 (Matriz)
         </a>
         <div class="info-endereco">
@@ -435,7 +435,7 @@
 
       <!-- LOJA 2 -->
       <div class="item-loja">
-        <a href="#" data-telefone="https://wa.me/551533634636" class="btn-whats-loja link-dinamico-whats" target="_blank">
+        <a href="https://wa.me/551533634636" data-telefone="551533634636" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
           <span>💬</span> Loja 2
         </a>
         <div class="info-endereco">
@@ -446,7 +446,7 @@
 
       <!-- LOJA 3 -->
       <div class="item-loja">
-        <a href="#" data-telefone="https://wa.me/551533632526" class="btn-whats-loja link-dinamico-whats" target="_blank">
+        <a href="https://wa.me/551533632526" data-telefone="551533632526" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
           <span>💬</span> Loja 3
         </a>
         <div class="info-endereco">
@@ -457,7 +457,7 @@
 
       <!-- LOJA 4 -->
       <div class="item-loja">
-        <a href="#" data-telefone="https://wa.me/551532661054" class="btn-whats-loja link-dinamico-whats" target="_blank">
+        <a href="https://wa.me/551532661054" data-telefone="551532661054" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
           <span>💬</span> Loja 4
         </a>
         <div class="info-endereco">
@@ -478,23 +478,19 @@
 
     botoesOrcamento.forEach(function (botao) {
       botao.addEventListener("click", function (event) {
-        event.preventDefault(); // Impede de abrir link vazio
+        event.preventDefault();
 
-        // Pega o nome do produto dentro do mesmo card clicado
         const card = botao.closest(".card-produto");
         const nomeProduto = card ? card.querySelector("h3").innerText : "um produto";
 
-        // Atualiza o subtítulo do modal
         textoProduto.innerText = "Orçamento: " + nomeProduto;
 
-        // Atualiza os 4 links do WhatsApp com a mensagem do produto específico
         const mensagem = encodeURIComponent("Olá! Gostaria de solicitar um orçamento para: " + nomeProduto);
         linksWhats.forEach(function (link) {
           const numero = link.getAttribute("data-telefone");
-          link.href = "https://wa.me" + numero + "?text=" + mensagem;
+          link.href = "https://wa.me/" + numero + "?text=" + mensagem;
         });
 
-        // Abre a janela suspensa
         modal.classList.add("ativo");
       });
     });
@@ -510,6 +506,5 @@
     }
   }
 </script>
-
 </body>
 </html>
