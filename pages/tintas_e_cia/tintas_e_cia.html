@@ -1,131 +1,621 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<header class="header">
-    <h1>Tintas & Cia</h1>
-    <p>Linha completa de tintas, seladores, massas e complementos de nossa rede.</p>
-</header>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tintas & Cia - São Pedro Materiais para Construção</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1e293b;
+            padding: 20px 15px 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Barra de Busca */
+        .search-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            max-width: 480px;
+            padding: 12px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-wrapper input:focus {
+            border-color: #0b2e8a;
+            box-shadow: 0 0 0 3px rgba(11, 46, 138, 0.1);
+        }
+
+        /* Banner / Cabeçalho */
+        .banner-categoria {
+            background-color: #f1f5fb;
+            border-left: 5px solid #0b2e8a;
+            border-radius: 14px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+        }
+
+        .banner-categoria h1 {
+            color: #0b2e8a;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .banner-categoria p {
+            color: #475569;
+            font-size: 14.5px;
+        }
+
+        /* Grade de Produtos Lado a Lado */
+        .produtos-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 20px !important;
+            width: 100% !important;
+            align-items: stretch !important;
+        }
+
+        .produto-card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Selo Azul */
+        .badge-tag {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background-color: #0b2e8a;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            letter-spacing: 0.4px;
+            z-index: 2;
+        }
+
+        .produto-img {
+            width: 100%;
+            height: 210px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin-bottom: 14px;
+            padding-top: 12px;
+            overflow: hidden !important;
+        }
+
+        .produto-img img {
+            max-width: 100% !important;
+            max-height: 100% !important;
+            width: auto !important;
+            object-fit: contain !important;
+        }
+
+        .categoria-label {
+            display: inline-block;
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .produto-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .produto-info h3 {
+            color: #0A2540;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .descricao {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.45;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .preco-destaque {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .preco-destaque .medida {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .preco-destaque strong {
+            color: #0b2e8a;
+            font-size: 15px;
+            text-align: right;
+        }
+
+        .preco-destaque.duplo {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+        }
+
+        .preco-linha-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-orcamento {
+            width: 100%;
+            background-color: #25D366;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-orcamento:hover {
+            background-color: #1ebe5d;
+        }
+
+/* Começa escondido quando o site abre */
+.modal-overlay {
+  display: none; /* <--- Mude de flex para none */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Só fica visível e centralizado quando esta classe é adicionada */
+.modal-overlay.ativo {
+  display: flex;
+}
+
+
+
+/* Caixa branca dos contatos */
+.modal-content {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    /* O margin-top será definido automaticamente pelo JavaScript */
+}
+
+
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .modal-content h3 {
+            color: #0A2540;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .produto-selecionado-label {
+            font-size: 13.5px;
+            color: #FF6B00;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .lojas-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .loja-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .loja-dados strong {
+            display: block;
+            color: #0A2540;
+            font-size: 14.5px;
+            margin-bottom: 3px;
+        }
+
+        .loja-dados strong i {
+            color: #25D366;
+        }
+
+        .loja-dados span {
+            font-size: 12.5px;
+            color: #475569;
+        }
+
+        .loja-acoes {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 135px;
+        }
+
+        .btn-whats-loja {
+            background-color: #25D366;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 7px 10px;
+            border-radius: 6px;
+        }
+
+        .btn-mapa-loja {
+            background-color: #f1f5f9;
+            color: #0A2540;
+            text-align: center;
+            text-decoration: none;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 6px 8px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 900px) {
+            .produtos-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .produtos-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .loja-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .loja-acoes {
+                width: 100%;
+                flex-direction: row;
+            }
+            .loja-acoes a {
+                flex: 1;
+            }
+        }
+    </style>
 </head>
 <body>
 
-        <section class="catalogo">
-            
-            <!-- 1. Tinta Acrílica Standard -->
-            <article class="card">
-                <div class="card-badge">Mais Vendido</div>
-                <div class="card-img">
-                    <img src="img/tinta_acrilico_economico_interno.jpg"Tinta Acrílica Standard T&C">
-                </div>
-                <div class="card-body">
-                    <span class="categoria">Tintas</span>
-                    <h2>Tinta Acrílica Econômica T&C 18 Litros </h2>
-                    <p class="descricao">Excelente cobertura e rendimento com acabamento fosco aveludado para alvenaria interna</p>
-                    <div class="tamanhos">
-                      <span>18L R$ 119,90</span>
-                    </div>
-                    <a href="#orcamento" class="btn">Solicitar Orçamento</a>
-                </div>
-            </article>
+    <div class="container">
+<!-- Cabeçalho -->
+        <header class="banner-categoria">
+            <h1>Tintas & Cia</h1>
+            <p>Linha completa de tintas, seladores, massas e complementos de nossa rede.</p>
+        </header>
 
-            <!-- 2. Tinta Acrílica Premium -->
-            <article class="card">
-                <div class="card-badge">Linha Ouro</div>
-                <div class="card-img">
+        <!-- Grade de Produtos Lado a Lado -->
+        <main class="produtos-grid" id="listaProdutos">
+
+            <!-- Produto 1 -->
+            <div class="produto-card">
+                <span class="badge-tag">Mais Vendido</span>
+                <div class="produto-img">
+                    <img src="img/tinta_acrilico_economico_interno.jpg" alt="Tinta Acrílica Econômica T&C 18 Litros">
+                </div>
+                <div class="produto-info">
+                    <span class="categoria-label">Tintas</span>
+                    <h3>Tinta Acrílica Econômica T&C 18 Litros</h3>
+                    <p class="descricao">Excelente cobertura e rendimento com acabamento fosco aveludado para alvenaria interna.</p>
+                    <div class="preco-destaque">
+                        <span class="medida">18L</span>
+                        <strong>R$ 119,90</strong>
+                    </div>
+                    <button class="btn-orcamento" onclick="abrirModalLoja('Tinta Acrílica Econômica T&C 18 Litros')">
+                        <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produto 2 -->
+            <div class="produto-card">
+                <span class="badge-tag">Linha Ouro</span>
+                <div class="produto-img">
                     <img src="img/manta_liquida_emborrachada.jpg" alt="Tinta Emborrachada Externa Bautech">
                 </div>
-                <div class="card-body">
-                    <span class="categoria">Tintas</span>
-                    <h2>Tinta Emborrachada Externa Bautech</h2>
-                    <p class="descricao">Máxima lavabilidade, sem cheiro e super resistente ao sol e à chuva</p>
-                    <div class="tamanhos">
-                        <span>18L R$ 399,90</span>
+                <div class="produto-info">
+                    <span class="categoria-label">Tintas</span>
+                    <h3>Tinta Emborrachada Externa Bautech</h3>
+                    <p class="descricao">Máxima lavabilidade, sem cheiro e super resistente ao sol e à chuva.</p>
+                    <div class="preco-destaque">
+                        <span class="medida">18L</span>
+                        <strong>R$ 399,90</strong>
                     </div>
-                    <a href="#orcamento" class="btn">Solicitar Orçamento</a>
+                    <button class="btn-orcamento" onclick="abrirModalLoja('Tinta Emborrachada Externa Bautech 18L')">
+                        <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                    </button>
                 </div>
-            </article>
+            </div>
 
-            <!-- 3. Tinta Piso Acrílica -->
-            <article class="card">
-                <div class="card-img">
-                    <img src="img/tinta_mega_rendimento.jpg" alt="Tinta Área Externa Mega Tintas">
+            <!-- Produto 3 -->
+            <div class="produto-card">
+                <div class="produto-img">
+                    <img src="img/tinta_mega_rendimento.jpg" alt="Tinta para Área Externa Mega Tintas">
                 </div>
-                <div class="card-body">
-                    <span class="categoria">Tintas</span>
-                    <h2>Tinta para Área Externa Mega Tintas</h2>
+                <div class="produto-info">
+                    <span class="categoria-label">Tintas</span>
+                    <h3>Tinta para Área Externa Mega Tintas</h3>
                     <p class="descricao">Alta resistência ao tráfego de pessoas e veículos. Ideal para calçadas, garagens e quadras poliesportivas.</p>
-                    <div class="tamanhos">
-                        <span>18L R$ 499,90</span>
+                    <div class="preco-destaque">
+                        <span class="medida">18L</span>
+                        <strong>R$ 499,90</strong>
                     </div>
-                    <a href="#orcamento" class="btn">Solicitar Orçamento</a>
+                    <button class="btn-orcamento" onclick="abrirModalLoja('Tinta para Área Externa Mega Tintas 18L')">
+                        <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                    </button>
                 </div>
-            </article>
+            </div>
 
-            <!-- 5. Selador Acrílico -->
-            <article class="card">
-                <div class="card-img">
+            <!-- Produto 4 -->
+            <div class="produto-card">
+                <div class="produto-img">
                     <img src="img/barrica_massa_corrida_20kg.jpg" alt="Massa Corrida PVA">
                 </div>
-                <div class="card-body">
-                    <h2>Massa Corrida PVA</h2>
+                <div class="produto-info">
+                    <span class="categoria-label">Preparação</span>
+                    <h3>Massa Corrida PVA</h3>
                     <p class="descricao">Uniformiza a absorção de reboco novo, aumenta o rendimento da tinta e melhora a aderência.</p>
-                    <div class="tamanhos">
-                        <span>20 kILOS R$ 54,90</span>
+                    <div class="preco-destaque">
+                        <span class="medida">20 Kilos</span>
+                        <strong>R$ 54,90</strong>
                     </div>
-                    <a href="#orcamento" class="btn">Solicitar Orçamento</a>
+                    <button class="btn-orcamento" onclick="abrirModalLoja('Massa Corrida PVA 20 Kilos')">
+                        <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                    </button>
                 </div>
-            </article>
+            </div>
 
-            <!-- 7. Massa Corrida PVA -->
-            <article class="card">
-                <div class="card-badge">Acabamento</div>
-                <div class="card-img">
-                    <img src="img/textura.jpg" alt="Massa Corrida PVA T&C">
+            <!-- Produto 5 -->
+            <div class="produto-card">
+                <span class="badge-tag">Acabamento</span>
+                <div class="produto-img">
+                    <img src="img/textura.jpg" alt="Textura Acrílica Rústica">
                 </div>
-                <div class="card-body">
-                    <h2>Textura Acrílica Rústica</h2>
+                <div class="produto-info">
+                    <span class="categoria-label">Acabamento</span>
+                    <h3>Textura Acrílica Rústica</h3>
                     <p class="descricao">Efeito decorativo hidrorrepelente que disfarça imperfeições do reboco em áreas internas e externas.</p>
-                    <div class="tamanhos">
-                        <span>20Kilos R$ 64,90</span>
+                    <div class="preco-destaque">
+                        <span class="medida">20 Kilos</span>
+                        <strong>R$ 64,90</strong>
                     </div>
-                    <a href="#orcamento" class="btn">Solicitar Orçamento</a>
+                    <button class="btn-orcamento" onclick="abrirModalLoja('Textura Acrílica Rústica 20 Kilos')">
+                        <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                    </button>
                 </div>
-            </article>
+            </div>
 
-            <!-- 8. Massa Acrílica -->
-            <article class="card">
-                <div class="card-badge">Acabamento</div>
-                <div class="card-img">
-                    <img src="img/grafiato.jpg" alt="Grafiato T&C">
+            <!-- Produto 6 -->
+            <div class="produto-card">
+                <span class="badge-tag">Acabamento</span>
+                <div class="produto-img">
+                    <img src="img/grafiato.jpg" alt="Grafiato">
                 </div>
-                <div class="card-body">
-                    <h2>Grafiato</h2>
+                <div class="produto-info">
+                    <span class="categoria-label">Acabamento</span>
+                    <h3>Grafiato</h3>
                     <p class="descricao">Resistente à umidade e intempéries. Indicada para fachadas, muros e áreas internas molháveis.</p>
-                    <div class="tamanhos">
-                    <span>20 kilos R$ 54,90</span>
+                    <div class="preco-destaque">
+                        <span class="medida">20 Kilos</span>
+                        <strong>R$ 54,90</strong>
                     </div>
-                    <a href="#orcamento" class="btn">Solicitar Orçamento</a>
+                    <button class="btn-orcamento" onclick="abrirModalLoja('Grafiato 20 Kilos')">
+                        <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                    </button>
                 </div>
-            </article>
+            </div>
 
-            <!-- 9. Textura Acrílica Rústica -->
-            <article class="card">
-                <div class="card-img">
+            <!-- Produto 7 -->
+            <div class="produto-card">
+                <div class="produto-img">
                     <img src="img/esmalte_sintetico_cores.jpg" alt="Esmalte Sintético T&C">
                 </div>
-                <div class="card-body">
-                    <span class="categoria">Acabamentos para Madeira e Metais</span>
+                <div class="produto-info">
+                    <span class="categoria-label">Acabamentos para Madeira e Metais</span>
+                    <h3>Esmalte Sintético T&C</h3>
                     <p class="descricao">Esmalte sintético com alta resistência à intempéries e à umidade, ideal para proteção e acabamento de madeira e metais.</p>
-                    <div class="tamanhos">
-                        <span>900 ml R$ 49,90 (cores)</span>
-                        <span>3,6 L R$ 159,90 (cores)</span>
+                    <div class="preco-destaque duplo">
+                        <div class="preco-linha-item">
+                            <span class="medida">900 ml</span>
+                            <strong>R$ 49,90 (cores)</strong>
+                        </div>
+                        <div class="preco-linha-item">
+                            <span class="medida">3,6 L</span>
+                            <strong>R$ 159,90 (cores)</strong>
+                        </div>
                     </div>
-                    <a href="#orcamento" class="btn">Solicitar Orçamento</a>
+                    <button class="btn-orcamento" onclick="abrirModalLoja('Esmalte Sintético T&C (900ml / 3,6L)')">
+                        <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                    </button>
                 </div>
-            </article>
-            
-        </section>
-    </main>
-  <script src="../../ajusta-iframe.js"></script>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modal de Seleção de Lojas -->
+    <div id="modalLojas" class="modal-overlay" onclick="fecharModalFora(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="fecharModal()">&times;</button>
+            <h3>Escolha a loja mais perto de você</h3>
+            <p id="produtoSelecionadoTexto" class="produto-selecionado-label">Solicitar orçamento</p>
+
+            <div class="lojas-lista">
+                <div class="loja-item">
+                    <div class="loja-dados">
+                        <strong><i class="fab fa-whatsapp"></i> Loja 1 (Matriz)</strong>
+                        <span>R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000</span>
+                    </div>
+                    <div class="loja-acoes">
+                        <a id="whatsLoja1" href="#" target="_blank" class="btn-whats-loja">Orçar</a>
+                        <a href="https://google.com" target="_blank" class="btn-mapa-loja">📍 Ver no Google Maps</a>
+                    </div>
+                </div>
+
+                <div class="loja-item">
+                    <div class="loja-dados">
+                        <strong><i class="fab fa-whatsapp"></i> Loja 2</strong>
+                        <span>Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000</span>
+                    </div>
+                    <div class="loja-acoes">
+                        <a id="whatsLoja2" href="#" target="_blank" class="btn-whats-loja">Orçar</a>
+                        <a href="https://google.com" target="_blank" class="btn-mapa-loja">📍 Ver no Google Maps</a>
+                    </div>
+                </div>
+
+                <div class="loja-item">
+                    <div class="loja-dados">
+                        <strong><i class="fab fa-whatsapp"></i> Loja 3</strong>
+                        <span>Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000</span>
+                    </div>
+                    <div class="loja-acoes">
+                        <a id="whatsLoja3" href="#" target="_blank" class="btn-whats-loja">Orçar</a>
+                        <a href="https://google.com" target="_blank" class="btn-mapa-loja">📍 Ver no Google Maps</a>
+                    </div>
+                </div>
+
+                <div class="loja-item">
+                    <div class="loja-dados">
+                        <strong><i class="fab fa-whatsapp"></i> Loja 4</strong>
+                        <span>Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000</span>
+                    </div>
+                    <div class="loja-acoes">
+                        <a id="whatsLoja4" href="#" target="_blank" class="btn-whats-loja">Orçar</a>
+                        <a href="https://google.com" target="_blank" class="btn-mapa-loja">📍 Ver no Google Maps</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const telefonesLojas = {
+            loja1: "5515000000001",
+            loja2: "5515000000002",
+            loja3: "5515000000003",
+            loja4: "5515000000004"
+        };
+
+        function abrirModalLoja(nomeProduto) {
+            document.getElementById('produtoSelecionadoTexto').innerText = "Orçamento: " + nomeProduto;
+            const mensagem = encodeURIComponent(`Olá! Gostaria de solicitar um orçamento para: ${nomeProduto}`);
+
+            document.getElementById('whatsLoja1').href = `https://wa.me{telefonesLojas.loja1}?text=${mensagem}`;
+            document.getElementById('whatsLoja2').href = `https://wa.me{telefonesLojas.loja2}?text=${mensagem}`;
+            document.getElementById('whatsLoja3').href = `https://wa.me{telefonesLojas.loja3}?text=${mensagem}`;
+            document.getElementById('whatsLoja4').href = `https://wa.me{telefonesLojas.loja4}?text=${mensagem}`;
+
+            document.getElementById('modalLojas').style.display = 'flex';
+        }
+
+        function fecharModal() {
+            document.getElementById('modalLojas').style.display = 'none';
+        }
+
+        function fecharModalFora(event) {
+            if (event.target.id === 'modalLojas') {
+                fecharModal();
+            }
+        }
+
+        function filtrarProdutos() {
+            const termo = document.getElementById('campoBusca').value.toLowerCase();
+            const cards = document.querySelectorAll('.produto-card');
+            cards.forEach(card => {
+                const texto = card.innerText.toLowerCase();
+                card.style.display = texto.includes(termo) ? 'flex' : 'none';
+            });
+        }
+    </script>
+    <script src="../../ajusta-iframe.js"></script>
 </body>
 </html>
