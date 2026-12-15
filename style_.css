@@ -1,0 +1,56 @@
+/* Contêiner da imagem no topo */
+.topo-imagem-brilho {
+  position: relative;
+  display: inline-block;
+  overflow: hidden; /* Mantém o brilho apenas dentro da área da imagem */
+  border-radius: 12px; /* Arredondamento dos cantos (ajuste se precisar) */
+  margin-bottom: 20px;
+  max-width: 100%;
+}
+
+.topo-imagem-brilho img {
+  display: block;
+  width: 100%;
+  max-width: 180px; /* Tamanho no computador */
+  height: auto;
+}
+
+/* Camada do efeito brilhante */
+.topo-imagem-brilho::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  animation: brilhoPermanente 3s infinite ease-in-out;
+  pointer-events: none; /* Garante que não atrapalhe cliques */
+}
+
+/* Animação contínua */
+@keyframes brilhoPermanente {
+  0% {
+    left: -150%;
+  }
+  60%, 100% {
+    left: 150%;
+  }
+}
+
+/* Ajuste responsivo para celular */
+@media (max-width: 600px) {
+  .topo-imagem-brilho {
+    margin-bottom: 14px;
+  }
+
+  .topo-imagem-brilho img {
+    max-width: 130px; /* Tamanho reduzido no celular */
+  }
+}

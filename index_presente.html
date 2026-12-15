@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- BOTÃO PÁGINA INICIAL NO CANTO ESQUERDO SUPERIOR -->
+<a href="index.html" id="btnInicioTopo" class="btn-home-topo" title="Voltar para a Página Inicial">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path d="M12 3.172L2.293 12.879a1 1 0 0 0 1.414 1.414L5 13v7a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-7l1.293 1.293a1 1 0 0 0 1.414-1.414L12 3.172z"/>
+    </svg>
+    <span>Início</span>
+</a>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>São Pedro - Materiais para Construção</title>
+        <!-- 1. ADICIONE ESTA LINHA PARA OS ÍCONES APARECEREM -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <!-- BANNER TOPO COM VÍDEO, TÍTULO, CARROSSEL E WHATSAPP -->
+    <header class="banner-topo">
+        <!-- Título Animado da Loja -->
+        <div class="titulo-banner-animado logo-banner-wrapper">
+            <div class="logo-pilula-hd">
+                <svg class="logo-svg-hd" viewBox="0 0 720 135" xmlns="http://w3.org" role="img" aria-label="São Pedro Materiais para Construção">
+                    
+                    <!-- Ícone da casa/fachada laranja com animação flutuante -->
+                    <g class="logo-casinha-flutuante">
+                        <polygon points="18,36 60,12 102,36 102,94 18,94" fill="#eb5b25" stroke="#222222" stroke-width="2.5" stroke-linejoin="round"/>
+                    </g>
+
+                    <!-- Texto SÃO PEDRO com letras individuais -->
+<text x="118" y="88" textLength="660" lengthAdjust="spacingAndGlyphs" font-family="'Arial Black', 'Helvetica Neue', Impact, sans-serif" font-weight="900" font-size="76" fill="#d91a21">
+                        <tspan class="letra-logo" style="animation-delay: 0.15s">S</tspan>
+                        <tspan class="letra-logo" style="animation-delay: 0.25s">Ã</tspan>
+                        <tspan class="letra-logo" style="animation-delay: 0.35s">O</tspan>
+                        <tspan class="letra-logo" style="animation-delay: 0.45s"> </tspan>
+                        <tspan class="letra-logo" style="animation-delay: 0.55s">P</tspan>
+                        <tspan class="letra-logo" style="animation-delay: 0.65s">E</tspan>
+                        <tspan class="letra-logo" style="animation-delay: 0.75s">D</tspan>
+                        <tspan class="letra-logo" style="animation-delay: 0.85s">R</tspan>
+                        <tspan class="letra-logo" style="animation-delay: 0.95s">O</tspan>
+                    </text>
+
+                    <!-- Arco laranja sobre o Ã (aparece junto com a letra Ã) -->
+                    <ellipse class="letra-logo" style="animation-delay: 0.28s" cx="204" cy="24" rx="22" ry="6.5" fill="none" stroke="#eb5b25" stroke-width="4.5" transform="rotate(-8 204 24)"/>
+
+                    <rect x="18" y="100" width="760" height="24" rx="3" fill="#164194"/>
+                    <!-- Texto branco centralizado dentro da faixa azul (118 + 560/2 = 398) -->
+                    <text x="398" y="117" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="16.5" fill="#ffffff" letter-spacing="3.5">
+                        MATERIAIS PARA CONSTRUÇÃO
+                    </text>
+                </svg>
+
+                <!-- Camada dos quadrinhos -->
+                <div class="logo-grid-overlay" id="logoGridOverlay"></div>
+            </div>
+        </div>
+
+        <!-- Carrossel de Ofertas em Primeiro Plano -->
+        <div class="carrossel-container">
+            
+            <!-- Slide 1 -->
+            <div class="slide-produto ativo">
+                <img src="img/bacia_caixa_acoplada_lorenzet_01.jpg" alt="Bacia Caixa Acoplada" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">OFERTA ESPECIAL</span>
+                    <h2>Bacia Caixa Acoplada One Branca Lorenzetti</h2>
+                    <p class="preco">R$ 499,90</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide-produto">
+                <img src="img/bella_ducha_4t_220v_6800w.jpg" alt="Bella Ducha 4T Lorenzetti" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">BANHO E AQUECIMENTO</span>
+                    <h2>Ducha 4T Bella Ducha 220V 6800W Lorenzetti</h2>
+                    <p class="preco">R$ 104,90</p>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide-produto">
+                <img src="img/carrinho_de_mao_tramontina_sinza.jpg" alt="Carrinho de Mão Tramontina" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">FERRAMENTAS</span>
+                    <h2>Carrinho de Mão Cinza Tramontina</h2>
+                    <p class="preco">R$ 499,90</p>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide-produto">
+                <img src="img/carrinho_de_mao_vermelho.jpg" alt="Carrinho de Mão Vermelho" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">OBRA PESADA</span>
+                    <h2>Carrinho de Mão Vermelho Reforçado</h2>
+                    <p class="preco">R$ 149,90</p>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide-produto">
+                <img src="img/cimento_cp2_50kg_supremo.jpg" alt="Cimento CP2 50kg Supremo" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">OBRA CINZA</span>
+                    <h2>Cimento CP2 50kg Supremo</h2>
+                    <p class="preco">R$ 36,99</p>
+                </div>
+            </div>
+            <!-- Slide 6 -->
+            <div class="slide-produto">
+                <img src="img/cimento_cp2_50kg_votoram.jpg" alt="Cimento CP2 50kg Votoran" class="foto-produto">
+                <div class="info-produto">
+                    <span class="etiqueta-oferta">TODAS AS OBRAS</span>
+                    <h2>Cimento CP2 50kg Votoran</h2>
+                    <p class="preco">R$ 38,99</p>
+                </div>
+            </div>
+
+            <!-- Setas de Navegação -->
+            <button class="seta-carrossel anterior" onclick="mudarSlide(-1)">&#10094;</button>
+            <button class="seta-carrossel proximo" onclick="mudarSlide(1)">&#10095;</button>
+        </div>
+
+        <!-- ÁREA DE ORÇAMENTO E 4 CONTATOS WHATSAPP -->
+        <div class="whatsapp-banner-box">
+            <p class="whatsapp-chamada">Faça já seu orçamento! Fale com um de nossos vendedores!</p>
+            <div class="whatsapp-botoes">
+                <a href="https://wa.me/551532634170" target="_blank" class="btn-wpp">
+                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
+                    Loja 1 (Matriz)
+                </a>
+                <a href="https://wa.me/551533634636" target="_blank" class="btn-wpp">
+                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
+                    Loja 2
+                </a>
+                <a href="https://wa.me/551533632526" target="_blank" class="btn-wpp">
+                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
+                    Loja 3
+                </a>
+                <a href="https://wa.me/1532661054" target="_blank" class="btn-wpp">
+                    <svg viewBox="0 0 32 32" class="icone-wpp"><path d="M16 2.93c-7.21 0-13.07 5.86-13.07 13.07 0 2.3.6 4.55 1.75 6.54L2.8 29.2l6.83-1.79a13.02 13.02 0 0 0 6.37 1.66h.01c7.21 0 13.07-5.86 13.07-13.07S23.21 2.93 16 2.93zm7.62 18.61c-.32.91-1.87 1.74-2.59 1.85-.67.1-1.52.14-2.45-.15-.57-.18-1.3-.42-2.23-.82-3.92-1.69-6.48-5.64-6.68-5.9-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52.01.75.01.24 0 .56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.81.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.94-.22 1.85z"/></svg>
+                    Loja 4
+                </a>
+            </div>
+        </div>
+    </header>
+<section class="categorias-flutuantes-container"></section>
+<!-- AQUI TERMINA O SEU BANNER DO TOPO (COM OS BOTÕES LOJA 1, LOJA 2...) -->
+
+<!-- ===================================================================== -->
+<!-- COLE OS ÍCONES AQUI (ACIMA DA BARRA DE MENUS)                          -->
+<!-- ===================================================================== -->
+<section class="categorias-flutuantes-container">
+    <div class="categorias-track">
+        
+<a href="pages/churrasqueiras_grelhas/churrasqueiras_grelhas.html" target="conteudo-frame" class="categoria-card" onclick="abrirNoIframe()">
+    <div class="icone-box">
+        <img src="img/icone_churrasqueira.jpg" alt="Churrasqueiras e Grelhas">
+    </div>
+    <span>Churrasqueiras e Grelhas</span>
+</a>
+
+        <a href="pages/tintas_e_cia/tintas_e_cia.html" target="conteudo-frame" class="categoria-card" onclick="abrirNoIframe()">
+            <div class="icone-box">
+                <img src="img/icone_tintas_cia.jpg" alt="Tintas & Cia">        
+            <i class="fa-solid fa-trowel-bricks"></i></div>
+            <span>Tintas & Cia</span>
+        </a>
+
+        <a href="pages/lage/para_sua_lage.html" target="conteudo-frame" class="categoria-card" data-categoria="laje">
+            <div class="icone-box">
+                <img src="img/icone_para_sua_laje.jpg" alt="Para Sua Laje">
+            <i class="fa-solid fa-layer-group"></i></div>
+            <span>Para Sua Laje</span>
+        </a>
+
+        <a href="pages/adesivos_selantes/adesivos_e_selantes.html" target="conteudo-frame" class="categoria-card" data-categoria="encanamento">
+            <div class="icone-box">
+                <img src="img/icone_adesivos_selantes.jpg" alt="Adesivos e Selantes">
+            <i class="fa-solid fa-faucet-drip"></i>
+            </div>
+            <span>Adesivos e Selantes</span>
+        </a>
+
+        <a href="pages/eletrica/eletrica_e_cia.html" class="categoria-card" target="conteudo-frame" data-categoria="eletrica">
+            <div class="icone-box">
+                <img src="img/icone_eletrica_iluminacao.jpg" alt="Elétrica, Iluminação & Cia">
+            <i class="fa-solid fa-bolt"></i>
+            </div>
+            <span>Elétrica, Iluminação & Cia</span>
+        </a>
+
+    </div>
+</section>
+
+<!-- AQUI COMEÇA A SUA BARRA DE MENUS ESCURA (Fundação, Supraestrutura...) -->
+<!-- MENU PRINCIPAL -->
+    <nav class="navbar-construcao">
+        <ul class="menu-principal">
+           <li class="menu-item">
+    <a href="javascript:void(0);" class="menu-link">Fundação ▾</a>
+    <ul class="submenu">
+                    <li><a href="pages/areia_pedra_brita/areia_pedra_pedrisco.html" target="conteudo-frame">Areia, Pedra e Brita</a></li>
+                    <li><a href="pages/cimentos_argamassas/cimentos_argamassas.html" target="conteudo-frame">Cimentos e Argamassas</a></li>
+                    <li><a href="pages/arames_pregos/arames_pregos.html" target="conteudo-frame">Arames,pregos e parafusos</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                    <a href="javascript:void(0);" class="menu-link">Impermeabilizantes ▾</a>
+                    <ul class="submenu">
+                    <li><a href="pages/impermeabilizantes/mantas_asfalticas_liquidas.html" target="conteudo-frame">Mantas Asfálticas e Líquidas</a></li>
+                    <li><a href="pages/impermeabilizantes/impermeabilizantes_fundacao.html" target="conteudo-frame">Impermeabilizantes para Fundação</a></li>
+                    <li><a href="pages/impermeabilizantes/fitas_multiuso_vedatudo.html" target="conteudo-frame">Fitas Multiuso & Vedatudo</a></li>
+                    <li><a href="pages/impermeabilizantes/aditivos_impermeabilizantes.html" target="conteudo-frame">Aditivos Impermeabilizantes</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+            <a href="javascript:void(0);" class="menu-link">Fechamento ▾</a>
+                <ul class="submenu">
+                    <li><a href="pages/fechamento/blocos_de_concreto.html" target="conteudo-frame">Blocos de Concreto</a></li>
+                    <li><a href="pages/fechamento/tijolos_ceramicos.html" target="conteudo-frame">Tijolos Cerâmicos e Baianos</a></li>
+                    <li><a href="pages/fechamento/massa_pronta.html" target="conteudo-frame">Massa Pronta (Chapisco/Reboco)</a></li>
+                    <li></li><a href="pages/fechamento/cal.html" target="conteudo-frame">Cal</a></li>
+                    <li><a href="pages/fechamento/telhas_eternit.html" target="conteudo-frame">Telhas Eternith</a></li>
+                    <li><a href="pages/fechamento/portas.html" target="conteudo-frame">Portas e Fechaduras</a></li>
+                </ul>
+            </li>
+            <!-- 4. TUBOS & CIA -->
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link">Tubos &amp; Cia &#9662;</a>
+                <ul class="submenu">
+                    
+<!-- ITEM COM SUBMENU NO QUADRO LARANJA À DIREITA -->
+<li class="submenu-item-lateral">
+    <a href="javascript:void(0);">Tubos PVC Esgoto ▸</a>
+    <ul class="submenu-lateral">
+        <li><a href="pages/tubos/esgoto/tigre.html" target="conteudo-frame">Tigre</a></li>
+        <li><a href="pages/tubos/esgoto/krona.html" target="conteudo-frame">Krona</a></li>
+    </ul>
+</li>
+
+<li class="submenu-item-lateral">
+    <a href="javascript:void(0);" onclick="return false;" style="cursor: default;">Tubos de PVC Água ▸</a>
+    <ul class="submenu-lateral">
+        <li><a href="pages/tubos/agua/tigre.html" target="conteudo-frame">Tigre</a></li>
+        <li><a href="pages/tubos/agua/krona.html" target="conteudo-frame">Krona</a></li>
+    </ul>
+</li>
+
+<li class="submenu-item-lateral">
+    <a href="javascript:void(0);">Conexões para Esgoto ▸</a>
+    <ul>
+                    <li><a href="pages/conexoes_esgoto/tigre.html" target="conteudo-frame">Tigre</a></li>
+                    <li><a href="pages/conexoes_esgoto/krona.html" target="conteudo-frame">Krona</a></li>
+       </ul>
+</li>                 
+
+<li class="submenu-item-lateral">
+    <a href="javascript:void(0);">Conexões para Água ▸</a>
+    <ul class="submenu-lateral">
+                    <li><a href="pages/conexoes_agua/tigre.html" target="conteudo-frame">Tigre</a></li>
+                    <li><a href="pages/conexoes_agua/krona.html" target="conteudo-frame">Krona</a></li>
+       </ul>
+</li>
+
+                    <li><a href="pages/fitas_veda_rosca_reparos.html" target="conteudo-frame">Fitas Veda Rosca e Reparos</a></li>
+                    <li><a href="pages/caixas_sifonadas_ralos.html" target="conteudo-frame">Caixas Sifonadas e Ralos</a></li>
+                    <li><a href="pages/caixas_gordura_inspecao.html" target="conteudo-frame">Caixas de Gordura e Inspeção</a></li>
+                    <li><a href="pages/registros.html" target="conteudo-frame">Registros</a></li>
+                    <li><a href="pages/torneiras.html" target="conteudo-frame">Torneiras</a></li>
+                    <li><a href="pages/valvulas.html" target="conteudo-frame">Válvulas</a></li>
+                    <li><a href="pages/caixas_dagua.html" target="conteudo-frame">Caixas Dágua</a></li>
+                    <li><a href="pages/flanges.html" target="conteudo-frame">Flanges</a></li>
+
+                    <li><a href="pages/anéis_vedacao_adesivos.html" target="conteudo-frame">Anéis de Vedação e Adesivos</a></li>
+                 </ul>
+            </li>
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link">Ferramentas ▾</a>
+                <ul class="submenu">
+                    <li><a href="pages/ferramentas/manuais.html" target="conteudo-frame">Manuais</a></li>
+                    <li><a href="pages/ferramentas/elétricas.html" target="conteudo-frame">Elétricas</a></li>            
+                </ul>
+            </li>
+        </ul>
+    </nav>
+<!-- FIM DO MENU -->
+
+<!-- BARRA DE PESQUISA E VITRINE DO CATÁLOGO -->
+    <main>
+        <div style="padding: 20px 20px 0 20px; max-width: 600px; margin: 0 auto;">
+            <input type="text" id="searchInput" placeholder="Buscar produtos (ex: cimento, tubo, ducha)..." style="width: 100%; padding: 12px 16px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 15px;">
+        </div>
+        <div id="productsGrid"></div>
+    </main>
+    <!-- Iframe onde os links do menu vão abrir -->
+        <!-- Seu iframe e a vitrine inicial -->
+   <iframe id="conteudo-frame" name="conteudo-frame" class="iframe-conteudo" src="about:blank" scrolling="no"></iframe>
+     <div id="productsGrid"></div>
+</main>
+
+<!-- Arquivo JavaScript Unificado -->
+<script src="script.js"></script>
+
+<!-- BLOCO DO CÓDIGO DE AJUSTE DO IFRAME -->
+<script>
+    const iframe = document.getElementById('conteudoFrame');
+    const vitrineInicial = document.getElementById('productsGrid');
+
+    // Abre o iframe ao clicar nos menus ou nos ícones flutuantes
+    document.querySelectorAll('a[target="conteudo-frame"]').forEach(link => {
+        link.addEventListener('click', function() {
+            if (iframe) {
+                iframe.style.height = '200px';
+                iframe.style.display = 'block';
+            }
+            if (vitrineInicial) {
+                vitrineInicial.style.display = 'none';
+            }
+        });
+    });
+
+    // 👇 SEU CÓDIGO ENTRA EXATAMENTE AQUI 👇
+    window.addEventListener('message', function(event) {
+        if (event.data && event.data.tipo === 'alturaIframe' && iframe) {
+            iframe.style.height = event.data.valor + 'px';
+        }
+    });
+    <!-- código JS termina aqui -->
+    </script>
+
+<style>
+    .rodape-discreto {
+        display: block !important;
+        width: 100% !important;
+        margin-top: 35px !important;
+        padding: 14px 15px !important;
+        border-top: 1px solid #cbd5e1 !important;
+        text-align: center !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 12px !important;
+        color: #64748b !important;
+        background-color: #f8fafc !important;
+        line-height: 1.5 !important;
+        clear: both !important;
+    }
+
+    .rodape-discreto a {
+        color: #475569 !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+    }
+
+    .rodape-discreto a:hover {
+        color: #f97316 !important;
+        text-decoration: underline !important;
+    }
+</style>
+
+<footer class="rodape-discreto">
+    Todos os direitos reservados à 
+    <a href="mailto:thelmolinhares@gmail.com">thelmolinhares@gmail.com</a> 
+    (desenvolvedor frontend) • 
+    <a href="https://universotera.blogspot.com/" target="_blank" rel="noopener noreferrer">
+        https://universotera.blogspot.com/
+    </a>
+</footer>
+<style>
+    /* Estilo da lupa flutuante */
+    #lupa-global {
+        position: fixed;
+        border: 3px solid #ff6600;
+        border-radius: 50%;
+        width: 170px;
+        height: 170px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+        display: none;
+        background-repeat: no-repeat;
+        background-color: #ffffff;
+        z-index: 999999;
+    }
+</style>
+<div id="lupa-global"></div>
+</body>
+</html>
