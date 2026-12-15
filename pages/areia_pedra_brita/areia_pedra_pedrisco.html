@@ -4,51 +4,338 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo - Areia, Pedra, Brita e Cimentos</title>
-  <link rel="stylesheet" href="style.css">
+<style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #222;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Container que envolve todos os cards de produtos */
+.produtos-container {
+    display: grid;
+    /* Cria colunas automáticas: no mínimo 220px de largura, dividindo o espaço igual */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px; /* Espaço entre os produtos */
+    padding: 20px;
+}
+
+/* Estilo individual de cada produto (card) */
+.produto-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Ajuste para as imagens não estourarem o tamanho do card */
+.produto-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Mantém a proporção sem distorcer */
+    border-radius: 6px;
+}
+
+
+    /* Cabeçalho da Página */
+    .cabecalho-pagina {
+      background-color: #ffffff;
+      border-left: 6px solid #0056b3;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .cabecalho-pagina h1 {
+      color: #0056b3;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .cabecalho-pagina p {
+      color: #444;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .subtitulo-secao {
+      font-size: 18px;
+      color: #111;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    /* Grade de Produtos Lado a Lado */
+    .grid-produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card-produto {
+      background-color: #ffffff;
+      border: 1px solid #e0e4e8;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-produto:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    }
+
+    .badge-bitola {
+      align-self: flex-start;
+      background-color: #e8f1fb;
+      color: #0056b3;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .img-container {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border-radius: 6px;
+      background-color: #fafafa;
+    }
+
+    .img-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .info-produto {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .codigo-produto {
+      font-size: 11px;
+      color: #777;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .info-produto h3 {
+      font-size: 16px;
+      color: #111;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .descricao-curta {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.4;
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .precos-box {
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+      margin-bottom: 14px;
+    }
+
+    .linha-preco {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .linha-preco strong {
+      color: #0A2540;
+    }
+
+    .btn-orcamento {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #03865b;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-orcamento:hover {
+      background-color: #e05e00;
+    }
+
+    /* Modal de Lojas */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.ativo {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .btn-fechar-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .modal-box h3 {
+      font-size: 18px;
+      color: #0A2540;
+      margin-bottom: 4px;
+    }
+
+    .modal-subtitulo {
+      font-size: 14px;
+      color: #FF6B00;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .lista-lojas {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-loja {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      background-color: #f8fafc;
+    }
+
+    .btn-whats-loja {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #25D366;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .btn-whats-loja:hover {
+      background-color: #1ebe5d;
+    }
+
+    .info-endereco {
+      font-size: 12px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    .link-maps {
+      display: inline-block;
+      margin-top: 4px;
+      color: #0056b3;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .link-maps:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
 
-<div class="catalogo-container">
-  
-  <header class="secao-header">
-    <h1>Materiais Básicos: <span>Areia, Pedrisco e Pedra 1 (Brita)</span></h1>
+<main class="container">
+    <header class="cabecalho-pagina">
+    <h1>Materiais Básicos: <span>Areia, Pedrisco e Pedra 1 (Brita) Sujeito a taxa de frete dependendo do bairro</span></h1>
     <p>Qualidade e resistência para todas as etapas da sua obra.</p>
   </header>
 
-  <!-- ==================== SEÇÃO: AREIAS ==================== -->
-  <h2 class="categoria-titulo">Areia Média, Fina e Grossa</h2>
-  <div class="produtos-grid">
+<div class="produtos-container">
 
+    <!-- Produto 1 -->
     <div class="produto-card">
       <div class="produto-img-box">
         <span class="badge-medida">Areia Média</span>
-        <img src="img/areia_media.jpg" alt="Areia Média 1 metro" onerror="this.src='https://placehold.co'">
+        <img src="img/areia_media.jpg" alt="Areia Média 1/2 metro">
       </div>
       <div class="produto-info">
         <h3 class="produto-nome">Areia Média 1/2 Metro</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">R$ 159,90</span>
-        </div>
+        <p>Valor: R$ 159,90</p>
         <button class="btn-orcamento">Solicitar Pedido</button>
       </div>
     </div>
 
+    <!-- Produto 2 -->
     <div class="produto-card">
       <div class="produto-img-box">
         <span class="badge-medida">Areia Média</span>
-        <img src="img/areia_media.jpg" alt="Areia Média 1/2 metro" onerror="this.src='https://placehold.co'">
+        <img src="img/areia_media.jpg" alt="Areia Média 1 metro">
       </div>
       <div class="produto-info">
         <h3 class="produto-nome">Areia Média 1 Metro</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">R$ 159,90</span>
-        </div>
+        <p>Valor: R$ 199,90</p>
         <button class="btn-orcamento">Solicitar Pedido</button>
       </div>
     </div>
 
+    <!-- Produto 3 (Agora DENTRO do container) -->
     <div class="produto-card">
       <div class="produto-img-box">
         <span class="badge-medida">Areia Média</span>
@@ -56,13 +343,10 @@
       </div>
       <div class="produto-info">
         <h3 class="produto-nome">Areia Média 5 Metros(caminhão fechado)</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
         <button class="btn-orcamento">Solicitar Pedido</button>
       </div>
     </div>
+
 
     <div class="produto-card">
       <div class="produto-img-box">
@@ -71,10 +355,6 @@
       </div>
       <div class="produto-info">
         <h3 class="produto-nome">Areia Média (ensacado)</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-consultar">R$ 9,90</span>
-        </div>
         <button class="btn-orcamento">Solicitar Pedido</button>
       </div>
     </div>
@@ -86,10 +366,6 @@
       </div>
       <div class="produto-info">
         <h3 class="produto-nome">1/2 Metro</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">R$ 159,90</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
         <button class="btn-orcamento">Solicitar Pedido</button>
     </div>
     </div>
@@ -101,10 +377,6 @@
       </div>
       <div class="produto-info">
         <h3 class="produto-nome">1 Metro</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">R$ 199,90</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
         <button class="btn-orcamento">Solicitar Pedido</button>
     </div>
     </div>
@@ -116,10 +388,6 @@
       </div>
       <div class="produto-info">
         <h3 class="produto-nome">5 Metros (caminhão fechado)</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label"></span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
         <button class="btn-orcamento">Solicitar Pedido</button>
     </div>
     </div>
@@ -131,10 +399,6 @@
       </div>
       <div class="produto-info">
         <h3 class="produto-nome">Usinada 1/2 Metro</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
         <button class="btn-orcamento">Solicitar Pedido</button>
     </div>
     </div>
@@ -146,10 +410,6 @@
       </div>
       <div class="produto-info">
         <h3 class="produto-nome">1 Metro</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label"></span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
         <button class="btn-orcamento">Solicitar Pedido</button>
     </div>
     </div>
@@ -161,30 +421,101 @@
       </div>
       <div class="produto-info">
         <h3 class="produto-nome">5 Metros (caminhão fechado)</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
         <button class="btn-orcamento">Solicitar Pedido</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== SEÇÃO: PEDRA E PEDRISCO ==================== -->
-  <h2 class="categoria-titulo">Pedras - Pedrisco e Pedra 1 (Brita)</h2>
-  <div class="produtos-grid">
+<!-- SEÇÃO: AREIA FINA -->
+<h2 class="titulo-categoria">Areia Fina</h2>
+<div class="produtos-container">
+
+    <div class="produto-card">
+      <div class="produto-img-box">
+        <span class="badge-medida">Areia Fina</span>
+        <img src="img/areia_fina.jpg" alt="Areia Fina 1/2 metro" onerror="this.src='https://placehold.co'">
+      </div>
+      <div class="produto-info">
+        <h3 class="produto-nome">Areia Fina 1/2 Metro</h3>
+        <button class="btn-orcamento">Solicitar Pedido</button>
+      </div>
+    </div>
+
+    <div class="produto-card">
+      <div class="produto-img-box">
+        <span class="badge-medida">Areia Fina</span>
+        <img src="img/areia_fina.jpg" alt="Areia Fina 1 metro" onerror="this.src='https://placehold.co'">
+      </div>
+      <div class="produto-info">
+        <h3 class="produto-nome">Areia Fina 1 Metro</h3>
+        <button class="btn-orcamento">Solicitar Pedido</button>
+      </div>
+    </div>
+
+    <div class="produto-card">
+      <div class="produto-img-box">
+        <span class="badge-medida">Areia Fina</span>
+        <img src="img/areia_fina.jpg" alt="Areia Fina 5 metros" onerror="this.src='https://placehold.co'">
+      </div>
+      <div class="produto-info">
+        <h3 class="produto-nome">Areia Fina 5 Metros (caminhão fechado)</h3>
+        <button class="btn-orcamento">Solicitar Pedido</button>
+      </div>
+    </div>
+
+</div>
+
+<!-- SEÇÃO: AREIA GROSSA -->
+<h2 class="titulo-categoria">Areia Grossa</h2>
+<div class="produtos-container">
+
+    <div class="produto-card">
+      <div class="produto-img-box">
+        <span class="badge-medida">Areia Grossa</span>
+        <img src="img/areia_grossa.jpg" alt="Areia Grossa Usinada 1/2 metro" onerror="this.src='https://placehold.co'">
+      </div>
+      <div class="produto-info">
+        <h3 class="produto-nome">Areia Grossa Usinada 1/2 Metro</h3>
+        <button class="btn-orcamento">Solicitar Pedido</button>
+      </div>
+    </div>
+
+    <div class="produto-card">
+      <div class="produto-img-box">
+        <span class="badge-medida">Areia Grossa</span>
+        <img src="img/areia_grossa.jpg" alt="Areia Grossa 1 metro" onerror="this.src='https://placehold.co'">
+      </div>
+      <div class="produto-info">
+        <h3 class="produto-nome">Areia Grossa 1 Metro</h3>
+        <button class="btn-orcamento">Solicitar Pedido</button>
+      </div>
+    </div>
+
+    <div class="produto-card">
+      <div class="produto-img-box">
+        <span class="badge-medida">Areia Grossa</span>
+        <img src="img/areia_grossa.jpg" alt="Areia Grossa 5 metros" onerror="this.src='https://placehold.co'">
+      </div>
+      <div class="produto-info">
+        <h3 class="produto-nome">Areia Grossa 5 Metros (caminhão fechado)</h3>
+        <button class="btn-orcamento">Solicitar Pedido</button>
+      </div>
+    </div>
+
+</div>
+
+<!-- SEÇÃO: PEDRISCO -->
+<h2 class="titulo-categoria">Pedras - Pedrisco</h2>
+<div class="produtos-container">
 
     <div class="produto-card">
       <div class="produto-img-box">
         <span class="badge-medida">Pedrisco</span>
-        <img src="img/pedrisco.jpg" alt="Pedrisco" onerror="this.src='https://placehold.co'">
+        <img src="img/pedrisco.jpg" alt="Pedrisco 1/2 Metro" onerror="this.src='https://placehold.co'">
       </div>
       <div class="produto-info">
-        <h3 class="produto-nome">1/2 Metro</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
+        <h3 class="produto-nome">Pedrisco 1/2 Metro</h3>
+        <p>Valor: Consultar valor</p>
         <button class="btn-orcamento">Solicitar Pedido</button>
       </div>
     </div>
@@ -192,14 +523,11 @@
     <div class="produto-card">
       <div class="produto-img-box">
         <span class="badge-medida">Pedrisco</span>
-        <img src="img/pedrisco.jpg" alt="Pedrisco 1 metro" onerror="this.src='https://placehold.co'">
+        <img src="img/pedrisco.jpg" alt="Pedrisco 1 Metro" onerror="this.src='https://placehold.co'">
       </div>
       <div class="produto-info">
-        <h3 class="produto-nome">1 Metro</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
+        <h3 class="produto-nome">Pedrisco 1 Metro</h3>
+        <p>Valor: Consultar valor</p>
         <button class="btn-orcamento">Solicitar Pedido</button>
       </div>
     </div>
@@ -207,18 +535,14 @@
     <div class="produto-card">
       <div class="produto-img-box">
         <span class="badge-medida">Pedrisco</span>
-        <img src="img/pedrisco.jpg" alt="Pedrisco 5 metros" onerror="this.src='https://placehold.co'">
+        <img src="img/pedrisco.jpg" alt="Pedrisco 5 Metros" onerror="this.src='https://placehold.co'">
       </div>
       <div class="produto-info">
-        <h3 class="produto-nome">5 Metros (caminhão fechado)</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
+        <h3 class="produto-nome">Pedrisco 5 Metros (caminhão fechado)</h3>
+        <p>Valor: Consultar valor</p>
         <button class="btn-orcamento">Solicitar Pedido</button>
       </div>
     </div>
-
 
     <div class="produto-card">
       <div class="produto-img-box">
@@ -226,63 +550,148 @@
         <img src="img/pedrisco_ensacado.jpg" alt="Pedrisco Ensacado" onerror="this.src='https://placehold.co'">
       </div>
       <div class="produto-info">
-        <h3 class="produto-nome">Ensacado</h3>
-        <div class="produto-preco-box">
-        <span class="preco-valor">Consultar valor</span>
-        </div>
+        <h3 class="produto-nome">Pedrisco Ensacado</h3>
+        <p>Valor: Consultar valor</p>
         <button class="btn-orcamento">Solicitar Pedido</button>
       </div>
     </div>
-
-    <div class="produto-card">
-      <div class="produto-img-box">
-        <span class="badge-medida">Pedra 1 (Brita)</span>
-        <img src="img/pedra_1_brita.jpg" alt="Pedra 1 (Brita)" onerror="this.src='https://placehold.co'">
-      </div>
-      <div class="produto-info">
-        <h3 class="produto-nome">1/2 Metro</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
-        <button class="btn-orcamento">Solicitar Pedido</button>
-      </div>
-    </div>
-
-      <div class="produto-card">
-      <div class="produto-img-box">
-        <span class="badge-medida">Pedra 1 (Brita)</span>
-        <img src="img/pedra_1_brita.jpg" alt="Pedra 1 (Brita)" onerror="this.src='https://placehold.co'">
-      </div>
-      <div class="produto-info">
-        <h3 class="produto-nome">1 Metro</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
-        <button class="btn-orcamento">Solicitar Pedido</button>
-      </div>
-    </div>
-
-    <div class="produto-card">
-      <div class="produto-img-box">
-        <span class="badge-medida">Pedra 1 (Brita)</span>
-        <img src="img/pedra_1_brita.jpg" alt="Pedra 1 (Brita)" onerror="this.src='https://placehold.co'">
-      </div>
-      <div class="produto-info">
-        <h3 class="produto-nome">5 Metros (caminhão fechado)</h3>
-        <div class="produto-preco-box">
-          <span class="preco-label">Valor:</span>
-          <span class="preco-valor">Consultar valor</span>
-        </div>
-        <button class="btn-orcamento">Solicitar Pedido</button>
-      </div>
-    </div>
-
-
-  </div>
 
 </div>
-  <script src="../../ajusta-iframe.js"></script>
+
+<!-- SEÇÃO: PEDRA 1 (BRITA) -->
+<h2 class="titulo-categoria">Pedra 1 (Brita)</h2>
+<div class="produtos-container">
+
+    <div class="produto-card">
+      <div class="produto-img-box">
+        <span class="badge-medida">Pedra 1 (Brita)</span>
+        <img src="img/pedra_1_brita.jpg" alt="Pedra 1 Brita 1/2 Metro" onerror="this.src='https://placehold.co'">
+      </div>
+      <div class="produto-info">
+        <h3 class="produto-nome">Pedra 1 (Brita) 1/2 Metro</h3>
+        <p>Valor: Consultar valor</p>
+        <button class="btn-orcamento">Solicitar Pedido</button>
+      </div>
+    </div>
+
+    <div class="produto-card">
+      <div class="produto-img-box">
+        <span class="badge-medida">Pedra 1 (Brita)</span>
+        <img src="img/pedra_1_brita.jpg" alt="Pedra 1 Brita 1 Metro" onerror="this.src='https://placehold.co'">
+      </div>
+      <div class="produto-info">
+        <h3 class="produto-nome">Pedra 1 (Brita) 1 Metro</h3>
+        <p>Valor: Consultar valor</p>
+        <button class="btn-orcamento">Solicitar Pedido</button>
+      </div>
+    </div>
+
+    <div class="produto-card">
+      <div class="produto-img-box">
+        <span class="badge-medida">Pedra 1 (Brita)</span>
+        <img src="img/pedra_1_brita.jpg" alt="Pedra 1 Brita 5 Metros" onerror="this.src='https://placehold.co'">
+      </div>
+      <div class="produto-info">
+        <h3 class="produto-nome">Pedra 1 (Brita) 5 Metros (caminhão fechado)</h3>
+        <p>Valor: Consultar valor</p>
+        <button class="btn-orcamento">Solicitar Pedido</button>
+      </div>
+    </div>
+
+</div>
+
+        <script src="../../ajusta-iframe.js"></script>
+<!-- Tela Suspensa (Modal) -->
+<div id="modalOrcamento" class="modal-overlay" onclick="fecharModalFora(event)">
+  <div class="modal-box">
+    <button class="btn-fechar-modal" onclick="fecharModal()">&times;</button>
+    <h3>Escolha a loja mais perto de você</h3>
+    <p class="modal-subtitulo" id="produtoSelecionadoTexto">Solicitar orçamento</p>
+
+    <div class="lista-lojas">
+      <!-- LOJA 1 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551532634170" data-telefone="551532634170" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 1 (Matriz)
+        </a>
+        <div class="info-endereco">
+          <span>R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/dir/-23.3570304,-47.6910218/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o,+R.+Cel.+Eug%C3%AAnio+Motta,+713+-+Centro,+Boituva+-+SP,+18550-000/@-23.3355714,-47.7010298,12.13z/data=!4m9!4m8!1m1!4e1!1m5!1m1!1s0x94c5e3558926d9d1:0x9f55b8bf62a6ac17!2m2!1d-47.6685513!2d-23.2828733?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+
+      <!-- LOJA 2 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551533634636" data-telefone="551533634636" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 2
+        </a>
+        <div class="info-endereco">
+          <span>Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.3006107,-47.6497839,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e23494cdb29f:0x3650644b2e8496af!8m2!3d-23.3006107!4d-47.6497839!16s%2Fg%2F1tdx574s?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+
+      <!-- LOJA 3 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551533632526" data-telefone="551533632526" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 3
+        </a>
+        <div class="info-endereco">
+          <span>Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.2868844,-47.6809073,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e371b20204f7:0x3e1b79ac70073d53!8m2!3d-23.2868893!4d-47.6783324!16s%2Fg%2F11q1d9p0q5?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+
+      <!-- LOJA 4 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551532661054" data-telefone="551532661054" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 4
+        </a>
+        <div class="info-endereco">
+          <span>Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.3540517,-47.696038,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e75e313e1a7d:0xa19114ff3793e429!8m2!3d-23.3540517!4d-47.6934631!16s%2Fg%2F11r8v56prb?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const botoesOrcamento = document.querySelectorAll(".btn-orcamento");
+    const modal = document.getElementById("modalOrcamento");
+    const textoProduto = document.getElementById("produtoSelecionadoTexto");
+    const linksWhats = document.querySelectorAll(".link-dinamico-whats");
+
+    botoesOrcamento.forEach(function (botao) {
+      botao.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const card = botao.closest(".card-produto");
+        const nomeProduto = card ? card.querySelector("h3").innerText : "um produto";
+
+        textoProduto.innerText = "Orçamento: " + nomeProduto;
+
+        const mensagem = encodeURIComponent("Olá! Gostaria de solicitar um orçamento para: " + nomeProduto);
+        linksWhats.forEach(function (link) {
+          const numero = link.getAttribute("data-telefone");
+          link.href = "https://wa.me/" + numero + "?text=" + mensagem;
+        });
+
+        modal.classList.add("ativo");
+      });
+    });
+  });
+
+  function fecharModal() {
+    document.getElementById("modalOrcamento").classList.remove("ativo");
+  }
+
+  function fecharModalFora(event) {
+    if (event.target.id === "modalOrcamento") {
+      fecharModal();
+    }
+  }
+</script>
 </body>
 </html>
