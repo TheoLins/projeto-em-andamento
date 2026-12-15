@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Sua Laje - São Pedro Materiais para Construção</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1e293b;
+            padding: 20px 15px 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Barra de Busca */
+        .search-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            max-width: 520px;
+            padding: 12px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-wrapper input:focus {
+            border-color: #0b2e8a;
+            box-shadow: 0 0 0 3px rgba(11, 46, 138, 0.1);
+        }
+
+        /* Banner / Cabeçalho */
+        .banner-categoria {
+            background-color: #f1f5fb;
+            border-left: 5px solid #0b2e8a;
+            border-radius: 14px;
+            padding: 28px 32px;
+            margin-bottom: 32px;
+        }
+
+        .banner-categoria h1 {
+            color: #0b2e8a;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .banner-categoria p {
+            color: #475569;
+            font-size: 14.5px;
+            line-height: 1.5;
+        }
+
+        /* Seções da Página */
+        .secao-categoria {
+            margin-bottom: 40px;
+        }
+
+        .secao-titulo {
+            color: #0A2540;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .secao-titulo::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 20px;
+            background-color: #FF6B00;
+            border-radius: 3px;
+        }
+
+        /* Grade de Produtos Lado a Lado */
+        .produtos-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 20px !important;
+            width: 100% !important;
+            align-items: stretch !important;
+        }
+
+        .produto-card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Selo Azul */
+        .badge-tag {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background-color: #0b2e8a;
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 20px;
+            letter-spacing: 0.4px;
+            z-index: 2;
+        }
+
+        .produto-img {
+            width: 100%;
+            height: 200px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin-bottom: 14px;
+            padding-top: 16px;
+            overflow: hidden !important;
+        }
+
+        .produto-img img {
+            max-width: 100% !important;
+            max-height: 100% !important;
+            width: auto !important;
+            object-fit: contain !important;
+        }
+
+        .categoria-label {
+            display: inline-block;
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .produto-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .produto-info h3 {
+            color: #0A2540;
+            font-size: 16.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .descricao {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.45;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .preco-destaque {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .preco-destaque .medida {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .preco-destaque strong {
+            color: #0b2e8a;
+            font-size: 15px;
+            text-align: right;
+        }
+
+        .btn-orcamento {
+            width: 100%;
+            background-color: #25D366;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-orcamento:hover {
+            background-color: #1ebe5d;
+        }
+
+/* Fundo escuro que cobre toda a página */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9998 !important;
+}
+
+/* Caixa branca dos contatos */
+.modal-content {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 90% !important;
+  max-width: 500px !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  z-index: 9999 !important;
+  margin: 0 !important;
+}
+
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .modal-content h3 {
+            color: #0A2540;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .produto-selecionado-label {
+            font-size: 13.5px;
+            color: #FF6B00;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .lojas-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .loja-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .loja-dados strong {
+            display: block;
+            color: #0A2540;
+            font-size: 14.5px;
+            margin-bottom: 3px;
+        }
+
+        .loja-dados strong i {
+            color: #25D366;
+        }
+
+        .loja-dados span {
+            font-size: 12.5px;
+            color: #475569;
+        }
+
+        .loja-acoes {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 135px;
+        }
+
+        .btn-whats-loja {
+            background-color: #25D366;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 7px 10px;
+            border-radius: 6px;
+        }
+
+        .btn-mapa-loja {
+            background-color: #f1f5f9;
+            color: #0A2540;
+            text-align: center;
+            text-decoration: none;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 6px 8px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 900px) {
+            .produtos-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .produtos-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .loja-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .loja-acoes {
+                width: 100%;
+                flex-direction: row;
+            }
+            .loja-acoes a {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="banner-categoria">
+            <h1>Para Sua Laje</h1>
+            <p>Treliças, malhas pop, lajotas, madeiramento para escoramento, fixadores e impermeabilizantes completos para estruturar e proteger sua laje com segurança.</p>
+        </header>
+
+        <!-- SEÇÃO 1: Treliças, Malhas e Lajotas -->
+        <section class="secao-categoria">
+            <h2 class="secao-titulo">Treliças, Malhas e Lajotas</h2>
+            <div class="produtos-grid">
+
+                <!-- Cód. 30101 -->
+                <div class="produto-card">
+                    <span class="badge-tag">MAIS VENDIDA</span>
+                    <div class="produto-img">
+                        <img src="img/trelica.jpg" alt="Treliça Nervurada H8 (8 cm)">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30101</span>
+                        <h3>Treliça Nervurada H8 (8 cm)</h3>
+                        <p class="descricao">Armação de aço CA-60 nervurado com 8 cm de altura, ideal para lajes treliçadas residenciais e vãos leves.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Barras de 6m</span>
+                            <strong>R$ 39,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Treliça Nervurada H8 8cm (Cód. 30101)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30102 -->
+                <div class="produto-card">
+                    <span class="badge-tag">ESTRUTURAL</span>
+                    <div class="produto-img">
+                        <img src="img/trelica.jpg" alt="Treliça Nervurada H10 (10 cm)">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30102</span>
+                        <h3>Treliça Nervurada H10 (10 cm)</h3>
+                        <p class="descricao">Armação treliçada de 10 cm de altura para maior rigidez e capacidade de carga em vãos médios.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Barras de 6m e 12m</span>
+                            <strong>Sob Consulta</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Treliça Nervurada H10 10cm (Cód. 30102)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30103 -->
+                <div class="produto-card">
+                    <span class="badge-tag">ALTA CARGA</span>
+                    <div class="produto-img">
+                        <img src="img/trelica.jpg" alt="Treliça Nervurada H12 (12 cm)">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30103</span>
+                        <h3>Treliça Nervurada H12 (12 cm)</h3>
+                        <p class="descricao">Máxima resistência estrutural para lajes pesadas, grandes vãos e projetos comerciais ou industriais.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Barras de 6m e 12m</span>
+                            <strong>Sob Consulta</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Treliça Nervurada H12 12cm (Cód. 30103)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30104 -->
+                <div class="produto-card">
+                    <span class="badge-tag">ENCHIMENTO</span>
+                    <div class="produto-img">
+                        <img src="img/Lajotas_capa_ceramica_07_H10.jpg" alt="Lajotas Capa Cerâmica 07 H10">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30104</span>
+                        <h3>Lajotas Capa Cerâmica 07 H10</h3>
+                        <p class="descricao">Lajota cerâmica de alta resistência para enchimento de lajes treliçadas pré-moldadas.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Venda por unidade</span>
+                            <strong>R$ 4,49</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Lajotas Capa Cerâmica 07 H10 (Cód. 30104)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30105 -->
+                <div class="produto-card">
+                    <span class="badge-tag">PESADA 4.2</span>
+                    <div class="produto-img">
+                        <img src="img/malha_pop medidas.jpg" alt="Malha Pop 10x10 2x3m Pesada 4.2">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30105</span>
+                        <h3>Malha Pop 10x10 2x3m Pesada 4.2</h3>
+                        <p class="descricao">Tela soldada nervurada reforçada (fio 4,2mm) para evitar trincas e fissuras no concreto da laje.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Painel 2x3m</span>
+                            <strong>R$ 139,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Malha Pop 10x10 2x3m Pesada 4.2 (Cód. 30105)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30106 -->
+                <div class="produto-card">
+                    <span class="badge-tag">REFORÇO</span>
+                    <div class="produto-img">
+                        <img src="img/malha_pop medidas.jpg" alt="Malha Pop 10x10 3x2m">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30106</span>
+                        <h3>Malha Pop 10x10 3x2m</h3>
+                        <p class="descricao">Tela de aço soldada com espaçamento 10x10 cm para estruturação uniforme de lajes e pisos.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Painel 3x2m</span>
+                            <strong>R$ 134,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Malha Pop 10x10 3x2m (Cód. 30106)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30107 -->
+                <div class="produto-card">
+                    <span class="badge-tag">MALHA MÉDIA</span>
+                    <div class="produto-img">
+                        <img src="img/malha_pop medidas.jpg" alt="Malha Pop 15x15 3x2m">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30107</span>
+                        <h3>Malha Pop 15x15 3x2m</h3>
+                        <p class="descricao">Tela soldada nervurada 15x15 cm ideal para lajes residenciais e contrapisos estruturados.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Painel 3x2m</span>
+                            <strong>R$ 59,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Malha Pop 15x15 3x2m (Cód. 30107)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30108 -->
+                <div class="produto-card">
+                    <span class="badge-tag">ECONÔMICA</span>
+                    <div class="produto-img">
+                        <img src="img/malha_pop medidas.jpg" alt="Malha Pop 20x20 3x2m">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30108</span>
+                        <h3>Malha Pop 20x20 3x2m</h3>
+                        <p class="descricao">Tela de aço soldada 20x20 cm indicada para distribuição de cargas leves e calçadas.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Painel 3x2m</span>
+                            <strong>R$ 44,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Malha Pop 20x20 3x2m (Cód. 30108)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: Escoramento e Caixaria -->
+        <section class="secao-categoria">
+            <h2 class="secao-titulo">Escoramento e Caixaria</h2>
+            <div class="produtos-grid">
+
+                <!-- Cód. 30109 -->
+                <div class="produto-card">
+                    <span class="badge-tag">ESCORAMENTO</span>
+                    <div class="produto-img">
+                        <img src="img/pontalete_eucalipto_medidas.jpg" alt="Pontalete Eucalipto 3 mt">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30109</span>
+                        <h3>Pontalete Eucalipto 3 mt</h3>
+                        <p class="descricao">Escora de madeira de eucalipto resistente para sustentação segura de lajes e vigas.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Unidade (3 metros)</span>
+                            <strong>R$ 16,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Pontalete Eucalipto 3 mt (Cód. 30109)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30110 -->
+                <div class="produto-card">
+                    <span class="badge-tag">ESCORAMENTO</span>
+                    <div class="produto-img">
+                        <img src="img/pontalete_eucalipto_medidas.jpg" alt="Pontalete Eucalipto 4 mt">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30110</span>
+                        <h3>Pontalete Eucalipto 4 mt</h3>
+                        <p class="descricao">Escora de eucalipto com 4 metros de comprimento para pés-direitos mais altos.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Unidade (4 metros)</span>
+                            <strong>R$ 19,49</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Pontalete Eucalipto 4 mt (Cód. 30110)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30111 -->
+                <div class="produto-card">
+                    <span class="badge-tag">ESCORAMENTO</span>
+                    <div class="produto-img">
+                        <img src="img/pontalete_eucalipto_medidas.jpg" alt="Pontalete Eucalipto 6 mt">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30111</span>
+                        <h3>Pontalete Eucalipto 6 mt</h3>
+                        <p class="descricao">Escora longa de eucalipto com 6 metros ideal para galpões e estruturas com pé-direito duplo.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Unidade (6 metros)</span>
+                            <strong>R$ 29,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Pontalete Eucalipto 6 mt (Cód. 30111)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30112 -->
+                <div class="produto-card">
+                    <span class="badge-tag">CAIXARIA</span>
+                    <div class="produto-img">
+                        <img src="img/tabua_pinus_10cmx3mt_bruto.jpg" alt="Tábua Pinus 10cm x 3mt Bruto">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30112</span>
+                        <h3>Tábua Pinus 10cm x 3mt Bruto</h3>
+                        <p class="descricao">Tábua de madeira pinus bruta de 10 cm de largura para montagem de fôrmas e travamentos.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Unidade (3 metros)</span>
+                            <strong>R$ 14,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Tábua Pinus 10cm x 3mt Bruto (Cód. 30112)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30113 -->
+                <div class="produto-card">
+                    <span class="badge-tag">CAIXARIA</span>
+                    <div class="produto-img">
+                        <img src="img/tabua_pinus_15cmx3mt_bruto.jpg" alt="Tábua Pinus 15cm x 3mt Bruto">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30113</span>
+                        <h3>Tábua Pinus 15cm x 3mt Bruto</h3>
+                        <p class="descricao">Tábua de pinus bruta de 15 cm ideal para fechamento lateral de lajes e cintas.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Unidade (3 metros)</span>
+                            <strong>R$ 19,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Tábua Pinus 15cm x 3mt Bruto (Cód. 30113)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30114 -->
+                <div class="produto-card">
+                    <span class="badge-tag">CAIXARIA</span>
+                    <div class="produto-img">
+                        <img src="img/tabua_pinus_20cmx3mt_bruto.jpg" alt="Tábua Pinus 20cm x 3mt Bruto">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30114</span>
+                        <h3>Tábua Pinus 20cm x 3mt Bruto</h3>
+                        <p class="descricao">Tábua de pinus bruta com 20 cm de largura para fôrmas de vigas e beirais de laje.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Unidade (3 metros)</span>
+                            <strong>R$ 24,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Tábua Pinus 20cm x 3mt Bruto (Cód. 30114)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30115 -->
+                <div class="produto-card">
+                    <span class="badge-tag">CAIXARIA</span>
+                    <div class="produto-img">
+                        <img src="img/tabua_pinus_25cmx3mt_bruto.jpg" alt="Tábua Pinus 25cm x 3mt Bruto">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30115</span>
+                        <h3>Tábua Pinus 25cm x 3mt Bruto</h3>
+                        <p class="descricao">Tábua larga de pinus bruto (25 cm) para fôrmas estruturais robustas e concretagem.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Unidade (3 metros)</span>
+                            <strong>R$ 31,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Tábua Pinus 25cm x 3mt Bruto (Cód. 30115)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: Fixação e Acessórios -->
+        <section class="secao-categoria">
+            <h2 class="secao-titulo">Fixação e Acessórios</h2>
+            <div class="produtos-grid">
+
+                <!-- Cód. 30116 -->
+                <div class="produto-card">
+                    <span class="badge-tag">AMARRAÇÃO</span>
+                    <div class="produto-img">
+                        <img src="img/arame_recozido _torcido_18.jpg" alt="Arame Recozido Torcido 18 Ferja">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30116</span>
+                        <h3>Arame Recozido Torcido 18 Ferja</h3>
+                        <p class="descricao">Arame recozido torcido bitola 18 com alta maleabilidade para amarração de ferragens e malhas.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Rolo 1 kg</span>
+                            <strong>R$ 19,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Arame Recozido Torcido 18 Ferja (Cód. 30116)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30117 -->
+                <div class="produto-card">
+                    <span class="badge-tag">NIVELAMENTO</span>
+                    <div class="produto-img">
+                        <img src="img/espaçador_plastico_cadeirinha.jpg" alt="Espaçador Plástico Cadeirinha CPL-25/30 Cortag">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30117</span>
+                        <h3>Espaçador Plástico Cadeirinha CPL-25/30 Cortag</h3>
+                        <p class="descricao">Garante o cobrimento uniforme da armadura de aço durante a concretagem da laje.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Venda por unidade</span>
+                            <strong>R$ 0,94</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Espaçador Plástico Cadeirinha CPL-25/30 Cortag (Cód. 30117)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30118 -->
+                <div class="produto-card">
+                    <span class="badge-tag">FIXAÇÃO</span>
+                    <div class="produto-img">
+                        <img src="img/prego_17x21_cc 1kg.jpg" alt="Prego 17 x 21 c/c 1kg">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30118</span>
+                        <h3>Prego 17 x 21 c/c 1kg</h3>
+                        <p class="descricao">Prego de aço polido com cabeça ideal para montagem de caixarias e fôrmas de madeira.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Pacote 1 kg</span>
+                            <strong>R$ 21,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Prego 17 x 21 c/c 1kg (Cód. 30118)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30119 -->
+                <div class="produto-card">
+                    <span class="badge-tag">FIXAÇÃO</span>
+                    <div class="produto-img">
+                        <img src="img/prego_18x27_cc 1kg.jpg" alt="Prego 18 x 27 c/c 1kg">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30119</span>
+                        <h3>Prego 18 x 27 c/c 1kg</h3>
+                        <p class="descricao">Prego reforçado de aço polido com cabeça para travamento de pontaletes e escoramentos.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Pacote 1 kg</span>
+                            <strong>R$ 19,90</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Prego 18 x 27 c/c 1kg (Cód. 30119)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: Aditivos para Concretagem e Impermeabilização -->
+        <section class="secao-categoria">
+            <h2 class="secao-titulo">Aditivos para Concretagem e Impermeabilização</h2>
+            <div class="produtos-grid">
+
+                <!-- Cód. 30107 -->
+                <div class="produto-card">
+                    <span class="badge-tag">MANTA LÍQUIDA</span>
+                    <div class="produto-img">
+                        <img src="../impermeabilizantes/img/vedapren_branco_manta_liquida_18kg_15m2.jpg" alt="Vedapren Branco (Manta Líquida)">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30107</span>
+                        <h3>Vedapren Branco (Manta Líquida)</h3>
+                        <p class="descricao">Impermeabilizante flexível de acabamento branco que protege a laje contra chuvas e reduz o calor interno.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Galão 3,6kg e Balde 18kg</span>
+                            <strong>Sob Consulta</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Vedapren Branco Manta Líquida (Cód. 30107)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30108 -->
+                <div class="produto-card">
+                    <span class="badge-tag">VEDAÇÃO TOTAL</span>
+                    <div class="produto-img">
+                        <img src="../impermeabilizantes/img/vedapren_preto_manta_liquida_asfaltica_lages_areas_frias18l.jpg" alt="Vedapren Preto (Asfáltico)">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30108</span>
+                        <h3>Vedapren Preto (Asfáltico)</h3>
+                        <p class="descricao">Manta líquida de base asfáltica com alta elasticidade e aderência para impermeabilização de lajes e calhas.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Balde 18kg</span>
+                            <strong>Sob Consulta</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Vedapren Preto Asfáltico (Cód. 30108)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30104 -->
+                <div class="produto-card">
+                    <span class="badge-tag">CONCRETAGEM</span>
+                    <div class="produto-img">
+                        <img src="../impermeabilizantes/img/vedacit_aditivo_impermeabilizante_18kl_9sacos.jpg" alt="Vedacit Aditivo Impermeabilizante">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30104</span>
+                        <h3>Vedacit Aditivo Impermeabilizante</h3>
+                        <p class="descricao">Aditivo líquido hidrófugo que bloqueia a umidade no concreto e argamassa da laje por ação capilar.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Balde 18L</span>
+                            <strong>Sob Consulta</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Vedacit Aditivo Impermeabilizante (Cód. 30104)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: Instalações Elétricas -->
+        <section class="secao-categoria">
+            <h2 class="secao-titulo">Instalações Elétricas</h2>
+            <div class="produtos-grid">
+
+                <!-- Cód. 30105 -->
+                <div class="produto-card">
+                    <span class="badge-tag">ELÉTRICA</span>
+                    <div class="produto-img">
+                        <img src="img/conduit_corrugado_3_quartos.jpg" alt="Conduítes Corrugados 3/4">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30105</span>
+                        <h3>Conduítes Corrugados 3/4</h3>
+                        <p class="descricao">Eletroduto laranja reforçado com alta resistência mecânica contra esmagamento durante a concretagem.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Bitolas 20mm, 25mm e 32mm</span>
+                            <strong>Sob Consulta</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Conduítes Corrugados 3/4 (Cód. 30105)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cód. 30106 -->
+                <div class="produto-card">
+                    <span class="badge-tag">INSTALAÇÃO</span>
+                    <div class="produto-img">
+                        <img src="img/caixa_luz_laje_30cm.jpg" alt="Caixas de Luz para Laje 30 cm">
+                    </div>
+                    <div class="produto-info">
+                        <span class="categoria-label">Cód. 30106</span>
+                        <h3>Caixas de Luz para Laje 30 cm</h3>
+                        <p class="descricao">Caixa octogonal reforçada com prolongador de 30 cm para fixação firme na forma antes de concretar.</p>
+                        <div class="preco-destaque">
+                            <span class="medida">Venda por unidade</span>
+                            <strong>Sob Consulta</strong>
+                        </div>
+                        <button class="btn-orcamento" onclick="abrirModalLoja('Caixas de Luz para Laje 30 cm (Cód. 30106)')">
+                            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+    <script src="../../ajusta-iframe.js"></script>
+</body>
+</html>
