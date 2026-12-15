@@ -118,7 +118,7 @@ const listaProdutos = [
     { nome: "TUBO SOLDAVEL 25MM 6 METROS KRONA", preco: 31.90, imagem: "img/tubosoldavel_25mm_6_metros_krona.jpg" },
     { nome: "TUBO ESGOTO 100 MM KRONA", preco: 141.90, imagem: "img/tubo_esgoto_100_mm_krona.jpg" },
     { nome: "ASSENTO SANITARIO ALMOFADADO EMBORRACHADO BRANCO ASTRA", preco: 114.90, imagem: "img/assento_almofadado_astra_01.jpg" },
-    { nome: "BACIA CAIXA ACOPLADA ONE BRANCA LORENZETTI", preco: 499.90, imagem: "img/bacia_caixa_acoplada_lorenzet_01.JPG" },
+    { nome: "BACIA CAIXA ACOPLADA ONE BRANCA LORENZETTI", preco: 499.90, imagem: "img/bacia_caixa_acoplada_lorenzet_01.jpg" },
     { nome: "DISCO CORTE ACO 4 POL REMAX", preco: 3.99, imagem: "img/disco_corte_aco_4_pol_remax.jpg" }
 ];
 
