@@ -172,18 +172,18 @@
         height: 16px;
     }
 
-/* Mantém a rolagem funcionando, mas esconde visualmente a barra lateral */
 html, body {
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* Edge / IE */
+    overflow-y: auto; /* Mantém apenas a barra única principal */
+    overflow-x: hidden;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-    display: none; /* Chrome, Safari e Opera */
+#conteudo-frame {
+    width: 100%;
+    border: none;
+    overflow: hidden;
+    display: block;
 }
+
     
 
 /* Container do Topo com Imagem Laranja em Segundo Plano */
