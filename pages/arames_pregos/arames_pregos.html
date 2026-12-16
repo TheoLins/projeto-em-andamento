@@ -324,32 +324,28 @@
 }
 
 /* Ajuste para telas de celular */
-@media (max-width: 768px) {
-    /* Faz os cards ficarem um abaixo do outro em vez de lado a lado */
-    .produtos-grid, .produtos-container, .grid-produtos { 
-        display: flex !important;
-        flex-direction: column !important;
-        grid-template-columns: 1fr !important;
-        gap: 20px !important;
-        padding: 10px !important;
-    }
+   @media (max-width: 900px) {
+            .produtos-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
 
-    /* Faz cada card ocupar a largura toda da tela */
-    .produto-card {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 auto !important;
-    }
-
-    /* Aumenta o tamanho da imagem do produto no celular */
-    .produto-card img {
-        width: 100% !important;
-        max-width: 220px !important;
-        height: auto !important;
-        margin: 0 auto 15px auto !important;
-        display: block !important;
-    }
-}
+        @media (max-width: 600px) {
+            .produtos-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .loja-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .loja-acoes {
+                width: 100%;
+                flex-direction: row;
+            }
+            .loja-acoes a {
+                flex: 1;
+            }
+        }
 
 </style>
 
