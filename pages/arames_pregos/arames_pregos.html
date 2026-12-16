@@ -323,45 +323,44 @@
   width: 100% !important;
 }
 
-@media (max-width: 600px) {
-    /* Deixa os cards em uma única coluna no celular */
-    .produtos-grid, .catalogo-container {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        padding: 15px;
-    }
+/* Ajustes exclusivos para telas de celular (até 768px de largura) */
+@media (max-width: 768px) {
+  
+  /* Faz os cartões ficarem um abaixo do outro ocupando a largura toda */
+  /* Nota: Substitua '.produtos-grid' pela classe ou ID do container dos seus cards */
+  .produtos-grid, 
+  .grid-produtos, 
+  .cards-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    padding: 0 15px !important;
+  }
 
-    /* Garante que o card ocupe a largura da tela sem estourar */
-    .produto-card {
-        width: 100%;
-        max-width: 100%;
-        margin: 0 auto;
-    }
+  /* Ajusta cada cartão individualmente */
+  .produto-card, 
+  .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
 
-    /* Evita que as fotos dos produtos fiquem cortadas no celular */
-    .produto-card img {
-        width: 100%;
-        height: 220px;
-        object-fit: contain; /* Mostra o produto inteiro sem cortar */
-        background-color: #fff;
-    }
+  /* Melhora a exibição da imagem dentro do cartão no celular */
+  .produto-card img, 
+  .card img {
+    width: 100% !important;
+    max-height: 220px !important;
+    object-fit: contain !important; /* Garante que o produto não seja cortado */
+    margin-bottom: 12px !important;
+  }
 
-    /* Aumenta a área de toque do botão para facilitar o clique com o polegar */
-    .btn-orcamento {
-        width: 100%;
-        padding: 14px;
-        font-size: 16px;
-    }
-
-    /* Ajusta a janela (modal) de escolha das 4 lojas para caber na tela */
-    .modal-conteudo {
-        width: 92%;
-        max-height: 85vh;
-        overflow-y: auto;
-        padding: 20px 15px;
-        margin: 10% auto;
-    }
+  /* Ajusta o tamanho dos títulos dos produtos para não quebrarem estranho */
+  .produto-card h3, 
+  .card h3 {
+    font-size: 1.25rem !important;
+    text-align: center !important;
+  }
 }
 
 </style>
