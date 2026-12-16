@@ -1,412 +1,94 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Churrasqueiras e Grelhas - São Pedro Materiais para Construção</title>
- <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  }
-
-  body {
-    background-color: #f4f6f8;
-    color: #222;
-    padding: 20px;
-  }
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  /* Cabeçalho da Página */
-  .cabecalho-pagina {
-    background-color: #ffffff;
-    border-left: 6px solid #0056b3;
-    border-radius: 8px;
-    padding: 24px;
-    margin-bottom: 28px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-  }
-
-  .cabecalho-pagina h1 {
-    color: #0056b3;
-    font-size: 24px;
-    margin-bottom: 10px;
-  }
-
-  .cabecalho-pagina p {
-    color: #444;
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  .subtitulo-secao {
-    font-size: 18px;
-    color: #111;
-    margin-bottom: 18px;
-    font-weight: 700;
-  }
-
-  /* Grade de Produtos Lado a Lado */
-  .grid-produtos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
-    align-items: stretch; /* Garante que todos os cards na linha tenham a mesma altura */
-  }
-
-  .card-produto {
-    background-color: #ffffff;
-    border: 1px solid #e0e4e8;
-    border-radius: 10px;
-    padding: 16px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .card-produto:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
-  }
-
-  .badge-bitola {
-    align-self: flex-start;
-    background-color: #e8f1fb;
-    color: #0056b3;
-    font-weight: 700;
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    margin-bottom: 12px;
-  }
-
-  .img-container {
-    width: 100%;
-    height: 160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 12px;
-    overflow: hidden;
-    border-radius: 6px;
-    background-color: #fafafa;
-  }
-
-  .img-container img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  .info-produto {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-  }
-
-  .codigo-produto {
-    font-size: 11px;
-    color: #777;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-
-  .info-produto h3 {
-    font-size: 16px;
-    color: #111;
-    margin-bottom: 8px;
-    line-height: 1.3;
-  }
-
-  .descricao-curta,
-  .info-produto p,
-  .card-produto > p {
-    font-size: 13px;
-    color: #555;
-    line-height: 1.4;
-    margin-bottom: 14px;
-    flex-grow: 1; /* Empurra o conteúdo abaixo para o final do card */
-  }
-
-  .precos-box {
-    border-top: 1px solid #eee;
-    padding-top: 10px;
-    margin-bottom: 14px;
-  }
-
-  .linha-preco {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    margin-bottom: 5px;
-    color: #333;
-  }
-
-  .linha-preco strong {
-    color: #0A2540;
-  }
-
-  .btn-orcamento {
-    display: block;
-    width: 100%;
-    margin-top: auto; /* Alinha todos os botões perfeitamente na base */
-    text-align: center;
-    background-color: #03865b;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 14px;
-    padding: 10px;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-
-  .btn-orcamento:hover {
-    background-color: #e05e00;
-  }
-
-  /* Começa escondido quando o site abre */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.6);
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    padding: 16px;
-    box-sizing: border-box;
-  }
-
-  /* Só fica visível e centralizado quando esta classe é adicionada */
-  .modal-overlay.ativo {
-    display: flex;
-  }
-
-  /* Caixa branca com as lojas e botões do WhatsApp */
-  .modal-conteudo {
-    background-color: #ffffff;
-    width: 100%;
-    max-width: 500px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 12px;
-    padding: 24px;
-    position: relative;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-    box-sizing: border-box;
-  }
-
-  .modal-box {
-    background: #fff;
-    width: 100%;
-    max-width: 460px;
-    border-radius: 12px;
-    padding: 24px;
-    position: relative;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-  }
-
-  .btn-fechar-modal {
-    position: absolute;
-    top: 14px;
-    right: 16px;
-    background: none;
-    border: none;
-    font-size: 26px;
-    cursor: pointer;
-    color: #666;
-  }
-
-  .modal-box h3 {
-    font-size: 18px;
-    color: #0A2540;
-    margin-bottom: 4px;
-  }
-
-  .modal-subtitulo {
-    font-size: 14px;
-    color: #FF6B00;
-    font-weight: 600;
-    margin-bottom: 16px;
-  }
-
-  .lista-lojas {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .item-loja {
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 12px;
-    background-color: #f8fafc;
-  }
-
-  .btn-whats-loja {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background-color: #25D366;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 14px;
-    padding: 8px 14px;
-    border-radius: 6px;
-    margin-bottom: 6px;
-  }
-
-  .btn-whats-loja:hover {
-    background-color: #1ebe5d;
-  }
-
-  .info-endereco {
-    font-size: 12px;
-    color: #555;
-    line-height: 1.4;
-  }
-
-  .link-maps {
-    display: inline-block;
-    margin-top: 4px;
-    color: #0056b3;
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  .link-maps:hover {
-    text-decoration: underline;
-  }
-
-  /* Garante que o card ocupe toda a altura da linha */
-.produto-card {
-  height: 100% !important;
-  background-color: #ffffff;
-  border: 1px solid #e0e4e8;
-  border-radius: 10px;
-  padding: 16px;
-}
-
-/* Faz a área de texto crescer para preencher todo o card */
-.produto-info {
-  display: flex !important;
-  flex-direction: column !important;
-  flex-grow: 1 !important;
-}
-
-/* Faz a descrição ocupar o espaço vazio e empurrar o botão */
-.produto-info .descricao {
-  flex-grow: 1 !important;
-  margin-bottom: 16px;
-}
-
-/* Crava todos os botões exatamente na mesma linha inferior */
-.produto-info .btn-orcamento {
-  margin-top: auto !important;
-  width: 100% !important;
-}
-
-@media (max-width: 600px) {
-    /* Deixa os cards em uma única coluna no celular */
-    .produtos-grid, .catalogo-container {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        padding: 15px;
-    }
-
-    /* Garante que o card ocupe a largura da tela sem estourar */
-    .produto-card {
-        width: 100%;
-        max-width: 100%;
-        margin: 0 auto;
-    }
-
-    /* Evita que as fotos dos produtos fiquem cortadas no celular */
-    .produto-card img {
-        width: 100%;
-        height: 220px;
-        object-fit: contain; /* Mostra o produto inteiro sem cortar */
-        background-color: #fff;
-    }
-
-    /* Aumenta a área de toque do botão para facilitar o clique com o polegar */
-    .btn-orcamento {
-        width: 100%;
-        padding: 14px;
-        font-size: 16px;
-    }
-
-    /* Ajusta a janela (modal) de escolha das 4 lojas para caber na tela */
-    .modal-conteudo {
-        width: 92%;
-        max-height: 85vh;
-        overflow-y: auto;
-        padding: 20px 15px;
-        margin: 10% auto;
-    }
-}
-
-</style>
-
+  <title>Mantas Asfálticas e Líquidas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f4f6f8; color: #222; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .cabecalho-pagina { background-color: #fff; border-left: 6px solid #0056b3; border-radius: 8px; padding: 24px; margin-bottom: 28px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .cabecalho-pagina h1 { color: #0056b3; font-size: 24px; margin-bottom: 10px; }
+    .cabecalho-pagina p { color: #444; font-size: 14px; line-height: 1.5; }
+    .subtitulo-secao { font-size: 18px; color: #111; margin-bottom: 18px; font-weight: 700; }
+    .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .card-produto { background-color: #fff; border: 1px solid #e0e4e8; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-produto:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
+    .badge-bitola { align-self: flex-start; background-color: #e8f1fb; color: #0056b3; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 4px; margin-bottom: 12px; }
+    .img-container { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; border-radius: 6px; background-color: #fafafa; }
+    .img-container img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .info-produto { display: flex; flex-direction: column; flex-grow: 1; }
+    .codigo-produto { font-size: 11px; color: #777; font-weight: 600; margin-bottom: 4px; }
+    .info-produto h3 { font-size: 16px; color: #111; margin-bottom: 8px; line-height: 1.3; }
+    .descricao-curta { font-size: 13px; color: #555; line-height: 1.4; margin-bottom: 14px; flex-grow: 1; }
+    .precos-box { border-top: 1px solid #eee; padding-top: 10px; margin-bottom: 14px; }
+    .linha-preco { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; color: #333; }
+    .linha-preco strong { color: #0A2540; }
+    .btn-orcamento { display: block; width: 100%; text-align: center; background-color: #098d5f; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px; border-radius: 6px; transition: background-color 0.2s; }
+    .btn-orcamento:hover { background-color: #e05e00; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay.ativo { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 460px; border-radius: 12px; padding: 24px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .btn-fechar-modal { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 26px; cursor: pointer; color: #666; }
+    .modal-box h3 { font-size: 18px; color: #0A2540; margin-bottom: 4px; }
+    .modal-subtitulo { font-size: 14px; color: #FF6B00; font-weight: 600; margin-bottom: 16px; }
+    .lista-lojas { display: flex; flex-direction: column; gap: 12px; }
+    .item-loja { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background-color: #f8fafc; }
+    .btn-whats-loja { display: inline-flex; align-items: center; gap: 8px; background-color: #25D366; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 6px; margin-bottom: 6px; }
+    .btn-whats-loja:hover { background-color: #1ebe5d; }
+    .info-endereco { font-size: 12px; color: #555; line-height: 1.4; }
+    .link-maps { display: inline-block; margin-top: 4px; color: #0056b3; text-decoration: none; font-weight: 600; }
+    .link-maps:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
 
   <main class="container">
     <header class="cabecalho-pagina">
-      <h1>Mantras Asfálticas e Líquidas</h1>
+      <h1>Mantas Asfálticas e Líquidas</h1>
       <p>Tanto as fitas multiuso quanto as mantas líquidas servem para impermeabilizar e evitar infiltrações, mas cada uma resolve problemas em pontos e tamanhos diferentes da obra.</p>
     </header>
 
-<div class="produtos-grid" style="display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 20px !important; width: 100% !important; align-items: stretch !important;">
-    
-    <!-- PRODUTO 1 -->
-    <div class="produto-card" style="width: 100% !important; max-width: 100% !important; margin: 0 !important; display: flex !important; flex-direction: column !important;">
-        <div class="produto-img" style="height: 220px !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important;">
-            <img src="img/fita_multi_uso_manta_asfaltica.jpg" alt="Fita Multiuso" style="max-height: 100% !important; max-width: 100% !important; width: auto !important; object-fit: contain !important;">
-        </div>
-        <div class="produto-info">
-            <h3>Fita Multiuso</h3>
-            <p class="descricao">Sika MultiSeal® S é uma fita impermeável autoadesiva composta de uma camada de adesivo asfáltico, coberto com uma lâmina de alumínio e protegido por um filme plástico.</p>
-            <button class="btn-orcamento" onclick="abrirModalLoja('Fita Multiuso (Cód: KRO-AGU-20)')">
-                Solicitar Orçamento
-            </button>
-        </div>
-    </div>
+    <h2 class="subtitulo-secao">Mantas Asfálticas e Líquidas</h2>
 
-    <!-- PRODUTO 2 -->
-    <div class="produto-card" style="width: 100% !important; max-width: 100% !important; margin: 0 !important; display: flex !important; flex-direction: column !important;">
-        <div class="produto-img" style="height: 220px !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important;">
-            <img src="img/vedapren_branco_manta_liquida_4,5kg_3,7m2.jpg" alt="Vedapren Branco" style="max-height: 100% !important; max-width: 100% !important; width: auto !important; object-fit: contain !important;">
-        </div>
-        <div class="produto-info">
-            <h3>Vedapren Branco</h3>
-            <p class="descricao">O Vedapren Branco é uma manta líquida impermeável, ideal para impermeabilização de lajes, pisos e demais superfícies.</p>
-            <button class="btn-orcamento" onclick="abrirModalLoja('Vedapren Branco (Cód: KRO-AGU-21)')">
-                Solicitar Orçamento
-            </button>
-        </div>
-    </div>
-</div>
+    <div class="grid-produtos">
 
-<script src="../../ajusta-iframe.js"></script>
+            <!-- FITA MULTI-USO -->
+      <div class="card-produto">
+        <span class="badge-bitola">Fita Multiuso</span>
+        <div class="img-container">
+          <img src="img/fita_multi_uso_manta_asfaltica.jpg" alt="Fita Multiuso">
+        </div>
+        <div class="info-produto">
+          <span class="codigo-produto">CÓD: FIT-MULT-01</span>
+          <h3>Fita Multiuso</h3>
+          <p class="descricao-curta">Sika MultiSeal® S é uma fita impermeável autoadesiva composta de uma camada de adesivo asfáltico, coberto com uma lâmina de alumínio e protegido por um filme plástico.</p>
+          <a href="#" class="btn-orcamento">Solicitar Orçamento</a>
+        </div>
+      </div>
+
+              <!-- CARD VEDAPREN BRANCO -->
+      <div class="card-produto">
+        <span class="badge-bitola">Vedapren Branco</span>
+        <div class="img-container">
+          <img src="img/vedapren_branco_manta_liquida_4,5kg_3,7m2.jpg" alt="Vedapren Branco">
+        </div>
+        <div class="info-produto">
+          <span class="codigo-produto">CÓD: VED-BR-01</span>
+          <h3>Vedapren Branco</h3>
+          <p class="descricao-curta">É uma manta líquida impermeável, ideal para impermeabilização de lajes, pisos e demais superfícies verticais (paredes, muros).</p>
+          <div class="precos-box">
+            <div class="linha-preco"><span>Preço por peso:</span><strong>Sobre Consulta</strong></div>
+          </div>
+          <a href="#" class="btn-orcamento">Solicitar Orçamento</a>
+         </div>
+      </div>
+
+      </div>
+  </main>
+
+        <script src="../../ajusta-iframe.js"></script>
 <!-- Tela Suspensa (Modal) -->
 <div id="modalOrcamento" class="modal-overlay" onclick="fecharModalFora(event)">
   <div class="modal-box">
