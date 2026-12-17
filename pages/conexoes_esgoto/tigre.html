@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conexões para Esgoto Tigre - Catálogo</title>
     <link rel="stylesheet" href="../style.css">
+    
 </head>
 <body>
 
@@ -129,6 +130,31 @@
     </section>
 <script src="../../ajusta-iframe.js"></script>
 <style>
+    /* Configuração para PC (Desktop) - Cards lado a lado */
+.vitrine-categoria {
+    display: grid;
+    /* Cria colunas automáticas que cabem na tela (mínimo de 260px cada) */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; /* Espaço entre os cards */
+    margin-bottom: 40px;
+}
+
+/* Garante que a imagem não estoure o card e fique padronizada */
+.produto-img-box img {
+    width: 100%;
+    height: 200px; /* Ajuste a altura conforme preferir */
+    object-fit: contain; /* Mantém a proporção da peça sem cortar */
+    display: block;
+}
+
+/* Configuração para Celular (Mobile) - Um abaixo do outro */
+@media (max-width: 600px) {
+    .vitrine-categoria {
+        grid-template-columns: 1fr; /* Força apenas 1 coluna ocupando 100% da largura */
+        gap: 16px;
+    }
+}
+
   /* Estilo da Tela Suspensa (Modal) */
   .modal-overlay {
     display: none;
