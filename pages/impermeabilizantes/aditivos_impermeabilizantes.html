@@ -3,307 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo - Aditivos e Impermeabilizantes Vedacit</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Catálogo - Aditivos para Impermeabilizantes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f4f6f8; color: #222; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .cabecalho-pagina { background-color: #fff; border-left: 6px solid #0056b3; border-radius: 8px; padding: 24px; margin-bottom: 28px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .cabecalho-pagina h1 { color: #0056b3; font-size: 24px; margin-bottom: 10px; }
+    .cabecalho-pagina p { color: #444; font-size: 14px; line-height: 1.5; }
+    .subtitulo-secao { font-size: 18px; color: #111; margin-bottom: 18px; font-weight: 700; }
+    .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .card-produto { background-color: #fff; border: 1px solid #e0e4e8; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-produto:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
+    .badge-bitola { align-self: flex-start; background-color: #e8f1fb; color: #0056b3; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 4px; margin-bottom: 12px; }
+    .img-container { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; border-radius: 6px; background-color: #fafafa; }
+    .img-container img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .info-produto { display: flex; flex-direction: column; flex-grow: 1; }
+    .codigo-produto { font-size: 11px; color: #777; font-weight: 600; margin-bottom: 4px; }
+    .info-produto h3 { font-size: 16px; color: #111; margin-bottom: 8px; line-height: 1.3; }
+    .descricao-curta { font-size: 13px; color: #555; line-height: 1.4; margin-bottom: 14px; flex-grow: 1; }
+    .precos-box { border-top: 1px solid #eee; padding-top: 10px; margin-bottom: 14px; }
+    .linha-preco { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; color: #333; }
+    .linha-preco strong { color: #0A2540; }
+    .btn-orcamento { display: block; width: 100%; text-align: center; background-color: #098d5f; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px; border-radius: 6px; transition: background-color 0.2s; }
+    .btn-orcamento:hover { background-color: #e05e00; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay.ativo { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 460px; border-radius: 12px; padding: 24px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .btn-fechar-modal { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 26px; cursor: pointer; color: #666; }
+    .modal-box h3 { font-size: 18px; color: #0A2540; margin-bottom: 4px; }
+    .modal-subtitulo { font-size: 14px; color: #FF6B00; font-weight: 600; margin-bottom: 16px; }
+    .lista-lojas { display: flex; flex-direction: column; gap: 12px; }
+    .item-loja { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background-color: #f8fafc; }
+    .btn-whats-loja { display: inline-flex; align-items: center; gap: 8px; background-color: #25D366; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 6px; margin-bottom: 6px; }
+    .btn-whats-loja:hover { background-color: #1ebe5d; }
+    .info-endereco { font-size: 12px; color: #555; line-height: 1.4; }
+    .link-maps { display: inline-block; margin-top: 4px; color: #0056b3; text-decoration: none; font-weight: 600; }
+    .link-maps:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
 
-  <div class="catalogo-container">
-
-    <!-- Cabeçalho da Seção -->
-    <header class="secao-header">
-      <h1>Aditivos e Impermeabilizantes <span>Vedacit</span></h1>
-      <p>Soluções completas da linha Vedacit para proteção contra umidade, infiltrações, fissuras e aderência em todas as etapas da obra.</p>
+  <main class="container">
+    <header class="cabecalho-pagina">
+      <h1>Impermeabilizantes para <span>Fundação e Baldrames</span></h1>
+    <p>Bloqueie a umidade do solo, evite mofo nos rodapés e proteja o concreto contra infiltrações desde a base da obra.</p>
     </header>
 
-    <!-- Categoria 1: Aditivos para Argamassas, Concretos e Aderência -->
-    <h2 class="categoria-titulo">Aditivos para Concretos, Argamassas e Chapiscos</h2>
+    <div class="grid-produtos">
 
-    <div class="produtos-grid">
+            <!-- CARD NEUTROL -->
+      <div class="card-produto">
+        <span class="badge-bitola">Impermeabilizante para Concretos e Argamassas</span>
+        <div class="img-container">
+          <img src="img/vedacit_aditivo_impermeabilizante_concretos_argamassas_3,6l.jpg" alt="Neutrol">
+        </div>
+        <div class="info-produto">
+          <span class="codigo-produto">CÓD: VED-01</span>
+          <h3>Vedacit Aditivo Impermeabilizante para Concretos e Argamassas 3,6L</h3>
+          <p class="descricao-curta">• Para que serve: Impermeabiliza concretos e argamassas por hidrofugação, bloqueando a passagem da umidade sem agredir as armaduras de ferro e evitando mofo e bactérias.
+• Onde aplicar: Baldrames, alicerces, muros de arrimo, pisos em contato com o solo, rebocos internos e externos, e caixas d'água ou piscinas enterradas.
+• Rendimento (embalagem de 900 mL): Rende 1/2 saco de cimento (50 kg).</p>
+          <div class="precos-box">
+            <div class="linha-preco"><span></span><strong>Sobre Consulta</strong></div>
+          </div>
+          <a href="#" class="btn-orcamento">Solicitar Orçamento</a>
+        </div>
+      </div>
 
-      <!-- Produto 1: Vedacit Aditivo Impermeabilizante -->
-      <article class="produto-card">
-        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Vedacit 900mL</span>
-            <img src="img/vedacit_aditivo_impermeabilizante_concretos_argamassas_900ml.jpg" alt="Vedacit Aditivo Impermeabilizante">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome">Vedacit Aditivo Impermeabilizante</h3>
-            <p class="produto-desc">O aditivo que deu nome à marca. Impermeabiliza concretos e argamassas, aumenta a resistência, protege as ferragens e mantém os ambientes saudáveis, permitindo a respiração dos materiais. Potencializa a aderência, reduz fissuras e retração e melhora a plasticidade de argamassas.</p>
-          </div>
-        </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article>
+ 
+      </div>
+  </main>
 
-      <article class="produto-card">
-        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Vedacit 3,6L</span>
-            <img src="img/vedacit_vedapren_manta_liquida_base_asfalto_3,6l.jpg" alt="Vedacit Bianco Adesivo de Alto Desempenho">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome">Vedacit Aditivo Impermeabilizante</h3>
-     <p class="produto-desc">O aditivo que deu nome à marca. Impermeabiliza concretos e argamassas, aumenta a resistência, protege as ferragens e mantém os ambientes saudáveis, permitindo a respiração dos materiais. Potencializa a aderência, reduz fissuras e retração e melhora a plasticidade de argamassas.</p>       
-            <p class="produto-desc"></p>
-          </div>
-        </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article>
+        <script src="../../ajusta-iframe.js"></script>
+<!-- Tela Suspensa (Modal) -->
+<div id="modalOrcamento" class="modal-overlay" onclick="fecharModalFora(event)">
+  <div class="modal-box">
+    <button class="btn-fechar-modal" onclick="fecharModal()">&times;</button>
+    <h3>Escolha a loja mais perto de você</h3>
+    <p class="modal-subtitulo" id="produtoSelecionadoTexto">Solicitar orçamento</p>
 
-      <article class="produto-card">
-        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Vedacit 18L</span>
-            <img src="img/vedacit_aditivo_impermeabilizante_18kl_9sacos.jpg" alt="Vedacit Aditivo Impermeabilizante">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome">Vedacit Aditivo Impermeabilizante</h3>
-     <p class="produto-desc">O aditivo que deu nome à marca. Impermeabiliza concretos e argamassas, aumenta a resistência, protege as ferragens e mantém os ambientes saudáveis, permitindo a respiração dos materiais. Potencializa a aderência, reduz fissuras e retração e melhora a plasticidade de argamassas.</p>
-          </div>
+    <div class="lista-lojas">
+      <!-- LOJA 1 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551532634170" data-telefone="551532634170" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 1 (Matriz)
+        </a>
+        <div class="info-endereco">
+          <span>R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/dir/-23.3570304,-47.6910218/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o,+R.+Cel.+Eug%C3%AAnio+Motta,+713+-+Centro,+Boituva+-+SP,+18550-000/@-23.3355714,-47.7010298,12.13z/data=!4m9!4m8!1m1!4e1!1m5!1m1!1s0x94c5e3558926d9d1:0x9f55b8bf62a6ac17!2m2!1d-47.6685513!2d-23.2828733?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
         </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article>
+      </div>
 
-      <article class="produto-card">
-        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Vedapren 3,6L</span>
-            <img src="img/vedacit_vedapren_manta_liquida_base_asfalto_3,6l.jpg" alt="Vedapren Manta Líquida Base Asfáltica">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome">Vedapren Manta Líquida Base Asfáltica</h3>
-     <p class="produto-desc">Manta líquida base asfáltica, ideal para impermeabilização de telhados, pisos e demais superfícies.</p>
-          </div>
+      <!-- LOJA 2 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551533634636" data-telefone="551533634636" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 2
+        </a>
+        <div class="info-endereco">
+          <span>Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.3006107,-47.6497839,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e23494cdb29f:0x3650644b2e8496af!8m2!3d-23.3006107!4d-47.6497839!16s%2Fg%2F1tdx574s?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
         </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <p></p><p></p>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article>     
+      </div>
 
-      <article class="produto-card">
-        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Vedalit 3,6L</span>
-            <img src="img/vedalit_aditivo_plastificante_argamassas_assento_tijolo_3,6l.jpg" alt="Vedalit Aditivo Plastificante para Argamassas">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome">Vedalit Aditivo Plastificante para Argamassas</h3>
-     <p class="produto-desc">Aditivo plástico para argamassas, ideal para melhorar a trabalhabilidade e a aderência dos materiais.</p>
-          </div>
+      <!-- LOJA 3 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551533632526" data-telefone="551533632526" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 3
+        </a>
+        <div class="info-endereco">
+          <span>Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.2868844,-47.6809073,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e371b20204f7:0x3e1b79ac70073d53!8m2!3d-23.2868893!4d-47.6783324!16s%2Fg%2F11q1d9p0q5?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
         </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <p></p><p></p>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article> 
+      </div>
 
-      <article class="produto-card">
-        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Vedapren Branco 4,5Kg</span>
-            <img src="img/vedapren_branco_manta_liquida_4,5kg_3,7m2.jpg" alt="Vedapren Branco Manta Líquida">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome">Vedapren Branco Manta Líquida</h3>
-     <p class="produto-desc">Manta líquida branca, ideal para impermeabilização de telhados, pisos e demais superfícies.</p>
-          </div>
+      <!-- LOJA 4 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551532661054" data-telefone="551532661054" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 4
+        </a>
+        <div class="info-endereco">
+          <span>Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.3540517,-47.696038,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e75e313e1a7d:0xa19114ff3793e429!8m2!3d-23.3540517!4d-47.6934631!16s%2Fg%2F11r8v56prb?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
         </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <p></p><p></p>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article> 
-
-      <article class="produto-card">        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Vedapren Branco 18kg</span>
-            <img src="img/vedapren_branco_manta_liquida_18kg_15m2.jpg" alt="Vedapren Branco Manta Líquida">
-          </div>
-          <div class="produto-info">
-<h3 class="produto-nome">Vedapren Branco Manta Líquida</h3>
-     <p class="produto-desc">Manta líquida branca, ideal para impermeabilização de telhados, pisos e demais superfícies.</p>          </div>
-        </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <p></p><p></p>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article> 
-
-      <article class="produto-card">        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Vedapren Parede 3.6Kg</span>
-            <img src="img/vedapren_parede_3.6l_36m2.jpg" alt="Vedapren Parede">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome"></h3>
-     <p class="produto-desc">Cobre a estrutura com uma proteção impermeável e apresenta ótimas características de elasticidade, flexibilidade e aderência. Tem uma grande durabilidade e alta resistência às intempéries.</p>
-          </div>
-        </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <p></p><p></p>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article> 
-
-       <article class="produto-card">        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Vedapren Parede 18kg</span>
-            <img src="img/vedapren_parede_borracha_liquida_branco_18kg_180m2.jpg" alt="Vedapren Parede">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome">Vedapren Parede Borracha Líquida Branco 18kg</h3>
-     <p class="produto-desc">Cobre a estrutura com uma proteção impermeável e apresenta ótimas características de elasticidade, flexibilidade e aderência. Tem uma grande durabilidade e alta resistência às intempéries.</p>
-          </div>
-        </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-                    <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article> 
-
-      <article class="produto-card">        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Bianco 900mL</span>
-            <img src="img/bianco_adesivo_alto_desempenho_chapisco_900ml.jpg" alt="Vedapren Parede">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome">Bianco Adesivo Alto Desempenho Chapisco 900mL / 36m²</h3>
-     <p class="produto-desc">Adesivo de alto desempenho para chapisco, ideal para impermeabilização de superfícies.</p>
-          </div>
-        </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <p></p><p></p>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article> 
-
-      <article class="produto-card">        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Bianco 3,6L</span>
-            <img src="img/bianco_adesivo_alto_desempenho_chapisco_3,6l_12m2.jpg" alt="Vedapren Parede">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome">Bianco Adesivo Alto Desempenho Chapisco 3,6L / 12m²</h3>
-     <p class="produto-desc">Adesivo de alto desempenho para chapisco, ideal para impermeabilização de superfícies.</p>
-          </div>
-        </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <p></p><p></p>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article>
-
-      <article class="produto-card">        <div>
-          <div class="produto-img-box">
-            <span class="badge-medida">Bianco Adesivo Alto Desempenho Chapisco 18L / 72m²</span>
-            <img src="img/bianco_adesivo_alto_desempenho_chapisco_18l.jpg" alt="Vedapren Parede">
-          </div>
-          <div class="produto-info">
-            <h3 class="produto-nome">Bianco Adesivo Alto Desempenho Chapisco 18L / 72m²</h3>
-     <p class="produto-desc">Adesivo de alto desempenho para chapisco, ideal para impermeabilização de superfícies.</p>
-          </div>
-        </div>
-        <div class="produto-info" style="padding-top: 0;">
-          <div class="produto-preco-box">
-            <span class="preco-label">Valor:</span>
-            <span class="preco-consultar"></span>
-          </div>
-          <p></p><p></p>
-          <button class="btn-orcamento">Consultar Preço</button>
-        </div>
-      </article> 
-            
+      </div>
+    </div>
+  </div>
 </div>
 
-    <!-- Guia Técnico e Tabela de Aplicações Vedacit -->
-    <section class="guia-tecnico-box">
-      <div class="guia-header">
-        <h2>1. Guia de Aplicação e Rendimento Linha Vedacit</h2>
-        <p>Consulte a indicação correta e o consumo médio dos principais aditivos e impermeabilizantes Vedacit para cada etapa da construção:</p>
-      </div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const botoesOrcamento = document.querySelectorAll(".btn-orcamento");
+    const modal = document.getElementById("modalOrcamento");
+    const textoProduto = document.getElementById("produtoSelecionadoTexto");
+    const linksWhats = document.querySelectorAll(".link-dinamico-whats");
 
-      <div class="tabela-responsiva">
-        <table class="tabela-dados">
-          <thead>
-            <tr>
-              <th>Produto Vedacit</th>
-              <th>Base / Característica</th>
-              <th>Consumo / Dosagem Média</th>
-              <th>Indicação Principal na Obra</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Vedacit Aditivo</strong></td>
-              <td>Hidrofugante mineral líquido</td>
-              <td>2 L por saco de cimento (50 kg)</td>
-              <td>Rebocos, contrapisos, assentamento de alvenaria e concretos impermeáveis</td>
-            </tr>
-            <tr>
-              <td><strong>Vedacit Bianco</strong></td>
-              <td>Resina sintética PVA</td>
-              <td>300 mL a 500 mL/m² (chapisco)</td>
-              <td>Ponte de aderência entre concreto liso e argamassa, chapisco rolado e reparos</td>
-            </tr>
-            <tr>
-              <td><strong>Vedalit</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-    <script src="../../ajusta-iframe.js"></script>
+    botoesOrcamento.forEach(function (botao) {
+      botao.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const card = botao.closest(".card-produto");
+        const nomeProduto = card ? card.querySelector("h3").innerText : "um produto";
+
+        textoProduto.innerText = "Orçamento: " + nomeProduto;
+
+        const mensagem = encodeURIComponent("Olá! Gostaria de solicitar um orçamento para: " + nomeProduto);
+        linksWhats.forEach(function (link) {
+          const numero = link.getAttribute("data-telefone");
+          link.href = "https://wa.me/" + numero + "?text=" + mensagem;
+        });
+
+        modal.classList.add("ativo");
+      });
+    });
+  });
+
+  function fecharModal() {
+    document.getElementById("modalOrcamento").classList.remove("ativo");
+  }
+
+  function fecharModalFora(event) {
+    if (event.target.id === "modalOrcamento") {
+      fecharModal();
+    }
+  }
+</script>
 </body>
 </html>
