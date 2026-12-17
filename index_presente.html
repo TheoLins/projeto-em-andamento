@@ -297,7 +297,7 @@
         </div>
         <div id="productsGrid"></div>
     </main>
-    <!-- Iframe onde os links do menu vão abrir -->
+    <-- Iframe onde os links do menu vão abrir -->
         <!-- Seu iframe e a vitrine inicial -->
    <iframe id="conteudo-frame" name="conteudo-frame" class="iframe-conteudo" src="about:blank" scrolling="no"></iframe>
      <div id="productsGrid"></div>
@@ -387,35 +387,28 @@
 </style>
 <div id="lupa-global"></div>
 <script>
-function ajustarAlturaIframe() {
-    const iframe = document.getElementById('conteudo-frame');
-    if (!iframe || iframe.style.display === 'none') return;
-
+function ajustarAlturaIframe(iframe) {
     try {
+        iframe.style.height = '0px';
         const doc = iframe.contentDocument || iframe.contentWindow.document;
-        if (doc && doc.body) {
-            // Reseta a altura antes de recalcular para permitir encolher ao trocar de página
-            iframe.style.height = 'auto';
-            const alturaReal = Math.max(
-                doc.body.scrollHeight,
-                doc.documentElement.scrollHeight
-            );
-            iframe.style.height = (alturaReal + 20) + 'px';
-        }
+        const alturaReal = Math.max(
+            doc.body.scrollHeight,
+            doc.documentElement.scrollHeight
+        );
+        iframe.style.height = (alturaReal + 15) + 'px';
     } catch (e) {
-        console.warn('Não foi possível calcular a altura do iframe:', e);
+        // Caso abra direto pelo file:/// sem servidor local, mantém uma altura segura
+        iframe.style.height = '600px';
     }
 }
 
-const iframePrincipal = document.getElementById('conteudo-frame');
+document.addEventListener("DOMContentLoaded", () => {
+    const iframe = document.getElementById("conteudo-frame") || document.querySelector(".iframe-conteudo");
+    if (!iframe) return;
 
-if (iframePrincipal) {
-    // Ajusta sempre que uma nova página terminar de carregar no iframe
-    iframePrincipal.addEventListener('load', ajustarAlturaIframe);
-    
-    // Ajusta se a tela for redimensionada (ex: girar o celular ou redimensionar janela)
-    window.addEventListener('resize', ajustarAlturaIframe);
-}
+    iframe.addEventListener("load", () => ajustarAlturaIframe(iframe));
+    window.addEventListener("resize", () => ajustarAlturaIframe(iframe));
+});
 </script>
 
 </body>
