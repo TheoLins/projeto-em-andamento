@@ -150,8 +150,9 @@
 <section class="categorias-flutuantes-container"></section>
 <!-- AQUI TERMINA O SEU BANNER DO TOPO (COM OS BOTÕES LOJA 1, LOJA 2...) -->
 
-<!-- ==============================ÍCONES AQUI (ACIMA DA BARRA DE MENUS)======================================= -->
-
+<!-- ===================================================================== -->
+<!-- COLE OS ÍCONES AQUI (ACIMA DA BARRA DE MENUS)                          -->
+<!-- ===================================================================== -->
 <section class="categorias-flutuantes-container">
     <div class="categorias-track">
         
@@ -194,6 +195,8 @@
 
     </div>
 </section>
+
+<!-- AQUI COMEÇA A SUA BARRA DE MENUS ESCURA (Fundação, Supraestrutura...) -->
 <!-- MENU PRINCIPAL -->
     <nav class="navbar-construcao">
         <ul class="menu-principal">
@@ -211,7 +214,6 @@
                     <ul class="submenu">
                     <li><a href="pages/impermeabilizantes/mantas_asfalticas_liquidas.html" target="conteudo-frame">Mantas Asfálticas e Líquidas</a></li>
                     <li><a href="pages/impermeabilizantes/impermeabilizantes_fundacao.html" target="conteudo-frame">Impermeabilizantes para Fundação</a></li>
-                    <li><a href="pages/impermeabilizantes/fitas_multiuso_vedatudo.html" target="conteudo-frame">Fitas Multiuso & Vedatudo</a></li>
                     <li><a href="pages/impermeabilizantes/aditivos_impermeabilizantes.html" target="conteudo-frame">Aditivos Impermeabilizantes</a></li>
                 </ul>
             </li>
@@ -322,6 +324,7 @@
         });
     });
 
+    // 👇 SEU CÓDIGO ENTRA EXATAMENTE AQUI 👇
     window.addEventListener('message', function(event) {
         if (event.data && event.data.tipo === 'alturaIframe' && iframe) {
             iframe.style.height = event.data.valor + 'px';
