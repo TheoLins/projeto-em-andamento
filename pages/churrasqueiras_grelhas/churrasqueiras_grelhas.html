@@ -3,327 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Churrasqueiras e Grelhas - São Pedro Materiais para Construção</title>
+  <title>Churrasqueiras</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: #f4f6f8;
-      color: #222;
-      padding: 20px;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Cabeçalho da Página */
-    .cabecalho-pagina {
-      background-color: #ffffff;
-      border-left: 6px solid #0056b3;
-      border-radius: 8px;
-      padding: 24px;
-      margin-bottom: 28px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-
-    .cabecalho-pagina h1 {
-      color: #0056b3;
-      font-size: 24px;
-      margin-bottom: 10px;
-    }
-
-    .cabecalho-pagina p {
-      color: #444;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .subtitulo-secao {
-      font-size: 18px;
-      color: #111;
-      margin-bottom: 18px;
-      font-weight: 700;
-    }
-
-    /* Grade de Produtos Lado a Lado */
-    .grid-produtos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .card-produto {
-      background-color: #ffffff;
-      border: 1px solid #e0e4e8;
-      border-radius: 10px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card-produto:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
-    }
-
-    .badge-bitola {
-      align-self: flex-start;
-      background-color: #e8f1fb;
-      color: #0056b3;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-    }
-
-    .img-container {
-      width: 100%;
-      height: 160px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      overflow: hidden;
-      border-radius: 6px;
-      background-color: #fafafa;
-    }
-
-    .img-container img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .info-produto {
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .codigo-produto {
-      font-size: 11px;
-      color: #777;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .info-produto h3 {
-      font-size: 16px;
-      color: #111;
-      margin-bottom: 8px;
-      line-height: 1.3;
-    }
-
-    .descricao-curta {
-      font-size: 13px;
-      color: #555;
-      line-height: 1.4;
-      margin-bottom: 14px;
-      flex-grow: 1;
-    }
-
-    .precos-box {
-      border-top: 1px solid #eee;
-      padding-top: 10px;
-      margin-bottom: 14px;
-    }
-
-    .linha-preco {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 5px;
-      color: #333;
-    }
-
-    .linha-preco strong {
-      color: #0A2540;
-    }
-
-    .btn-orcamento {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background-color: #03865b;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 10px;
-      border-radius: 6px;
-      transition: background-color 0.2s;
-    }
-
-    .btn-orcamento:hover {
-      background-color: #e05e00;
-    }
-
-    /* Modal de Lojas */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-overlay.ativo {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 460px;
-      border-radius: 12px;
-      padding: 24px;
-      position: relative;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-
-    .btn-fechar-modal {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      background: none;
-      border: none;
-      font-size: 26px;
-      cursor: pointer;
-      color: #666;
-    }
-
-    .modal-box h3 {
-      font-size: 18px;
-      color: #0A2540;
-      margin-bottom: 4px;
-    }
-
-    .modal-subtitulo {
-      font-size: 14px;
-      color: #FF6B00;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .lista-lojas {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .item-loja {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px;
-      background-color: #f8fafc;
-    }
-
-    .btn-whats-loja {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: #25D366;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 8px 14px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    .btn-whats-loja:hover {
-      background-color: #1ebe5d;
-    }
-
-    .info-endereco {
-      font-size: 12px;
-      color: #555;
-      line-height: 1.4;
-    }
-
-    .link-maps {
-      display: inline-block;
-      margin-top: 4px;
-      color: #0056b3;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .link-maps:hover {
-      text-decoration: underline;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f4f6f8; color: #222; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .cabecalho-pagina { background-color: #fff; border-left: 6px solid #0056b3; border-radius: 8px; padding: 24px; margin-bottom: 28px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .cabecalho-pagina h1 { color: #0056b3; font-size: 24px; margin-bottom: 10px; }
+    .cabecalho-pagina p { color: #444; font-size: 14px; line-height: 1.5; }
+    .subtitulo-secao { font-size: 18px; color: #111; margin-bottom: 18px; font-weight: 700; }
+    .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .card-produto { background-color: #fff; border: 1px solid #e0e4e8; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-produto:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
+    .badge-bitola { align-self: flex-start; background-color: #e8f1fb; color: #0056b3; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 4px; margin-bottom: 12px; }
+    .img-container { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; border-radius: 6px; background-color: #fafafa; }
+    .img-container img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .info-produto { display: flex; flex-direction: column; flex-grow: 1; }
+    .codigo-produto { font-size: 11px; color: #777; font-weight: 600; margin-bottom: 4px; }
+    .info-produto h3 { font-size: 16px; color: #111; margin-bottom: 8px; line-height: 1.3; }
+    .descricao-curta { font-size: 13px; color: #555; line-height: 1.4; margin-bottom: 14px; flex-grow: 1; }
+    .precos-box { border-top: 1px solid #eee; padding-top: 10px; margin-bottom: 14px; }
+    .linha-preco { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; color: #333; }
+    .linha-preco strong { color: #0A2540; }
+    .btn-orcamento { display: block; width: 100%; text-align: center; background-color: #098d5f; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px; border-radius: 6px; transition: background-color 0.2s; }
+    .btn-orcamento:hover { background-color: #e05e00; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+    .modal-overlay.ativo { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 460px; border-radius: 12px; padding: 24px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .btn-fechar-modal { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 26px; cursor: pointer; color: #666; }
+    .modal-box h3 { font-size: 18px; color: #0A2540; margin-bottom: 4px; }
+    .modal-subtitulo { font-size: 14px; color: #FF6B00; font-weight: 600; margin-bottom: 16px; }
+    .lista-lojas { display: flex; flex-direction: column; gap: 12px; }
+    .item-loja { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background-color: #f8fafc; }
+    .btn-whats-loja { display: inline-flex; align-items: center; gap: 8px; background-color: #25D366; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 6px; margin-bottom: 6px; }
+    .btn-whats-loja:hover { background-color: #1ebe5d; }
+    .info-endereco { font-size: 12px; color: #555; line-height: 1.4; }
+    .link-maps { display: inline-block; margin-top: 4px; color: #0056b3; text-decoration: none; font-weight: 600; }
+    .link-maps:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
 
   <main class="container">
     <header class="cabecalho-pagina">
-      <h1>Churrasqueiras e Grelhas</h1>
-      <p>Modelos pré-moldados em concreto refratário de alta resistência com acabamento tradicional ou moderno para sua área gourmet.</p>
+      <h1>Churrasqueiras</h1>
+    <span>Churrasqueiras e Grelhas</span></p>
     </header>
 
-<div class="produtos-grid" style="display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 20px !important; width: 100% !important; align-items: stretch !important;">
-    
-    <!-- PRODUTO 1 -->
-    <div class="produto-card" style="width: 100% !important; max-width: 100% !important; margin: 0 !important; display: flex !important; flex-direction: column !important;">
-        <div class="produto-img" style="height: 220px !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important;">
-            <img src="img/churrasqueira_01.jpg" alt="Churrasqueira e Grelha" style="max-height: 100% !important; max-width: 100% !important; width: auto !important; object-fit: contain !important;">
-        </div>
-        <div class="produto-info">
-            <h3>Churrasqueira e Grelha</h3>
-            <p class="descricao">Modelo pré-moldado em concreto refratário de alta resistência com acabamento tradicional ou moderno para sua área gourmet.</p>
-            <button class="btn-orcamento" onclick="abrirModalLoja('Churrasqueira e Grelha (Cód: KRO-AGU-20)')">
-                Solicitar Orçamento
-            </button>
-        </div>
-    </div>
+    <div class="grid-produtos">
 
-    <!-- PRODUTO 2 -->
-    <div class="produto-card" style="width: 100% !important; max-width: 100% !important; margin: 0 !important; display: flex !important; flex-direction: column !important;">
-        <div class="produto-img" style="height: 220px !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important;">
-            <img src="img/churrasqueira_02.jpg" alt="Churrasqueira e Grelha" style="max-height: 100% !important; max-width: 100% !important; width: auto !important; object-fit: contain !important;">
+            <!-- CARD Churrasqueira Trio Pré-Moldado 3 em 1 -->
+      <div class="card-produto">
+        <span class="badge-bitola">Trio Pré-Moldado 3 em 1</span>
+        <div class="img-container">
+          <img src="img/churrasqueira_01.jpg" alt="Churrasqueira 01">
         </div>
-        <div class="produto-info">
-            <h3>Churrasqueira e Grelha</h3>
-            <p class="descricao">Modelo pré-moldado em concreto refratário de alta resistência com acabamento tradicional ou moderno para sua área gourmet.</p>
-            <button class="btn-orcamento" onclick="abrirModalLoja('Churrasqueira e Grelha (Cód: KRO-AGU-20)')">
-                Solicitar Orçamento
-            </button>
+        <div class="info-produto">
+          <span class="codigo-produto">CÓD: CHU-01</span>
+          <h3>Trio Pré-Moldado 3 em 1 (Churrasqueira, Forno e Fogão a Lenha)</h3>
+          <p class="descricao-curta">• Churrasqueira (à esquerda): Acompanha acabamento frontão/colarinho em inox, grelha e suporte para espetos. Conta ainda com gaveta cinzeiro na base inferior para facilitar a limpeza.
+• Forno (ao centro): Forno metálico acoplado (geralmente com porta de ferro fundido ou aço carbono com visor/detalhe central) aquecido pelo próprio sistema do fogão a lenha.
+• Fogão a Lenha (à direita): Chapa de ferro fundido com 3 bocas (trempes removíveis) para panelas e disco/bifeira, finalizada com uma bancada auxiliar de apoio revestida em inox na ponta direita.</p>
+<p class="descricao-curta">• Altura total: ~2,45 m a 2,50 m
+• Comprimento (largura total): ~2,25 m a 2,45 m
+• Profundidade: ~0,60 m</p>
+          <div class="precos-box">
+            <div class="linha-preco"><span></span><strong>Sobre Consulta</strong></div>
+          </div>
+          <a href="#" class="btn-orcamento">Solicitar Orçamento</a>
         </div>
-    </div>
+      </div>
 
-    <!-- PRODUTO 3 -->
-    <div class="produto-card" style="width: 100% !important; max-width: 100% !important; margin: 0 !important; display: flex !important; flex-direction: column !important;">
-        <div class="produto-img" style="height: 220px !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important;">
-            <img src="img/churrasqueira_03.jpg" alt="Churrasqueira e Grelha" style="max-height: 100% !important; max-width: 100% !important; width: auto !important; object-fit: contain !important;">
+              <!-- CARD Trio Pré-Moldado 3 em 1 -->
+      <div class="card-produto">
+        <span class="badge-bitola">churrasqueira pré-moldada de alvenaria (tijolinho à vista)</span>
+        <div class="img-container">
+          <img src="img/churrasqueira_02.jpg" alt="Churrasqueira com grelha">
         </div>
-        <div class="produto-info">
-            <h3>Churrasqueira e Grelha</h3>
-            <p class="descricao">Modelo pré-moldado em concreto refratário de alta resistência com acabamento tradicional ou moderno para sua área gourmet.</p>
-            <button class="btn-orcamento" onclick="abrirModalLoja('Churrasqueira e Grelha (Cód: KRO-AGU-20)')">
-                Solicitar Orçamento
-            </button>
+        <div class="info-produto">
+          <span class="codigo-produto">CÓD: CHU-02</span>
+          <h3>Churrasqueira Pré-Moldada de Alvenaria (com uma chapa de aço inox)</h3>
+          <p class="descricao-curta">• Estrutura: Concreto refratário com acabamento externo que imita tijolos vermelhos com rejunte branco, ideal para áreas externas e varandas gourmet.
+Componentes: Conta com coifa piramidal e chaminé com chapéu para exaustão da fumaça, suportes internos em inox para ajuste de altura, gaveta cinzeiro frontal para facilitar a limpeza das cinzas e prateleira inferior aberta para armazenar carvão ou utensílios.</p>
+<p class="descricao-curta">• Altura total: entre 2,10 m e 2,25 m (contando até o chapéu da chaminé).
+• Largura externa: entre 60 cm e 65 cm (sendo 65 cm a medida mais comum para modelos médios).
+• Profundidade externa: entre 50 cm e 55 cm.</p>
+          <div class="precos-box">
+            <div class="linha-preco"><span></span><strong>Sobre Consulta</strong></div>
+          </div>
+          <a href="#" class="btn-orcamento">Solicitar Orçamento</a>
+         </div>
+      </div>
+
+
+              <!-- CARD VEDALIT -->
+      <div class="card-produto">
+        <span class="badge-bitola">churrasqueira pré-moldada de alvenaria com acabamento em tijolinho preto (grafite)</span>
+        <div class="img-container">
+          <img src="IMG/churrasqueira_03.jpg" alt="Churrasqueira Pré-Moldada de Alvenaria com Acabamento em Tijolinho Preto (Grafite)">
         </div>
-    </div>
+        <div class="info-produto">
+          <span class="codigo-produto">CÓD: CHU-03</span>
+          <h3>Churrasqueira Pré-Moldada de Alvenaria com Acabamento em Tijolinho Preto (Grafite)</h3>
+          <p class="descricao-curta">• Estrutura e Acabamento: Concreto refratário pintado/texturizado no estilo tijolinho escuro, que oferece um visual mais moderno e disfarça melhor eventuais marcas de fuligem ao redor da boca.
+• Grelha Aramada: Acompanha grelha em aço inox com cabos frontais alongados para facilitar o manuseio sem queimar as mãos. Permite que a fumaça e o calor do carvão passem diretamente pelos alimentos, garantindo o sabor tradicional de churrasco.</p>
+<p class="descricao-curta">• Altura total: 2,10 m a 2,25 m
+• Largura externa: 60 cm a 65 cm
+• Profundidade externa: 50 cm a 55 cm
+• Grelha (área útil): cerca de 50 cm × 40 cm </p>
+<p class="descricao-curta"></p>
+</p>
+          <div class="precos-box">
+            <div class="linha-preco"><span></span><strong>Sobre Consulta</strong></div>
+          </div>
+          <a href="#" class="btn-orcamento">Solicitar Orçamento</a>
+         </div>
+      </div>
 
-</div>
+      </div>
+  </main>
 
-<script src="../../ajusta-iframe.js"></script>
+        <script src="../../ajusta-iframe.js"></script>
 <!-- Tela Suspensa (Modal) -->
 <div id="modalOrcamento" class="modal-overlay" onclick="fecharModalFora(event)">
   <div class="modal-box">
