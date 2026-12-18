@@ -1,185 +1,428 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caixas de Gordura e Inspeção (PVC Krona e Cimento) - Catálogo</title>
-    <!-- Se este arquivo estiver dentro de uma subpasta (ex: pages/), use ../style.css -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tubos de PVC Esgoto Tigre - São Pedro Materiais para Construção</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #333;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cabecalho-categoria {
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 24px;
+      border-left: 5px solid #004a99;
+    }
+
+    .cabecalho-categoria h1 {
+      font-size: 26px;
+      color: #004a99;
+      margin-bottom: 10px;
+    }
+
+    .cabecalho-categoria p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .subtitulo-secao {
+      font-size: 20px;
+      color: #222;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e0e4e8;
+    }
+
+    .grid-produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card-produto {
+      background-color: #ffffff;
+      border: 1px solid #e0e4e8;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card-produto:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .tag-medida {
+      display: inline-block;
+      background-color: #e6f0fa;
+      color: #004a99;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+
+    .img-container {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background-color: #fff;
+    }
+
+    .img-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .codigo-produto {
+      font-size: 12px;
+      color: #888;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-produto h3 {
+      font-size: 17px;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .descricao-produto {
+      font-size: 13.5px;
+      color: #666;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .caixa-precos {
+      background-color: #f8f9fa;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      border: 1px solid #edf0f2;
+    }
+
+    .caixa-precos p {
+      font-size: 14px;
+      color: #333;
+      margin: 4px 0;
+    }
+
+    .caixa-precos strong {
+      color: #004a99;
+    }
+
+    .valor-destaque {
+      font-weight: 700;
+      color: #1b7e3c;
+    }
+
+    .btn-orcamento {
+      display: block;
+      text-align: center;
+      background-color: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-orcamento:hover {
+      background-color: #1ebe5d;
+    }
+    /* Fundo escuro da tela suspensa */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.65);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal-overlay.ativo {
+  display: flex;
+}
+
+/* Caixa branca central */
+.modal-box {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: abrirModal 0.25s ease-out;
+}
+
+@keyframes abrirModal {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.btn-fechar-modal {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-fechar-modal:hover {
+  color: #111;
+}
+
+.modal-box h3 {
+  color: #004a99;
+  font-size: 20px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.modal-subtitulo {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 18px;
+}
+
+/* Lista vertical das lojas */
+.lista-lojas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-loja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #f8f9fa;
+  border: 1px solid #e0e4e8;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Botão verde do WhatsApp (esquerda) */
+.btn-whats-loja {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #25d366;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 50px;
+  white-space: nowrap;
+  min-width: 155px;
+  transition: background-color 0.2s;
+}
+
+.btn-whats-loja:hover {
+  background-color: #1ebe5d;
+}
+
+/* Endereço e link do Maps (direita) */
+.info-endereco {
+  flex: 1;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.35;
+}
+
+.link-maps {
+  display: inline-block;
+  margin-top: 4px;
+  color: #004a99;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 12.5px;
+}
+
+.link-maps:hover {
+  text-decoration: underline;
+}
+
+/* Ajuste para celular */
+@media (max-width: 480px) {
+  .item-loja {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btn-whats-loja {
+    width: 100%;
+  }
+}
+</style>
 </head>
 <body>
 
-    <!-- CABEÇALHO DA CATEGORIA -->
-    <header class="cabecalho-categoria">
-        <h1>Caixas de Gordura e Inspeção</h1>
-        <p>Linha completa de caixas de gordura e inspeção em PVC Krona (com cesto de limpeza, vedação anti-odor e prolongadores) e caixas pré-moldadas de cimento em diversas medidas (de 30x30cm até 100x100cm) para esgoto, drenagem pluvial e passagem elétrica.</p>
-    </header>
+  <div class="container">
+    <div class="cabecalho-categoria">
+      <h1>Caixas de Inspeção</h1>
+      <p>Caixas de inspeção para esgoto.</p>
+    </div>
 
-    <!-- SEÇÃO 1: CAIXAS DE GORDURA E INSPEÇÃO EM PVC KRONA -->
-    <h2 class="subtitulo-secao">Caixas de Gordura e Inspeção em PVC (Krona)</h2>
-    <section class="vitrine-categoria">
+    <h2 class="subtitulo-secao">Caixas de Inspeção para Esgoto</h2>
 
-        <article class="produto-card">
-            <span class="selo-destaque">250x172x50mm • 18L</span>
-            <div class="produto-img-box">
-                <img src="imagens/krona-caixa-gordura-simples.png" alt="Caixa de Gordura Simples PVC Krona">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: KRN-CXG-001</span>
-                <h3 class="produto-titulo">Caixa de Gordura Simples em PVC Krona</h3>
-                <p class="produto-descricao">Retém gorduras da pia da cozinha antes de chegarem à rede pública. Acompanha cesto interno removível e tampa vedada.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 139,90 / un</span>
-                    <span class="produto-parcelamento">Entradas 50/75mm • Saída 100mm</span>
-                </div>
-                <a href="https://wa.me! Gostaria de um orçamento para Caixa de Gordura Simples Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-            </div>
-        </article>
+    <div class="grid-produtos">
+      <!-- 40mm -->
+      <div class="card-produto">
+<p style="margin-bottom: 12px;"><span class="badge-medida">Caixa de Inspeção Esgoto</span></p>
+<img src="tubos/img/caixa_inspencao.jpg" alt="Caixa de Inspeção">
+        <div class="codigo-produto">CÓD: TIG-INS-40</div>
+        <h3>Caixa de Inspeção</h3>
+        <p class="descricao-produto">Indicada para inspeção e limpeza de redes de esgoto.</p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span><strong>Disponível: 40x40 e 60x60cm</strong></span>
+              <strong>Sobre Consulta</strong>
+          </div>
+        </div>
+        <button class="btn-orcamento" onclick="abrirModal('Caixa de Inspeção Tigre 40mm (1.1/2&quot;)')">Solicitar Orçamento</button>
+      </div>
+  </div>
 
-        <article class="produto-card">
-            <span class="selo-destaque">300x500mm • 31L</span>
-            <div class="produto-img-box">
-                <img src="imagens/krona-caixa-gordura-dupla.png" alt="Caixa de Gordura Dupla Reforçada Krona">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: KRN-CXG-002</span>
-                <h3 class="produto-titulo">Caixa de Gordura Dupla Reforçada Krona</h3>
-                <p class="produto-descricao">Alta capacidade de retenção (31 litros) para residências grandes, áreas gourmet e cozinhas com alto fluxo.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 229,90 / un</span>
-                    <span class="produto-parcelamento">Tampa suporta até 150kg • Anti-odor</span>
-                </div>
-                <a href="https://wa.me! Gostaria de um orçamento para Caixa de Gordura Dupla Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-            </div>
-        </article>
+<script src="../ajusta-iframe.js"></script>
+<!-- Tela Suspensa (Modal) -->
+<div id="modalOrcamento" class="modal-overlay" onclick="fecharModalFora(event)">
+  <div class="modal-box">
+    <button class="btn-fechar-modal" onclick="fecharModal()">&times;</button>
+    <h3>Escolha a loja mais perto de você</h3>
+    <p class="modal-subtitulo" id="produtoSelecionadoTexto">Solicitar orçamento</p>
 
-        <article class="produto-card">
-            <span class="selo-destaque">DN 100 • 3 Entradas</span>
-            <div class="produto-img-box">
-                <img src="imagens/krona-caixa-inspecao-pvc.png" alt="Caixa de Inspeção de Esgoto PVC Krona">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: KRN-CXI-100</span>
-                <h3 class="produto-titulo">Caixa de Inspeção de Esgoto PVC Krona</h3>
-                <p class="produto-descricao">Facilita a inspeção, manutenção e desobstrução dos ramais de esgoto residencial sem infiltrações no solo.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 124,90 / un</span>
-                    <span class="produto-parcelamento">100% estanque • Fácil limpeza</span>
-                </div>
-                <a href="https://wa.me! Gostaria de um orçamento para Caixa de Inspeção PVC Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-            </div>
-        </article>
+    <div class="lista-lojas">
+      <!-- LOJA 1 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551532634170" data-telefone="551532634170" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 1 (Matriz)
+        </a>
+        <div class="info-endereco">
+          <span>R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/dir/-23.3570304,-47.6910218/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o,+R.+Cel.+Eug%C3%AAnio+Motta,+713+-+Centro,+Boituva+-+SP,+18550-000/@-23.3355714,-47.7010298,12.13z/data=!4m9!4m8!1m1!4e1!1m5!1m1!1s0x94c5e3558926d9d1:0x9f55b8bf62a6ac17!2m2!1d-47.6685513!2d-23.2828733?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
 
-        <article class="produto-card">
-            <span class="selo-destaque">Altura 20cm</span>
-            <div class="produto-img-box">
-                <img src="imagens/krona-prolongador-caixa-gordura.png" alt="Prolongador Caixa de Gordura e Inspeção Krona">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: KRN-PRL-CXG</span>
-                <h3 class="produto-titulo">Prolongador para Caixa de Gordura/Inspeção Krona</h3>
-                <p class="produto-descricao">Permite ajustar a profundidade da caixa em relação ao nível final do piso ou calçada. Recortável.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 54,90 / un</span>
-                    <span class="produto-parcelamento">Encaixe perfeito com vedação</span>
-                </div>
-                <a href="https://wa.me! Gostaria de um orçamento para Prolongador Caixa de Gordura Krona" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-            </div>
-        </article>
+      <!-- LOJA 2 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551533634636" data-telefone="551533634636" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 2
+        </a>
+        <div class="info-endereco">
+          <span>Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.3006107,-47.6497839,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e23494cdb29f:0x3650644b2e8496af!8m2!3d-23.3006107!4d-47.6497839!16s%2Fg%2F1tdx574s?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
 
-    </section>
+      <!-- LOJA 3 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551533632526" data-telefone="551533632526" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 3
+        </a>
+        <div class="info-endereco">
+          <span>Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.2868844,-47.6809073,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e371b20204f7:0x3e1b79ac70073d53!8m2!3d-23.2868893!4d-47.6783324!16s%2Fg%2F11q1d9p0q5?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
 
-    <!-- SEÇÃO 2: CAIXAS DE INSPEÇÃO DE CIMENTO (TODAS AS MEDIDAS) -->
-    <h2 class="subtitulo-secao">Caixas de Inspeção de Cimento Pré-Moldadas (Com Tampa)</h2>
-    <section class="vitrine-categoria">
+      <!-- LOJA 4 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551532661054" data-telefone="551532661054" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 4
+        </a>
+        <div class="info-endereco">
+          <span>Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.3540517,-47.696038,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e75e313e1a7d:0xa19114ff3793e429!8m2!3d-23.3540517!4d-47.6934631!16s%2Fg%2F11r8v56prb?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-        <article class="produto-card">
-            <span class="selo-destaque">30 x 30 x 30 cm</span>
-            <div class="produto-img-box">
-                <img src="imagens/caixa-inspecao-cimento-30x30x30.png" alt="Caixa de Inspeção de Cimento 30x30x30 cm">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: CIM-CXI-3030</span>
-                <h3 class="produto-titulo">Caixa de Inspeção de Cimento 30x30x30 cm (Compacta)</h3>
-                <p class="produto-descricao">Usada principalmente para aterramento elétrico (SPDA) ou pontos simples de passagem de fios e dutos leves.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 49,90 / un</span>
-                    <span class="produto-parcelamento">Aterramento (SPDA) e passagem elétrica</span>
-                </div>
-                <a href="https://wa.me! Gostaria de um orçamento para Caixa de Inspeção de Cimento 30x30x30 cm" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-            </div>
-        </article>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const botoesOrcamento = document.querySelectorAll(".btn-orcamento");
+    const modal = document.getElementById("modalOrcamento");
+    const textoProduto = document.getElementById("produtoSelecionadoTexto");
+    const linksWhats = document.querySelectorAll(".link-dinamico-whats");
 
-        <article class="produto-card">
-            <span class="selo-destaque">40 x 40 x 40 cm</span>
-            <div class="produto-img-box">
-                <img src="imagens/caixa-inspecao-cimento-40x40x40.png" alt="Caixa de Inspeção de Cimento 40x40x40 cm">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: CIM-CXI-4040</span>
-                <h3 class="produto-titulo">Caixa de Inspeção de Cimento 40x40x40 cm (Residencial Leve)</h3>
-                <p class="produto-descricao">Indicada para ramais secundários de esgoto doméstico e captação de água da chuva em quintais, suportando profundidades de até 90 cm.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 79,90 / un</span>
-                    <span class="produto-parcelamento">Profundidade até 90 cm • Esgoto e Pluvial</span>
-                </div>
-                <a href="https://wa.me! Gostaria de um orçamento para Caixa de Inspeção de Cimento 40x40x40 cm" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-            </div>
-        </article>
+    botoesOrcamento.forEach(function (botao) {
+      botao.addEventListener("click", function (event) {
+        event.preventDefault();
 
-        <article class="produto-card">
-            <span class="selo-destaque">60x60x50 / 60x60x60 cm</span>
-            <div class="produto-img-box">
-                <img src="imagens/caixa-inspecao-cimento-60x60.png" alt="Caixa de Inspeção de Cimento 60x60x50 ou 60x60x60 cm">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: CIM-CXI-6060</span>
-                <h3 class="produto-titulo">Caixa de Inspeção Cimento 60x60x50 ou 60x60x60 cm (Padrão I-6)</h3>
-                <p class="produto-descricao">O tamanho mais utilizado para o ramal principal de esgoto (padrão concessionárias como Sabesp), permitindo acesso amplo para limpeza e desobstrução.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">A partir de R$ 139,90 / un</span>
-                    <span class="produto-parcelamento">Padrão Concessionárias (Sabesp) • I-6</span>
-                </div>
-                <a href="https://wa.me! Gostaria de um orçamento para Caixa de Inspeção de Cimento 60x60 cm (Padrão I-6)" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-            </div>
-        </article>
+        const card = botao.closest(".card-produto");
+        const nomeProduto = card ? card.querySelector("h3").innerText : "um produto";
 
-        <article class="produto-card">
-            <span class="selo-destaque">80 x 80 cm</span>
-            <div class="produto-img-box">
-                <img src="imagens/caixa-inspecao-cimento-80x80.png" alt="Caixa de Inspeção de Cimento 80x80 cm">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: CIM-CXI-8080</span>
-                <h3 class="produto-titulo">Caixa de Inspeção de Cimento 80x80 cm (Grande Porte)</h3>
-                <p class="produto-descricao">Voltada para condomínios, indústrias ou drenagem pluvial pesada com grande volume de vazão e acesso facilitado.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 269,90 / un</span>
-                    <span class="produto-parcelamento">Condomínios e Drenagem Pluvial Pesada</span>
-                </div>
-                </div>
-                <a href="https://wa.me! Gostaria de um orçamento para Caixa de Inspeção de Cimento 100x100 cm" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-            </div>
-        </article>
-                <article class="produto-card">
-            <span class="selo-destaque">100 x 100 cm</span>
-            <div class="produto-img-box">
-                <img src="imagens/caixa-inspecao-cimento-100x100.png" alt="Caixa de Inspeção de Cimento 100x100 cm">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: CIM-CXI-100100</span>
-                <h3 class="produto-titulo">Caixa de Inspeção de Cimento 100x100 cm (Grande Porte)</h3>
-                <p class="produto-descricao">Estrutura reforçada de grande porte (1,00 x 1,00 m) para condomínios, galpões industriais e galerias de drenagem de alta vazão.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 389,90 / un</span>
-                    <span class="produto-parcelamento">Uso Industrial e Redes Principais</span>
-                </div>
-                <a href="https://wa.me! Gostaria de um orçamento para Caixa de Inspeção de Cimento 100x100 cm" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-            </div>
-        </article>
+        textoProduto.innerText = "Orçamento: " + nomeProduto;
 
-    </section>
+        const mensagem = encodeURIComponent("Olá! Gostaria de solicitar um orçamento para: " + nomeProduto);
+        linksWhats.forEach(function (link) {
+          const numero = link.getAttribute("data-telefone");
+          link.href = "https://wa.me/" + numero + "?text=" + mensagem;
+        });
 
-  <script src="../ajusta-iframe.js"></script>
-   </body>
+        modal.classList.add("ativo");
+      });
+    });
+  });
+
+  function fecharModal() {
+    document.getElementById("modalOrcamento").classList.remove("ativo");
+  }
+
+  function fecharModalFora(event) {
+    if (event.target.id === "modalOrcamento") {
+      fecharModal();
+    }
+  }
+</script>
+</body>
 </html>
