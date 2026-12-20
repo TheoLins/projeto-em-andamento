@@ -1,244 +1,518 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telhas Eternit - Catálogo e Calculadora</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        /* Estilos complementares para a Calculadora e Guia de Instalação (mesma identidade visual) */
-        .calculadora-box {
-            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
-            border: 1px solid #cbd5e1;
-            border-left: 5px solid #0c1b9e;
-            border-radius: 14px;
-            padding: 24px;
-            margin-bottom: 32px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telhas Eternit - São Pedro Materiais para Construção</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-        .calc-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-top: 16px;
-        }
+    body {
+      background-color: #f4f6f9;
+      color: #333;
+      padding: 20px;
+    }
 
-        .calc-campo {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
 
-        .calc-campo label {
-            font-size: 13px;
-            font-weight: 700;
-            color: #1e293b;
-        }
+    .cabecalho-categoria {
+      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom: 24px;
+      border-left: 5px solid #004a99;
+    }
 
-        .calc-campo input, .calc-campo select {
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            background-color: #ffffff;
-            color: #0f172a;
-        }
+    .cabecalho-categoria h1 {
+      font-size: 26px;
+      color: #004a99;
+      margin-bottom: 10px;
+    }
 
-        .btn-calcular {
-            margin-top: 18px;
-            padding: 12px 24px;
-            background: linear-gradient(135deg, #0c1b9e 0%, #1d4ed8 100%);
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: transform 0.15s ease, filter 0.2s ease;
-        }
+    .cabecalho-categoria p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.5;
+    }
 
-        .btn-calcular:hover {
-            filter: brightness(1.08);
-            transform: translateY(-2px);
-        }
+    .subtitulo-secao {
+      font-size: 20px;
+      color: #222;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e0e4e8;
+    }
 
-        .resultado-calc {
-            margin-top: 20px;
-            padding: 18px;
-            background-color: #ffffff;
-            border: 1px solid #93c5fd;
-            border-radius: 10px;
-            display: none;
-        }
+    .grid-produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
 
-        .resultado-calc h4 {
-            color: #0c1b9e;
-            font-size: 16px;
-            margin-bottom: 10px;
-        }
+    .card-produto {
+      background-color: #ffffff;
+      border: 1px solid #e0e4e8;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
 
-        .resultado-lista {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 10px;
-            font-size: 13.5px;
-            color: #334155;
-        }
+    .card-produto:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
 
-        .resultado-lista li {
-            background-color: #f8fafc;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-        }
+    .tag-medida {
+      display: inline-block;
+      background-color: #e6f0fa;
+      color: #004a99;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
 
-        .guia-instalacao {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-bottom: 24px;
-        }
+    .img-container {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background-color: #fff;
+    }
 
-        .passo-card {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 18px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-        }
+    .img-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
 
-        .passo-card h3 {
-            color: #0c1b9e;
-            font-size: 16px;
-            margin-bottom: 8px;
-        }
+    .codigo-produto {
+      font-size: 12px;
+      color: #888;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
 
-        .passo-card p {
-            font-size: 13px;
-            color: #475569;
-            line-height: 1.55;
-        }
-    </style>
+    .card-produto h3 {
+      font-size: 17px;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .descricao-produto {
+      font-size: 13.5px;
+      color: #666;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .caixa-precos {
+      background-color: #f8f9fa;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      border: 1px solid #edf0f2;
+    }
+
+    .caixa-precos p {
+      font-size: 14px;
+      color: #333;
+      margin: 4px 0;
+    }
+
+    .caixa-precos strong {
+      color: #004a99;
+    }
+
+    .valor-destaque {
+      font-weight: 700;
+      color: #1b7e3c;
+    }
+
+    .btn-orcamento {
+      display: block;
+      text-align: center;
+      background-color: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-orcamento:hover {
+      background-color: #1ebe5d;
+    }
+    /* Fundo escuro da tela suspensa */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.65);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal-overlay.ativo {
+  display: flex;
+}
+
+/* Caixa branca central */
+.modal-box {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: abrirModal 0.25s ease-out;
+}
+
+@keyframes abrirModal {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.btn-fechar-modal {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-fechar-modal:hover {
+  color: #111;
+}
+
+.modal-box h3 {
+  color: #004a99;
+  font-size: 20px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.modal-subtitulo {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 18px;
+}
+
+/* Lista vertical das lojas */
+.lista-lojas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-loja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #f8f9fa;
+  border: 1px solid #e0e4e8;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Botão verde do WhatsApp (esquerda) */
+.btn-whats-loja {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #25d366;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 50px;
+  white-space: nowrap;
+  min-width: 155px;
+  transition: background-color 0.2s;
+}
+
+.btn-whats-loja:hover {
+  background-color: #1ebe5d;
+}
+
+/* Endereço e link do Maps (direita) */
+.info-endereco {
+  flex: 1;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.35;
+}
+
+.link-maps {
+  display: inline-block;
+  margin-top: 4px;
+  color: #004a99;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 12.5px;
+}
+
+.link-maps:hover {
+  text-decoration: underline;
+}
+
+/* Ajuste para celular */
+@media (max-width: 480px) {
+  .item-loja {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btn-whats-loja {
+    width: 100%;
+  }
+}
+</style>
 </head>
 <body>
 
-    <!-- ================= CABEÇALHO DA CATEGORIA ================= -->
-    <header class="cabecalho-categoria">
-        <h1>Telhas Eternit (Fibrocimento)</h1>
-        <p>Telhas onduladas de fibrocimento sem amianto (tecnologia CRFS) nas espessuras de 5mm e 6mm, cumeeiras e kits de fixação para coberturas residenciais, comerciais e galpões.</p>
-    </header>
+  <div class="container">
+    <div class="cabecalho-categoria">
+      <h1>Telhas Eternit</h1>
+      <p>Linha completa de telhas Eternit para cobertura de edifícios.</p>
+    </div>
 
-    <!-- ================= SEÇÃO 1: TELHAS ONDULADAS 6MM (1,10M LARGURA) ================= -->
-    <h2 class="subtitulo-secao">Telhas Onduladas 6mm (Largura 1,10m)</h2>
+    <div class="grid-produtos">
+      <!-- Telha Eternit 050x110x4mm -->
+      <div class="card-produto">
+        <span class="badge-medida">Telha Eternit</span>
+        <img src="img/telha_eternit_050x110_4mm.jpg" alt="Telha Eternit 50x110x4 mm">
+        <div class="codigo-produto">CÓD: TIG-TEL-01</div>
+        <h3>Telha Eternit 0,50 x 110 metros x4mm</h3>
+        <p class="descricao-produto">Telha Eternit de alta qualidade, ideal para cobertura de edifícios.</p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span class="preco-valor">Sobre Consulta</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda pela unidade ou  milheiro:</strong></span>
+          </div>
+        </div>
+        <button class="btn-orcamento" onclick="abrirModal('Telha Eternit')">Solicitar Orçamento</button>
+      </div>
 
-    <section class="vitrine-categoria">
-        <!-- Produto 1 -->
-        <article class="produto-card">
-            <span class="selo-destaque">1,83m x 1,10m</span>
-            <div class="produto-img-box">
-                <img src="imagens/telha-eternit-6mm-183.png" alt="Telha Eternit 6mm 1,83x1,10m">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TEL-ET6-183</span>
-                <h3 class="produto-titulo">Telha Ondulada Eternit 6mm 1,83m x 1,10m</h3>
-                <p class="produto-descricao">Área útil aproximada de 1,64 m² (considerando recobrimento). Excelente resistência mecânica e durabilidade.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 54,90 / un</span>
-                    <span class="produto-parcelamento">Tecnologia CRFS sem amianto</span>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento da Telha Eternit 6mm 1,83x1,10m" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
+      <!-- Telha Eternit 244x110x5mm -->
+      <div class="card-produto">
+        <span class="badge-medida">Telha Eternit</span>
+        <img src="img/telha_eternit_244x110_5mm.jpg" alt="Telha Eternit 244x110x5 mm">
+        <div class="codigo-produto">CÓD: TIG-TEL-02</div>
+        <h3>Telha Eternit 244x110x5 mm</h3>
+        <p class="descricao-produto">Telha Eternit de alta qualidade, ideal para cobertura de edifícios.</p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span class="preco-valor">Sobre Consulta</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda pela unidade ou  milheiro:</strong></span>
+          </div>
+        </div>
+        <button class="btn-orcamento" onclick="abrirModal('Telha Eternit')">Solicitar Orçamento</button>
+      </div>
 
-        <!-- Produto 2 -->
-        <article class="produto-card">
-            <span class="selo-destaque">2,44m x 1,10m</span>
-            <div class="produto-img-box">
-                <img src="imagens/telha-eternit-6mm-244.png" alt="Telha Eternit 6mm 2,44x1,10m">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TEL-ET6-244</span>
-                <h3 class="produto-titulo">Telha Ondulada Eternit 6mm 2,44m x 1,10m</h3>
-                <p class="produto-descricao">Medida padrão mais utilizada em coberturas residenciais e comerciais. Área útil aproximada de 2,24 m².</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 72,90 / un</span>
-                    <span class="produto-parcelamento">Tecnologia CRFS sem amianto</span>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento da Telha Eternit 6mm 2,44x1,10m" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
+      <!-- Telha Eternit 244x110x6mm -->
+      <div class="card-produto">
+        <span class="badge-medida">Telha Eternit</span>
+        <img src="img/telha_eternit_244x110_6mm.jpg" alt="Telha Eternit 244x110x6 mm">
+        <div class="codigo-produto">CÓD: TIG-TEL-03</div>
+        <h3>Telha Eternit 244x110x6 mm</h3>
+        <p class="descricao-produto">A canaleta 11x14x24 cm serve para criar estruturas horizontais de reforço (vigas) embutidas na própria alvenaria, eliminando a necessidade de montar caixarias de madeira (fôrmas) na obra.</p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span class="preco-valor">Sobre Consulta</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda pela unidade</strong></span>
+          </div>
+        </div>
+        <button class="btn-orcamento" onclick="abrirModal('Telha Eternit')">Solicitar Orçamento</button>
+      </div>
 
-        <!-- Produto 3 -->
-        <article class="produto-card">
-            <span class="selo-destaque">3,05m x 1,10m</span>
-            <div class="produto-img-box">
-                <img src="imagens/telha-eternit-6mm-305.png" alt="Telha Eternit 6mm 3,05x1,10m">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TEL-ET6-305</span>
-                <h3 class="produto-titulo">Telha Ondulada Eternit 6mm 3,05m x 1,10m</h3>
-                <p class="produto-descricao">Ideal para vãos maiores, reduzindo a quantidade de emendas no telhado. Área útil aproximada de 2,84 m².</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 92,90 / un</span>
-                    <span class="produto-parcelamento">Tecnologia CRFS sem amianto</span>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento da Telha Eternit 6mm 3,05x1,10m" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
+      <!-- Telha Eternit 305x110x6mm -->
+      <div class="card-produto">
+        <span class="badge-medida">Telha Eternit</span>
+        <img src="img/telha_eternit_305x110_6mm.jpg" alt="Telha Eternit 305x110x6 mm">
+        <div class="codigo-produto">CÓD: TIG-TEL-04</div>
+        <h3>Telha Eternit 305x110x6 mm</h3>
+        <p class="descricao-produto">A canaleta 14x19x29 cm tem a função de formar vigas de reforço horizontais embutidas em paredes mais largas (de 14 cm de espessura), funcionando como fôrma perdida para o concreto e a ferragem, sem precisar gastar com tábuas de madeira.</p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span class="preco-valor">Sobre Consulta</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda pela unidade</strong></span>
+          </div>
+        </div>
+        <button class="btn-orcamento" onclick="abrirModal('Telha Eternit')">Solicitar Orçamento</button>
+      </div>
 
-        <!-- Produto 4 -->
-        <article class="produto-card">
-            <span class="selo-destaque">3,66m x 1,10m</span>
-            <div class="produto-img-box">
-                <img src="imagens/telha-eternit-6mm-366.png" alt="Telha Eternit 6mm 3,66x1,10m">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TEL-ET6-366</span>
-                <h3 class="produto-titulo">Telha Ondulada Eternit 6mm 3,66m x 1,10m</h3>
-                <p class="produto-descricao">Máximo rendimento para galpões, garagens amplas e telhados embutidos. Área útil aproximada de 3,44 m².</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 114,90 / un</span>
-                    <span class="produto-parcelamento">Tecnologia CRFS sem amianto</span>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento da Telha Eternit 6mm 3,66x1,10m" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
-    </section>
+      <!-- Telha Eternit 366x110x6mm -->
+      <div class="card-produto">
+        <span class="badge-medida">Telha Eternit</span>
+        <img src="img/telha_eternit_366x110_6mm.jpg" alt="Telha Eternit 366x110x6 mm">
+        <div class="codigo-produto">CÓD: TIG-TEL-05</div>
+        <h3>Telha Eternit 3,66 x 1,10 metros 6 mm</h3>
+        <p class="descricao-produto">A principal função da canaleta cerâmica "deitada" (ou canaleta em U) é servir como fôrma pronta para a execução de vergas, contravergas e cintas de amarração horizontais, eliminando a necessidade de montar caixarias de madeira na alvenaria.</p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span class="preco-valor">Sobre Consulta</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda pela unidade</strong></span>
+          </div>
+        </div>
+        <button class="btn-orcamento" onclick="abrirModal('Telha Eternit')">Solicitar Orçamento</button>
+      </div>
 
-    <!-- ================= SEÇÃO 2: TELHAS ECONÔMICAS 5MM E ACESSÓRIOS ================= -->
-    <h2 class="subtitulo-secao">Telhas 5mm, Cumeeiras e Fixação</h2>
+            <!-- Telha Fibra de Vidro 244x110x5mm -->
+      <div class="card-produto">
+        <span class="badge-medida">Telha Fibra de Vidro</span>
+        <img src="img/telha_fibra_vidro_244x110_5mm.jpg" alt="Telha Fibra de Vidro 244x110x5 mm">
+        <div class="codigo-produto">CÓD: TIG-TEL-06</div>
+        <h3>Telha Fibra de Vidro 2,44x1,110 metros 5 mm</h3>
+        <p class="descricao-produto">A principal função da canaleta cerâmica "deitada" (ou canaleta em U) é servir como fôrma pronta para a execução de vergas, contravergas e cintas de amarração horizontais, eliminando a necessidade de montar caixarias de madeira na alvenaria.</p>
+        <div class="precos-box">
+          <div class="preco-linha">
+            <span class="preco-valor">Sobre Consulta</span>
+          </div>
+          <div class="preco-linha">
+            <span><strong>Venda pela unidade</strong></span>
+          </div>
+        </div>
+        <button class="btn-orcamento" onclick="abrirModal('Telha Fibra de Vidro')">Solicitar Orçamento</button>
+      </div>
 
-    <section class="vitrine-categoria">
-        <!-- Produto 5 -->
-        <article class="produto-card">
-            <span class="selo-destaque">5mm Econômica</span>
-            <div class="produto-img-box">
-                <img src="imagens/telha-eternit-5mm-244.png" alt="Telha Eternit 5mm 2,44x1,10m">
-            </div>
-            <div class="produto-info">
-                <span class="produto-codigo">CÓD: TEL-ET5-244</span>
-                <h3 class="produto-titulo">Telha Ondulada Eternit 5mm 2,44m x 1,10m</h3>
-                <p class="produto-descricao">Opção mais leve e econômica para coberturas residenciais, varandas e áreas de serviço.</p>
-                <div class="produto-preco-box">
-                    <span class="produto-preco">R$ 58,90 / un</span>
-                    <span class="produto-parcelamento">Disponível também em 1,83m</span>
-                </div>
-            </div>
-            <a href="https://wa.me! Gostaria de um orçamento da Telha Eternit 5mm 2,44x1,10m" target="_blank" class="btn-orcamento">Solicitar Orçamento</a>
-        </article>
+    </div>
+<script src="../../../ajusta-iframe.js"></script>
+<!-- Tela Suspensa (Modal) -->
+<div id="modalOrcamento" class="modal-overlay" onclick="fecharModalFora(event)">
+  <div class="modal-box">
+    <button class="btn-fechar-modal" onclick="fecharModal()">&times;</button>
+    <h3>Escolha a loja mais perto de você</h3>
+    <p class="modal-subtitulo" id="produtoSelecionadoTexto">Solicitar orçamento</p>
 
-        <!-- Produto 6 -->
-        <article class="produto-card">
-            <span class="selo-destaque">0,50m x 2,44m</span>
-            <div class="produto-img-box">
-                <img src="imagens/telha-fibrotex-4mm.png" alt="Telha Fibrotex 4mm 2,44x0,50m">
-            </div>
-            <div class="produto-info">
-            </div>
-        </article>
-    </section>
-  <script src="../../ajusta-iframe.js"></script>
+    <div class="lista-lojas">
+      <!-- LOJA 1 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551532634170" data-telefone="551532634170" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 1 (Matriz)
+        </a>
+        <div class="info-endereco">
+          <span>R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/dir/-23.3570304,-47.6910218/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o,+R.+Cel.+Eug%C3%AAnio+Motta,+713+-+Centro,+Boituva+-+SP,+18550-000/@-23.3355714,-47.7010298,12.13z/data=!4m9!4m8!1m1!4e1!1m5!1m1!1s0x94c5e3558926d9d1:0x9f55b8bf62a6ac17!2m2!1d-47.6685513!2d-23.2828733?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+
+      <!-- LOJA 2 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551533634636" data-telefone="551533634636" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 2
+        </a>
+        <div class="info-endereco">
+          <span>Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.3006107,-47.6497839,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e23494cdb29f:0x3650644b2e8496af!8m2!3d-23.3006107!4d-47.6497839!16s%2Fg%2F1tdx574s?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+
+      <!-- LOJA 3 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551533632526" data-telefone="551533632526" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 3
+        </a>
+        <div class="info-endereco">
+          <span>Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.2868844,-47.6809073,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e371b20204f7:0x3e1b79ac70073d53!8m2!3d-23.2868893!4d-47.6783324!16s%2Fg%2F11q1d9p0q5?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+
+      <!-- LOJA 4 -->
+      <div class="item-loja">
+        <a href="https://wa.me/551532661054" data-telefone="551532661054" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+          <span>💬</span> Loja 4
+        </a>
+        <div class="info-endereco">
+          <span>Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000</span><br>
+          <a href="https://www.google.com/maps/place/S%C3%A3o+Pedro+-+Materiais+para+Constru%C3%A7%C3%A3o/@-23.3540517,-47.696038,17z/data=!3m1!4b1!4m6!3m5!1s0x94c5e75e313e1a7d:0xa19114ff3793e429!8m2!3d-23.3540517!4d-47.6934631!16s%2Fg%2F11r8v56prb?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="link-maps">📍 Ver no Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const botoesOrcamento = document.querySelectorAll(".btn-orcamento");
+    const modal = document.getElementById("modalOrcamento");
+    const textoProduto = document.getElementById("produtoSelecionadoTexto");
+    const linksWhats = document.querySelectorAll(".link-dinamico-whats");
+
+    botoesOrcamento.forEach(function (botao) {
+      botao.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const card = botao.closest(".card-produto");
+        const nomeProduto = card ? card.querySelector("h3").innerText : "um produto";
+
+        textoProduto.innerText = "Orçamento: " + nomeProduto;
+
+        const mensagem = encodeURIComponent("Olá! Gostaria de solicitar um orçamento para: " + nomeProduto);
+        linksWhats.forEach(function (link) {
+          const numero = link.getAttribute("data-telefone");
+          link.href = "https://wa.me/" + numero + "?text=" + mensagem;
+        });
+
+        modal.classList.add("ativo");
+      });
+    });
+  });
+
+  function fecharModal() {
+    document.getElementById("modalOrcamento").classList.remove("ativo");
+  }
+
+  function fecharModalFora(event) {
+    if (event.target.id === "modalOrcamento") {
+      fecharModal();
+    }
+  }
+</script>
 </body>
 </html>
