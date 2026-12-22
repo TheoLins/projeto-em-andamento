@@ -63,3 +63,69 @@
     .info-endereco { font-size: 11px; color: #555; line-height: 1.3; }
     .link-maps { display: inline-block; margin-top: 2px; font-size: 11px; color: #0056b3; text-decoration: none; font-weight: 600; }
     .link-maps:hover { text-decoration: underline; }
+
+    /* Banner de Chamada - Impermeabilizantes */
+.banner-impermeabilizantes {
+    margin-top: 36px;
+    background: linear-gradient(135deg, #0A2540 0%, #103c68 100%);
+    border-left: 6px solid #FF6B00;
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 6px 18px rgba(10, 37, 64, 0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.banner-impermeabilizantes:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(10, 37, 64, 0.22);
+}
+
+.banner-imper-icone {
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.banner-imper-texto {
+    margin: 0;
+    color: #f4f6f8;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.banner-imper-link {
+    display: inline-block;
+    background-color: #FF6B00;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 3px 10px;
+    border-radius: 5px;
+    margin: 0 2px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.banner-imper-link:hover {
+    background-color: #e05e00;
+    transform: scale(1.04);
+}
+
+/* Ajuste para telas pequenas (celular) */
+@media (max-width: 600px) {
+    .banner-impermeabilizantes {
+        flex-direction: column;
+        text-align: center;
+        padding: 18px;
+    }
+}
