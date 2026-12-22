@@ -27,8 +27,38 @@
     .linha-preco strong { color: #0A2540; }
     .btn-orcamento { display: block; width: 100%; text-align: center; background-color: #098d5f; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px; border-radius: 6px; transition: background-color 0.2s; }
     .btn-orcamento:hover { background-color: #e05e00; }
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
-    .modal-overlay.ativo { display: flex; }
+/* Fundo escuro que cobre a tela */
+.modal-overlay {
+    display: none; /* Fica oculto até clicar */
+    position: absolute; /* Permite posicionar na altura exata do clique */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 99999;
+    justify-content: center; /* Centraliza na horizontal */
+    align-items: flex-start; /* Permite controlar a altura pelo JavaScript */
+}
+
+/* Quando o modal estiver aberto */
+.modal-overlay.ativo {
+    display: flex;
+}
+
+/* O quadro branco com as 4 lojas */
+.modal-conteudo {
+    background: #ffffff;
+    width: 92%;
+    max-width: 460px;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    position: relative;
+    margin: 0 auto; /* Garante centralização horizontal */
+    transition: margin-top 0.2s ease;
+}
+
     .modal-box { background: #fff; width: 100%; max-width: 460px; border-radius: 12px; padding: 24px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
     .btn-fechar-modal { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 26px; cursor: pointer; color: #666; }
     .modal-box h3 { font-size: 18px; color: #0A2540; margin-bottom: 4px; }
@@ -46,13 +76,13 @@
 
   <main class="container">
     <header class="cabecalho-pagina">
-      <h1>Churrasqueiras</h1>
-    <span>Churrasqueiras e Grelhas</span></p>
+      <h1>Ferramentas Manuais</h1>
+      <p>Confira nossa seleção de ferramentas manuais.</p>
     </header>
 
     <div class="grid-produtos">
 
-            <!-- CARD Churrasqueira Trio Pré-Moldado 3 em 1 -->
+            <!-- CARD Martelo Unha Forjado Polido de 29 mm com Cabo de Fibra da marca Ferjá -->
       <div class="card-produto">
         <span class="badge-bitola">Trio Pré-Moldado 3 em 1</span>
         <div class="img-container">
@@ -96,7 +126,7 @@ Componentes: Conta com coifa piramidal e chaminé com chapéu para exaustão da 
       </div>
 
 
-              <!-- CARD churrasqueira pré-moldada -->
+              <!-- CARD VEDALIT -->
       <div class="card-produto">
         <span class="badge-bitola">churrasqueira pré-moldada de alvenaria com acabamento em tijolinho preto (grafite)</span>
         <div class="img-container">
@@ -180,41 +210,77 @@ Componentes: Conta com coifa piramidal e chaminé com chapéu para exaustão da 
 </div>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const botoesOrcamento = document.querySelectorAll(".btn-orcamento");
-    const modal = document.getElementById("modalOrcamento");
-    const textoProduto = document.getElementById("produtoSelecionadoTexto");
-    const linksWhats = document.querySelectorAll(".link-dinamico-whats");
+document.addEventListener('DOMContentLoaded', () => {
+    document.body.style.position = 'relative';
 
-    botoesOrcamento.forEach(function (botao) {
-      botao.addEventListener("click", function (event) {
-        event.preventDefault();
+    const modal = document.querySelector('.modal-overlay, #modalOrcamento, .modal');
+    const caixaModal = modal ? (modal.querySelector('.modal-conteudo, .modal-box, .modal-content') || modal.firstElementChild) : null;
 
-        const card = botao.closest(".card-produto");
-        const nomeProduto = card ? card.querySelector("h3").innerText : "um produto";
+    if (!modal || !caixaModal) return;
 
-        textoProduto.innerText = "Orçamento: " + nomeProduto;
+    modal.style.position = 'absolute';
+    modal.style.top = '0';
+    modal.style.left = '0';
+    modal.style.width = '100%';
+    modal.style.height = '100%';
+    modal.style.alignItems = 'flex-start';
+    modal.style.justifyContent = 'center';
 
-        const mensagem = encodeURIComponent("Olá! Gostaria de solicitar um orçamento para: " + nomeProduto);
-        linksWhats.forEach(function (link) {
-          const numero = link.getAttribute("data-telefone");
-          link.href = "https://wa.me/" + numero + "?text=" + mensagem;
-        });
-
-        modal.classList.add("ativo");
-      });
-    });
-  });
-
-  function fecharModal() {
-    document.getElementById("modalOrcamento").classList.remove("ativo");
-  }
-
-  function fecharModalFora(event) {
-    if (event.target.id === "modalOrcamento") {
-      fecharModal();
+    // Função única para fechar o modal
+    function fecharModal() {
+        modal.style.display = 'none';
+        modal.classList.remove('ativo');
     }
-  }
+
+    document.addEventListener('click', function(e) {
+        // 1. Verifica se clicou no botão "×" ou qualquer botão de fechar dentro do modal
+        const clicouFechar = e.target.closest('.fechar-modal, .close, .btn-fechar, [data-dismiss="modal"]') || 
+                             (modal.contains(e.target) && e.target.textContent.trim() === '×');
+
+        // 2. Verifica se clicou no fundo escuro (fora da caixa branca das lojas)
+        const clicouFora = (e.target === modal);
+
+        if (clicouFechar || clicouFora) {
+            e.preventDefault();
+            fecharModal();
+            return;
+        }
+
+        // 3. Verifica se clicou em "Solicitar Orçamento"
+        const botao = e.target.closest('button, a, .btn-orcamento');
+        if (!botao) return;
+
+        if (botao.textContent.trim().toLowerCase().includes('solicitar orçamento')) {
+            e.preventDefault();
+
+            let elementoAlvo = botao.parentElement;
+            while (elementoAlvo && elementoAlvo !== document.body) {
+                if (elementoAlvo.querySelector('img') || elementoAlvo.classList.contains('produto-card') || elementoAlvo.classList.contains('card')) {
+                    break;
+                }
+                elementoAlvo = elementoAlvo.parentElement;
+            }
+            if (!elementoAlvo || elementoAlvo === document.body) {
+                elementoAlvo = botao;
+            }
+
+            const rectProduto = elementoAlvo.getBoundingClientRect();
+            const rectBody = document.body.getBoundingClientRect();
+            const distanciaDoTopo = Math.round(rectProduto.top - rectBody.top);
+
+            modal.style.display = 'flex';
+            modal.classList.add('ativo');
+
+            caixaModal.style.marginTop = Math.max(10, distanciaDoTopo) + 'px';
+        }
+    });
+
+    // Também fecha ao apertar a tecla ESC
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') fecharModal();
+    });
+});
 </script>
+
 </body>
 </html>
