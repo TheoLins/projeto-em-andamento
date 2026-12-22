@@ -1,47 +1,7 @@
-// ================= DADOS DAS 4 LOJAS (SÃO PEDRO MATERIAIS PARA CONSTRUÇÃO) =================
-const lojasSaoPedro = [
-    {
-        nome: "Loja 1 (Matriz)",
-        telefone: "551532634170",
-        endereco: "R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000",
-        maps: "https://google.com"
-    },
-    {
-        nome: "Loja 2",
-        telefone: "551533634636",
-        endereco: "Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000",
-        maps: "https://google.com"
-    },
-    {
-        nome: "Loja 3",
-        telefone: "551533632526",
-        endereco: "Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000",
-        maps: "https://google.com"
-    },
-    {
-        nome: "Loja 4",
-        telefone: "551532661054",
-        endereco: "Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000",
-        maps: "https://google.com"
-    }
-];
-
 // ================= CRIA O MODAL AUTOMATICAMENTE SE NÃO EXISTIR NO HTML =================
 function garantirEstruturaModal() {
     let modal = document.getElementById('modalOrcamento');
     if (modal) return modal;
-
-    const listaLojasHTML = lojasSaoPedro.map(loja => `
-        <div class="item-loja">
-            <a href="https://wa.me{loja.telefone}" data-telefone="${loja.telefone}" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
-                <span>💬</span> ${loja.nome}
-            </a>
-            <div class="info-endereco">
-                <span>${loja.endereco}</span><br>
-                <a href="${loja.maps}" target="_blank" rel="noopener noreferrer" class="link-maps">📍 Ver no Google Maps</a>
-            </div>
-        </div>
-    `).join('');
 
     modal = document.createElement('div');
     modal.id = 'modalOrcamento';
@@ -51,8 +11,51 @@ function garantirEstruturaModal() {
             <button class="btn-fechar-modal" type="button" onclick="fecharModal()">&times;</button>
             <h3>Escolha a loja mais perto de você</h3>
             <p class="modal-subtitulo" id="produtoSelecionadoTexto">Solicitar orçamento</p>
+
             <div class="lista-lojas">
-                ${listaLojasHTML}
+                <!-- LOJA 1 -->
+                <div class="item-loja">
+                    <a href="https://wa.me" data-telefone="551532634170" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+                        <span>💬</span> Loja 1 (Matriz)
+                    </a>
+                    <div class="info-endereco">
+                        <span>R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000</span><br>
+                        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps">📍 Ver no Google Maps</a>
+                    </div>
+                </div>
+
+                <!-- LOJA 2 -->
+                <div class="item-loja">
+                    <a href="https://wa.me" data-telefone="551533634636" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+                        <span>💬</span> Loja 2
+                    </a>
+                    <div class="info-endereco">
+                        <span>Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000</span><br>
+                        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps">📍 Ver no Google Maps</a>
+                    </div>
+                </div>
+
+                <!-- LOJA 3 -->
+                <div class="item-loja">
+                    <a href="https://wa.me" data-telefone="551533632526" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+                        <span>💬</span> Loja 3
+                    </a>
+                    <div class="info-endereco">
+                        <span>Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000</span><br>
+                        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps">📍 Ver no Google Maps</a>
+                    </div>
+                </div>
+
+                <!-- LOJA 4 -->
+                <div class="item-loja">
+                    <a href="https://wa.me" data-telefone="551532661054" class="btn-whats-loja link-dinamico-whats" target="_blank" rel="noopener noreferrer">
+                        <span>💬</span> Loja 4
+                    </a>
+                    <div class="info-endereco">
+                        <span>Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000</span><br>
+                        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps">📍 Ver no Google Maps</a>
+                    </div>
+                </div>
             </div>
         </div>
     `;
@@ -88,16 +91,16 @@ window.abrirModalLoja = function(nomeProduto, elementoReferencia) {
         textoSubtitulo.textContent = nomeProduto ? `Orçamento: ${nomeProduto}` : 'Solicitar orçamento';
     }
 
-    // Atualiza os links do WhatsApp das 4 lojas com a barra (/) correta
+    // Monta a URL correta: https://wa.me...
     const mensagem = nomeProduto 
         ? `Olá! Gostaria de solicitar um orçamento para: ${nomeProduto}`
         : 'Olá! Gostaria de solicitar um orçamento.';
     const mensagemCodificada = encodeURIComponent(mensagem);
 
-    linksWhats.forEach((link, index) => {
-        const telefone = link.getAttribute('data-telefone') || (lojasSaoPedro[index] && lojasSaoPedro[index].telefone);
+    linksWhats.forEach((link) => {
+        const telefone = link.getAttribute('data-telefone');
         if (telefone) {
-            link.href = `https://wa.me{telefone}?text=${mensagemCodificada}`;
+            link.setAttribute('href', 'https://wa.me/' + telefone + '?text=' + mensagemCodificada);
         }
     });
 
