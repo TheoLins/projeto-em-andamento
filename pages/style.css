@@ -1,201 +1,65 @@
-
-:root {
-  --azul-escuro: #0A2540;
-  --azul-medio: #143A61;
-  --laranja-forte: #FF6B00;
-  --laranja-hover: #E05A00;
-  --fundo-pagina: #F4F6F9;
-  --branco: #FFFFFF;
-  --texto-escuro: #1E293B;
-  --texto-cinza: #64748B;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f4f6f8; color: #222; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .cabecalho-pagina { background-color: #fff; border-left: 6px solid #0056b3; border-radius: 8px; padding: 24px; margin-bottom: 28px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .cabecalho-pagina h1 { color: #0056b3; font-size: 24px; margin-bottom: 10px; }
+    .cabecalho-pagina p { color: #444; font-size: 14px; line-height: 1.5; }
+    .subtitulo-secao { font-size: 18px; color: #111; margin-bottom: 18px; font-weight: 700; }
+    .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+    .card-produto { background-color: #fff; border: 1px solid #e0e4e8; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-produto:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
+    .badge-bitola { align-self: flex-start; background-color: #e8f1fb; color: #0056b3; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 4px; margin-bottom: 12px; }
+    .img-container { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; overflow: hidden; border-radius: 6px; background-color: #fafafa; }
+    .img-container img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .info-produto { display: flex; flex-direction: column; flex-grow: 1; }
+    .codigo-produto { font-size: 11px; color: #777; font-weight: 600; margin-bottom: 4px; }
+    .info-produto h3 { font-size: 16px; color: #111; margin-bottom: 8px; line-height: 1.3; }
+    .descricao-curta { font-size: 13px; color: #555; line-height: 1.4; margin-bottom: 14px; flex-grow: 1; }
+    .precos-box { border-top: 1px solid #eee; padding-top: 10px; margin-bottom: 14px; }
+    .linha-preco { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; color: #333; }
+    .linha-preco strong { color: #0A2540; }
+    .btn-orcamento { display: block; width: 100%; text-align: center; background-color: #098d5f; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px; border-radius: 6px; transition: background-color 0.2s; }
+    .btn-orcamento:hover { background-color: #e05e00; }
+/* Fundo escuro que cobre a tela */
+.modal-overlay {
+    display: none; /* Fica oculto até clicar */
+    position: absolute; /* Permite posicionar na altura exata do clique */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 99999;
+    justify-content: center; /* Centraliza na horizontal */
+    align-items: flex-start; /* Permite controlar a altura pelo JavaScript */
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+/* Quando o modal estiver aberto */
+.modal-overlay.ativo {
+    display: flex;
 }
 
-body {
-  background-color: var(--fundo-pagina);
-  color: var(--texto-escuro);
-  padding: 20px;
+/* O quadro branco com as 4 lojas */
+.modal-conteudo {
+    background: #ffffff;
+    width: 92%;
+    max-width: 460px;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    position: relative;
+    margin: 0 auto; /* Garante centralização horizontal */
+    transition: margin-top 0.2s ease;
 }
 
-.catalogo-container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-/* Cabeçalho da Seção */
-.secao-header {
-  background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-medio) 100%);
-  color: var(--branco);
-  padding: 24px 30px;
-  border-radius: 12px;
-  border-left: 8px solid var(--laranja-forte);
-  margin-bottom: 30px;
-  box-shadow: 0 4px 15px rgba(10, 37, 64, 0.15);
-}
-
-.secao-header h1 {
-  font-size: 1.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.secao-header span {
-  color: var(--laranja-forte);
-}
-
-.secao-header p {
-  margin-top: 6px;
-  font-size: 0.95rem;
-  color: #CBD5E1;
-}
-
-/* Títulos de Categoria */
-.categoria-titulo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 35px 0 20px;
-  color: var(--azul-escuro);
-  font-size: 1.4rem;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.categoria-titulo::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 26px;
-  background-color: var(--laranja-forte);
-  border-radius: 4px;
-}
-
-/* Grid de Produtos */
-.produtos-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-/* Card Individual */
-.produto-card {
-  background-color: var(--branco);
-  border-radius: 12px;
-  overflow: hidden;
-  border: 2px solid transparent;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  transition: all 0.25s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.produto-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--laranja-forte);
-  box-shadow: 0 10px 25px rgba(10, 37, 64, 0.12);
-}
-
-/* Área da Imagem */
-.produto-img-box {
-  position: relative;
-  width: 100%;
-  height: 190px;
-  background-color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
-  border-bottom: 1px solid #E2E8F0;
-}
-
-.produto-img-box img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 6px;
-}
-
-.badge-medida {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background-color: var(--azul-escuro);
-  color: var(--branco);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 20px;
-  letter-spacing: 0.3px;
-}
-
-/* Conteúdo do Card */
-.produto-info {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  justify-content: space-between;
-}
-
-.produto-nome {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--azul-escuro);
-  margin-bottom: 12px;
-  line-height: 1.3;
-}
-
-.produto-preco-box {
-  background-color: #FFF7ED;
-  border: 1px dashed var(--laranja-forte);
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin-bottom: 14px;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.preco-label {
-  font-size: 0.8rem;
-  color: var(--texto-cinza);
-  font-weight: 600;
-}
-
-.preco-valor {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--laranja-forte);
-}
-
-.preco-consultar {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--azul-escuro);
-}
-
-/* Botão de Ação */
-.btn-orcamento {
-  width: 100%;
-  padding: 11px;
-  background-color: var(--azul-escuro);
-  color: var(--branco);
-  border: none;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.btn-orcamento:hover {
-  background-color: var(--laranja-forte);
-}
+    .modal-box { background: #fff; width: 100%; max-width: 460px; border-radius: 12px; padding: 24px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+    .btn-fechar-modal { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 26px; cursor: pointer; color: #666; }
+    .modal-box h3 { font-size: 18px; color: #0A2540; margin-bottom: 4px; }
+    .modal-subtitulo { font-size: 14px; color: #FF6B00; font-weight: 600; margin-bottom: 16px; }
+    .lista-lojas { display: flex; flex-direction: column; gap: 12px; }
+    .item-loja { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; background-color: #f8fafc; }
+    .btn-whats-loja { display: inline-flex; align-items: center; gap: 8px; background-color: #25D366; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 6px; margin-bottom: 6px; }
+    .btn-whats-loja:hover { background-color: #1ebe5d; }
+    .info-endereco { font-size: 12px; color: #555; line-height: 1.4; }
+    .link-maps { display: inline-block; margin-top: 4px; color: #0056b3; text-decoration: none; font-weight: 600; }
+    .link-maps:hover { text-decoration: underline; }
