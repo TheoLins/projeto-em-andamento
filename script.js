@@ -3,6 +3,33 @@ const iframe = document.getElementById('conteudo-frame');
 const vitrineInicial = document.getElementById('productsGrid');
 const searchInput = document.getElementById('searchInput');
 
+// Injeta o CSS responsável por esconder menus/carrossel/ícones no celular ao abrir uma página
+if (!document.getElementById('estilo-mobile-pagina-aberta')) {
+    const styleMobile = document.createElement('style');
+    styleMobile.id = 'estilo-mobile-pagina-aberta';
+    styleMobile.textContent = `
+        @media (max-width: 768px) {
+            body.pagina-aberta-mobile nav,
+            body.pagina-aberta-mobile .menu-principal,
+            body.pagina-aberta-mobile .menu-categorias,
+            body.pagina-aberta-mobile .categorias-container,
+            body.pagina-aberta-mobile .categoria-card,
+            body.pagina-aberta-mobile .carrossel-container,
+            body.pagina-aberta-mobile .slideshow-container,
+            body.pagina-aberta-mobile .barra-orcamento,
+            body.pagina-aberta-mobile .whatsapp-banner {
+                display: none !important;
+            }
+            body.pagina-aberta-mobile #conteudo-frame {
+                display: block !important;
+                width: 100%;
+                margin-top: 0 !important;
+            }
+        }
+    `;
+    document.head.appendChild(styleMobile);
+}
+
 function abrirNoIframe(url) {
     if (vitrineInicial) {
         vitrineInicial.style.display = 'none';
@@ -16,6 +43,12 @@ function abrirNoIframe(url) {
         iframe.style.display = 'block';
         iframe.classList.add('ativo');
     }
+
+    // No celular, esconde os menus/banners deixando apenas o topo e a página aberta logo abaixo
+    if (window.innerWidth <= 768) {
+        document.body.classList.add('pagina-aberta-mobile');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 }
 
 // Aplica a altura exata enviada pelo ajusta-iframe.js sem somar pixels extras
@@ -26,8 +59,6 @@ window.addEventListener('message', (event) => {
         }
     }
 });
-
-
 
 // Esconde a barra de pesquisa duplicada dentro da página carregada no iframe
 if (iframe) {
@@ -48,6 +79,10 @@ const btnInicio = document.getElementById('btnInicioTopo');
 if (btnInicio) {
     btnInicio.addEventListener('click', function(e) {
         e.preventDefault(); // Evita recarregar a página toda
+        
+        // Remove o modo de página aberta no celular para mostrar os menus novamente
+        document.body.classList.remove('pagina-aberta-mobile');
+
         if (iframe) {
             iframe.style.display = 'none'; // Esconde o iframe da categoria aberta
             iframe.src = 'about:blank';    // Limpa a página interna
@@ -186,7 +221,7 @@ if (searchInput) {
             try {
                 const docInterno = iframe.contentDocument || iframe.contentWindow.document;
                 const inputInterno = docInterno.querySelector('#searchInput, input[type="search"], input[type="text"]');
-                
+
                 if (inputInterno) {
                     inputInterno.value = term;
                     inputInterno.dispatchEvent(new Event('input', { bubbles: true }));
@@ -196,7 +231,7 @@ if (searchInput) {
             }
         } else {
             document.querySelectorAll('.categoria-card').forEach(c => c.classList.remove('ativo'));
-            const filtered = listaProdutos.filter(item => 
+            const filtered = listaProdutos.filter(item =>
                 item.nome.toLowerCase().includes(term.toLowerCase())
             );
             renderGrid(filtered);
@@ -243,21 +278,7 @@ function iniciarLupaProdutos(zoom = 2.5) {
     if (!document.getElementById('estilo-lupa-global')) {
         const style = document.createElement('style');
         style.id = 'estilo-lupa-global';
-        style.textContent = `
-            #lupa-global {
-                position: fixed;
-                border: 3px solid #ff6600;
-                border-radius: 50%;
-                width: 170px;
-                height: 170px;
-                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-                pointer-events: none;
-                display: none;
-                background-repeat: no-repeat;
-                background-color: #ffffff;
-                z-index: 999999;
-            }
-        `;
+        style.textContent = `#lupa-global { position: fixed; border: 3px solid #ff6600; border-radius: 50%; width: 170px; height: 170px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); pointer-events: none; display: none; background-repeat: no-repeat; background-color: #ffffff; z-index: 999999; }`;
         document.head.appendChild(style);
     }
 
