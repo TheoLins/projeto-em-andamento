@@ -17,12 +17,12 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
                 cursor: pointer !important;
             }
 
-            /* Posiciona a palavra "Início" centralizada dentro da base da casinha laranja */
+            /* Posiciona a palavra "Início" bem no centro da casinha laranja */
             .etiqueta-inicio-logo {
                 display: block !important;
                 position: absolute !important;
-                bottom: 31% !important;
-                left: 13% !important;
+                bottom: 46% !important;
+                left: 12% !important;
                 transform: translateX(-50%) !important;
                 font-size: 7px !important;
                 font-weight: bold !important;
