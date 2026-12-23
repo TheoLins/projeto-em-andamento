@@ -22,9 +22,9 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
                 display: block !important;
                 position: absolute !important;
                 bottom: 31% !important;
-                left: 18.3% !important;
+                left: 16.8% !important;
                 transform: translateX(-50%) !important;
-                font-size: 9px !important;
+                font-size: 7.5px !important;
                 font-weight: bold !important;
                 color: #ffffff !important;
                 background: transparent !important;
@@ -35,7 +35,6 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
                 white-space: nowrap !important;
                 text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
             }
-
 
             body.pagina-aberta-mobile nav,
             body.pagina-aberta-mobile .menu-principal,
