@@ -14,23 +14,26 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
 
         @media (max-width: 768px) {
             .logo-botao-mobile {
-                cursor: pointer;
+                cursor: pointer !important;
             }
 
-            /* Posiciona a palavra "Início" na parte inferior sem alterar o tamanho ou layout do logotipo */
+            /* Garante que a palavra "Início" apareça na parte inferior interna do logotipo sem cortá-lo */
             .etiqueta-inicio-logo {
                 display: block !important;
-                position: absolute;
-                bottom: 1px;
-                left: 50%;
-                transform: translateX(-50%);
-                font-size: 10px;
-                font-weight: bold;
-                color: #0c1b9e;
-                background: transparent;
-                pointer-events: none;
-                line-height: 1;
-                z-index: 20;
+                position: absolute !important;
+                bottom: 2px !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                font-size: 10px !important;
+                font-weight: bold !important;
+                color: #0c1b9e !important;
+                background: rgba(255, 255, 255, 0.85) !important;
+                padding: 1px 6px !important;
+                border-radius: 4px !important;
+                pointer-events: none !important;
+                line-height: 1.1 !important;
+                z-index: 9999 !important;
+                white-space: nowrap !important;
             }
 
             body.pagina-aberta-mobile nav,
@@ -126,33 +129,6 @@ if (btnInicio) {
     btnInicio.addEventListener('click', voltarParaPaginaInicial);
 }
 
-// Adiciona o clique e a palavra "Início" na parte inferior do logotipo apenas no celular, sem alterar suas características
-const logoGrid = document.getElementById('logoGridOverlay');
-const containerLogo = logoGrid ? logoGrid.parentElement : document.querySelector('.logo-box, .logo-container, header svg')?.parentElement;
-
-if (containerLogo) {
-    // Garante posicionamento relativo apenas se ainda for static, sem mexer nas demais propriedades
-    if (getComputedStyle(containerLogo).position === 'static') {
-        containerLogo.style.position = 'relative';
-    }
-
-    containerLogo.classList.add('logo-botao-mobile');
-
-    if (!containerLogo.querySelector('.etiqueta-inicio-logo')) {
-        const spanInicio = document.createElement('span');
-        spanInicio.className = 'etiqueta-inicio-logo';
-        spanInicio.textContent = 'Início';
-        containerLogo.appendChild(spanInicio);
-    }
-
-    containerLogo.addEventListener('click', function(e) {
-        if (window.innerWidth <= 768) {
-            voltarParaPaginaInicial(e);
-        }
-    });
-}
-
-
 // ================= LÓGICA DO CARROSSEL DO TOPO =================
 let indiceAtual = 0;
 const slides = document.querySelectorAll('.slide-produto');
@@ -226,7 +202,7 @@ function renderGrid(produtos) {
     productsGrid.innerHTML = '';
     
     if (produtos.length === 0) {
-        productsGrid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color: #888;">Nenhum produto encontrado.</div>`;
+        productsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding: 40px; color: #888;">Nenhum produto encontrado.</div>';
         return;
     }
 
@@ -242,25 +218,28 @@ function renderGrid(produtos) {
         card.style.justifyContent = 'space-between';
         card.style.boxShadow = '0 2px 4px rgba(0,0,0,0.02)';
         
-        card.innerHTML = `
-            <span style="position: absolute; top: 12px; right: 12px; background-color: #0c1b9e; color: white; font-size: 10px; font-weight: bold; padding: 3px 6px; border-radius: 4px; text-transform: uppercase;">Preços podem variar</span>
-            <div style="width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; margin-top: 15px;">
-                <img src="${item.imagem}" alt="${item.nome}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
-            </div>
-            <h3 style="font-size: 13px; color: #333; font-weight: 500; margin: 0 0 6px 0; min-height: 36px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                ${item.nome}
-            </h3>
-            <span style="font-size: 11px; color: #888; display: block; margin-bottom: 6px;">Cód. 9100${100 + index}</span>
-            <div style="display: flex; align-items: center; gap: 2px; margin-bottom: 15px;">
-                <span style="color: #ff9800; font-size: 14px;">★★★★★</span>
-                <span style="font-size: 11px; color: #666; margin-left: 4px;">(5)</span>
-            </div>
-            <div>
-                <div style="font-size: 18px; font-weight: bold; color: #222;">
-                    R$ ${item.preco.toFixed(2).replace('.', ',')} <span style="font-size: 12px; font-weight: normal; color: #555;">cada</span>
-                </div>
-            </div>
-        `;
+        const precoFormatado = item.preco.toFixed(2).replace('.', ',');
+        const codigoProduto = 9100100 + index;
+
+        card.innerHTML = 
+            '<span style="position: absolute; top: 12px; right: 12px; background-color: #0c1b9e; color: white; font-size: 10px; font-weight: bold; padding: 3px 6px; border-radius: 4px; text-transform: uppercase;">Preços podem variar</span>' +
+            '<div style="width: 100%; height: 150px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; margin-top: 15px;">' +
+                '<img src="' + item.imagem + '" alt="' + item.nome + '" style="max-width: 100%; max-height: 100%; object-fit: contain;">' +
+            '</div>' +
+            '<h3 style="font-size: 13px; color: #333; font-weight: 500; margin: 0 0 6px 0; min-height: 36px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">' +
+                item.nome +
+            '</h3>' +
+            '<span style="font-size: 11px; color: #888; display: block; margin-bottom: 6px;">Cód. ' + codigoProduto + '</span>' +
+            '<div style="display: flex; align-items: center; gap: 2px; margin-bottom: 15px;">' +
+            '<span style="color: #ff9800; font-size: 14px;">★★★★★</span>' +
+            '<span style="font-size: 11px; color: #666; margin-left: 4px;">(5)</span>' +
+        '</div>' +
+        '<div>' +
+            '<div style="font-size: 18px; font-weight: bold; color: #222;">' +
+                'R$ ' + precoFormatado + ' <span style="font-size: 12px; font-weight: normal; color: #555;">cada</span>' +
+            '</div>' +
+        '</div>';
+
         productsGrid.appendChild(card);
     });
 }
@@ -332,7 +311,7 @@ function iniciarLupaProdutos(zoom = 2.5) {
     if (!document.getElementById('estilo-lupa-global')) {
         const style = document.createElement('style');
         style.id = 'estilo-lupa-global';
-        style.textContent = `#lupa-global { position: fixed; border: 3px solid #ff6600; border-radius: 50%; width: 170px; height: 170px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); pointer-events: none; display: none; background-repeat: no-repeat; background-color: #ffffff; z-index: 999999; }`;
+        style.textContent = '#lupa-global { position: fixed; border: 3px solid #ff6600; border-radius: 50%; width: 170px; height: 170px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); pointer-events: none; display: none; background-repeat: no-repeat; background-color: #ffffff; z-index: 999999; }';
         document.head.appendChild(style);
     }
 
@@ -370,16 +349,16 @@ function iniciarLupaProdutos(zoom = 2.5) {
 
         img.style.cursor = 'crosshair';
         lupa.style.display = 'block';
-        lupa.style.backgroundImage = `url('${img.src}')`;
-        lupa.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+        lupa.style.backgroundImage = "url('" + img.src + "')";
+        lupa.style.backgroundSize = (rect.width * zoom) + 'px ' + (rect.height * zoom) + 'px';
 
         const metade = lupa.offsetWidth / 2;
-        lupa.style.left = `${e.clientX - metade}px`;
-        lupa.style.top = `${e.clientY - metade}px`;
+        lupa.style.left = (e.clientX - metade) + 'px';
+        lupa.style.top = (e.clientY - metade) + 'px';
 
         const bgX = (x * zoom) - metade;
         const bgY = (y * zoom) - metade;
-        lupa.style.backgroundPosition = `-${bgX}px -${bgY}px`;
+        lupa.style.backgroundPosition = '-' + bgX + 'px -' + bgY + 'px';
     });
 }
 
@@ -389,6 +368,29 @@ document.addEventListener('DOMContentLoaded', () => {
     iniciarLogoQuadrinhos();
     renderGrid(listaProdutos);
     iniciarLupaProdutos(2.5); // Ativa a lupa em todos os produtos (2.5x de zoom)
+
+    // Ativa o logotipo "São Pedro" como botão Início no celular sem alterar seu visual
+    const alvoLogo = document.getElementById('logoGridOverlay') || document.querySelector('header svg, .logo-box, .logo-container');
+    if (alvoLogo) {
+        const containerLogo = alvoLogo.id === 'logoGridOverlay' ? alvoLogo.parentElement : alvoLogo;
+        if (getComputedStyle(containerLogo).position === 'static') {
+            containerLogo.style.position = 'relative';
+        }
+        containerLogo.classList.add('logo-botao-mobile');
+
+        if (!containerLogo.querySelector('.etiqueta-inicio-logo')) {
+            const spanInicio = document.createElement('span');
+            spanInicio.className = 'etiqueta-inicio-logo';
+            spanInicio.textContent = 'Início';
+            containerLogo.appendChild(spanInicio);
+        }
+
+        containerLogo.addEventListener('click', function(e) {
+            if (window.innerWidth <= 768) {
+                voltarParaPaginaInicial(e);
+            }
+        });
+    }
 
     // Controle dos LINKS DO MENU e CARDS DE CATEGORIA
     const linksMenu = document.querySelectorAll('.submenu a, .submenu-lateral a, .categoria-card');
