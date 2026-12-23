@@ -17,24 +17,25 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
                 cursor: pointer !important;
             }
 
-            /* Garante que a palavra "Início" apareça na parte inferior interna do logotipo sem cortá-lo */
+            /* Posiciona a palavra "Início" dentro da base da casinha laranja à esquerda */
             .etiqueta-inicio-logo {
                 display: block !important;
                 position: absolute !important;
-                bottom: 2px !important;
-                left: 50% !important;
-                transform: translateX(-50%) !important;
-                font-size: 10px !important;
+                bottom: 13px !important;
+                left: 6px !important;
+                transform: none !important;
+                font-size: 9px !important;
                 font-weight: bold !important;
-                color: #0c1b9e !important;
-                background: rgba(255, 255, 255, 0.85) !important;
-                padding: 1px 6px !important;
-                border-radius: 4px !important;
+                color: #ffffff !important;
+                background: transparent !important;
+                padding: 0 !important;
                 pointer-events: none !important;
-                line-height: 1.1 !important;
+                line-height: 1 !important;
                 z-index: 9999 !important;
                 white-space: nowrap !important;
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
             }
+
 
             body.pagina-aberta-mobile nav,
             body.pagina-aberta-mobile .menu-principal,
