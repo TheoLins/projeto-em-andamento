@@ -17,13 +17,13 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
                 cursor: pointer !important;
             }
 
-            /* Posiciona a palavra "Início" dentro da base da casinha laranja à esquerda */
+                       /* Posiciona a palavra "Início" centralizada dentro da base da casinha laranja */
             .etiqueta-inicio-logo {
                 display: block !important;
                 position: absolute !important;
-                bottom: 13px !important;
-                left: 6px !important;
-                transform: none !important;
+                bottom: 26% !important;
+                left: 20.5% !important;
+                transform: translateX(-50%) !important;
                 font-size: 9px !important;
                 font-weight: bold !important;
                 color: #ffffff !important;
@@ -33,8 +33,9 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
                 line-height: 1 !important;
                 z-index: 9999 !important;
                 white-space: nowrap !important;
-                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
             }
+
 
 
             body.pagina-aberta-mobile nav,
