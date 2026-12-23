@@ -3,12 +3,36 @@ const iframe = document.getElementById('conteudo-frame');
 const vitrineInicial = document.getElementById('productsGrid');
 const searchInput = document.getElementById('searchInput');
 
-// Injeta o CSS responsável por esconder menus/carrossel/ícones no celular ao abrir uma página
+// Injeta o CSS responsável por esconder menus/carrossel/ícones no celular e adicionar a palavra "Início" sem alterar o logo
 if (!document.getElementById('estilo-mobile-pagina-aberta')) {
     const styleMobile = document.createElement('style');
     styleMobile.id = 'estilo-mobile-pagina-aberta';
     styleMobile.textContent = `
+        .etiqueta-inicio-logo {
+            display: none;
+        }
+
         @media (max-width: 768px) {
+            .logo-botao-mobile {
+                cursor: pointer;
+            }
+
+            /* Posiciona a palavra "Início" na parte inferior sem alterar o tamanho ou layout do logotipo */
+            .etiqueta-inicio-logo {
+                display: block !important;
+                position: absolute;
+                bottom: 1px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 10px;
+                font-weight: bold;
+                color: #0c1b9e;
+                background: transparent;
+                pointer-events: none;
+                line-height: 1;
+                z-index: 20;
+            }
+
             body.pagina-aberta-mobile nav,
             body.pagina-aberta-mobile .menu-principal,
             body.pagina-aberta-mobile .menu-categorias,
@@ -75,29 +99,59 @@ if (iframe) {
     });
 }
 
+// Função central para voltar à página inicial sem recarregar
+function voltarParaPaginaInicial(e) {
+    if (e) e.preventDefault();
+
+    document.body.classList.remove('pagina-aberta-mobile');
+
+    if (iframe) {
+        iframe.style.display = 'none';
+        iframe.src = 'about:blank';
+        iframe.classList.remove('ativo');
+    }
+    if (vitrineInicial) {
+        vitrineInicial.style.display = 'grid';
+    }
+    if (searchInput) {
+        searchInput.value = '';
+        renderGrid(listaProdutos);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Mantém o botão Início funcionando normalmente no PC
 const btnInicio = document.getElementById('btnInicioTopo');
 if (btnInicio) {
-    btnInicio.addEventListener('click', function(e) {
-        e.preventDefault(); // Evita recarregar a página toda
-        
-        // Remove o modo de página aberta no celular para mostrar os menus novamente
-        document.body.classList.remove('pagina-aberta-mobile');
+    btnInicio.addEventListener('click', voltarParaPaginaInicial);
+}
 
-        if (iframe) {
-            iframe.style.display = 'none'; // Esconde o iframe da categoria aberta
-            iframe.src = 'about:blank';    // Limpa a página interna
-            iframe.classList.remove('ativo');
+// Adiciona o clique e a palavra "Início" na parte inferior do logotipo apenas no celular, sem alterar suas características
+const logoGrid = document.getElementById('logoGridOverlay');
+const containerLogo = logoGrid ? logoGrid.parentElement : document.querySelector('.logo-box, .logo-container, header svg')?.parentElement;
+
+if (containerLogo) {
+    // Garante posicionamento relativo apenas se ainda for static, sem mexer nas demais propriedades
+    if (getComputedStyle(containerLogo).position === 'static') {
+        containerLogo.style.position = 'relative';
+    }
+
+    containerLogo.classList.add('logo-botao-mobile');
+
+    if (!containerLogo.querySelector('.etiqueta-inicio-logo')) {
+        const spanInicio = document.createElement('span');
+        spanInicio.className = 'etiqueta-inicio-logo';
+        spanInicio.textContent = 'Início';
+        containerLogo.appendChild(spanInicio);
+    }
+
+    containerLogo.addEventListener('click', function(e) {
+        if (window.innerWidth <= 768) {
+            voltarParaPaginaInicial(e);
         }
-        if (vitrineInicial) {
-            vitrineInicial.style.display = 'grid'; // Volta a mostrar a vitrine inicial
-        }
-        if (searchInput) {
-            searchInput.value = '';
-            renderGrid(listaProdutos); // Restaura todos os produtos na tela inicial
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' }); // Sobe suavemente para o topo
     });
 }
+
 
 // ================= LÓGICA DO CARROSSEL DO TOPO =================
 let indiceAtual = 0;
