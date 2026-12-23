@@ -22,9 +22,9 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
                 display: block !important;
                 position: absolute !important;
                 bottom: 31% !important;
-                left: 16.8% !important;
+                left: 14.5% !important;
                 transform: translateX(-50%) !important;
-                font-size: 7.5px !important;
+                font-size: 7px !important;
                 font-weight: bold !important;
                 color: #ffffff !important;
                 background: transparent !important;
