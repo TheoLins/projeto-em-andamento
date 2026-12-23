@@ -21,8 +21,8 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
             .etiqueta-inicio-logo {
                 display: block !important;
                 position: absolute !important;
-                bottom: 34% !important;
-                left: 11,5% !important;
+                bottom: 31% !important;
+                left: 13% !important;
                 transform: translateX(-50%) !important;
                 font-size: 7px !important;
                 font-weight: bold !important;
