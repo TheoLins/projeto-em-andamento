@@ -54,3 +54,14 @@
     max-width: 75px; /* Tamanho bem compacto no celular */
   }
 }
+html, body {
+    overflow-y: auto; /* Mantém apenas a barra única principal */
+    overflow-x: hidden;
+}
+
+#conteudo-frame {
+    width: 100%;
+    border: none;
+    overflow: hidden;
+    display: block;
+}
