@@ -12,7 +12,12 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
             display: none;
         }
 
-        @media (max-width: 768px) {
+               @media (max-width: 950px) {
+            /* Esconde o botão azul "Início" no celular tanto em pé quanto deitado */
+            #btnInicioTopo {
+                display: none !important;
+            }
+
             .logo-botao-mobile {
                 cursor: pointer !important;
             }
@@ -47,6 +52,7 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
             body.pagina-aberta-mobile .whatsapp-banner {
                 display: none !important;
             }
+            
             body.pagina-aberta-mobile #conteudo-frame {
                 display: block !important;
                 width: 100%;
@@ -72,10 +78,11 @@ function abrirNoIframe(url) {
     }
 
     // No celular, esconde os menus/banners deixando apenas o topo e a página aberta logo abaixo
-    if (window.innerWidth <= 768) {
+        if (window.innerWidth <= 950) {
         document.body.classList.add('pagina-aberta-mobile');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
 }
 
 // Aplica a altura exata enviada pelo ajusta-iframe.js sem somar pixels extras
@@ -386,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         containerLogo.addEventListener('click', function(e) {
-            if (window.innerWidth <= 768) {
+            if (window.innerWidth <= 950) {
                 voltarParaPaginaInicial(e);
             }
         });
