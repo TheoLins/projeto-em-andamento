@@ -1,3 +1,43 @@
+// ================= CONFIGURAÇÃO DAS LOJAS (WHATSAPP E MAPS) =================
+const LOJAS_SAO_PEDRO = [
+    {
+        nomePainel: "Loja 1 (Matriz)",
+        nomeModal: "Loja 1 (Matriz)",
+        telefone: "551532634170",
+        endereco: "R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000",
+        buscaMaps: "São Pedro Materiais para Construção, R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP"
+    },
+    {
+        nomePainel: "Loja 2 (Pau D'Alho)",
+        nomeModal: "Loja 2",
+        telefone: "551533634636",
+        endereco: "Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000",
+        buscaMaps: "São Pedro Materiais para Construção, Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP"
+    },
+    {
+        nomePainel: "Loja 3 (Jd. Primavera)",
+        nomeModal: "Loja 3",
+        telefone: "551533632526",
+        endereco: "Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000",
+        buscaMaps: "São Pedro Materiais para Construção, Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP"
+    },
+    {
+        nomePainel: "Loja 4 (Iperó)",
+        nomeModal: "Loja 4",
+        telefone: "551532661054",
+        endereco: "Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000",
+        buscaMaps: "São Pedro Materiais para Construção, Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP"
+    }
+];
+
+function gerarUrlMaps(busca) {
+    return "https://google.com" + encodeURIComponent(busca);
+}
+
+function gerarUrlWhats(telefone, mensagem) {
+    return "https://wa.me/" + telefone + "?text=" + encodeURIComponent(mensagem);
+}
+
 // ================= GERENCIAMENTO DO CARRINHO E DADOS DO CLIENTE =================
 const CHAVE_STORAGE = 'orcamento_sao_pedro_itens';
 const CHAVE_CLIENTE = 'orcamento_sao_pedro_cliente';
@@ -122,6 +162,15 @@ function criarPainelLateral() {
 
     const clienteSalvo = obterDadosCliente();
 
+    const htmlLojasPainel = LOJAS_SAO_PEDRO.map((loja, i) => `
+        <div style="display:flex; gap:4px;">
+            <a href="${gerarUrlWhats(loja.telefone, 'Olá! Gostaria de solicitar um orçamento.')}" data-telefone="${loja.telefone}" class="btn-whats-loja link-carrinho-whats" target="_blank" rel="noopener noreferrer">
+                💬 ${loja.nomePainel}
+            </a>
+            <a href="${gerarUrlMaps(loja.buscaMaps)}" target="_blank" rel="noopener noreferrer" class="link-maps" title="Ver Loja ${i + 1} no Google Maps" style="padding:4px 7px; margin:0; display:flex; align-items:center;">📍</a>
+        </div>
+    `).join('');
+
     const painel = document.createElement('aside');
     painel.id = 'painelOrcamentoDireita';
     painel.className = 'painel-orcamento-direita';
@@ -154,33 +203,7 @@ function criarPainelLateral() {
 
             <p class="titulo-lojas-direita">Enviar para a loja mais próxima:</p>
             <div class="lista-lojas-compacta">
-                <div style="display:flex; gap:4px;">
-                    <a href="https://wa.me" data-telefone="551532634170" class="btn-whats-loja link-carrinho-whats" target="_blank" rel="noopener noreferrer">
-                        💬 Loja 1 (Matriz)
-                    </a>
-                    <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps" title="Ver Loja 1 no Google Maps" style="padding:4px 7px; margin:0; display:flex; align-items:center;">📍</a>
-                </div>
-
-                <div style="display:flex; gap:4px;">
-                    <a href="https://wa.me" data-telefone="551533634636" class="btn-whats-loja link-carrinho-whats" target="_blank" rel="noopener noreferrer">
-                        💬 Loja 2 (Pau D'Alho)
-                    </a>
-                    <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps" title="Ver Loja 2 no Google Maps" style="padding:4px 7px; margin:0; display:flex; align-items:center;">📍</a>
-                </div>
-
-                <div style="display:flex; gap:4px;">
-                    <a href="https://wa.me" data-telefone="551533632526" class="btn-whats-loja link-carrinho-whats" target="_blank" rel="noopener noreferrer">
-                        💬 Loja 3 (Jd. Primavera)
-                    </a>
-                    <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps" title="Ver Loja 3 no Google Maps" style="padding:4px 7px; margin:0; display:flex; align-items:center;">📍</a>
-                </div>
-
-                <div style="display:flex; gap:4px;">
-                    <a href="https://wa.me" data-telefone="551532661054" class="btn-whats-loja link-carrinho-whats" target="_blank" rel="noopener noreferrer">
-                        💬 Loja 4 (Iperó)
-                    </a>
-                    <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps" title="Ver Loja 4 no Google Maps" style="padding:4px 7px; margin:0; display:flex; align-items:center;">📍</a>
-                </div>
+                ${htmlLojasPainel}
             </div>
         </div>
     `;
@@ -226,12 +249,11 @@ function atualizarLinksWhatsAppPainel() {
 
     const linhasTexto = itens.map(i => `• ${i.qtd}x ${i.nome} (Cód. ${i.codigo})`).join('\n');
     const mensagem = `Olá! Gostaria de solicitar um orçamento:\n\n${cabecalhoCliente}${linhasTexto}`;
-    const mensagemCodificada = encodeURIComponent(mensagem);
 
     painel.querySelectorAll('.link-carrinho-whats').forEach(link => {
         const tel = link.getAttribute('data-telefone');
         if (tel) {
-            link.setAttribute('href', 'https://wa.me' + tel + '?text=' + mensagemCodificada);
+            link.setAttribute('href', gerarUrlWhats(tel, mensagem));
         }
     });
 }
@@ -299,47 +321,41 @@ window.baixarPDFOrcamento = function() {
         document.body.appendChild(areaImpressao);
     }
 
-    const linhasTabela = itens.map(item => `
-        <tr>
-            <td style="text-align:center;"><strong>${item.qtd}</strong></td>
-            <td>${item.codigo}</td>
-            <td>${item.nome}${item.embalagem ? ' (' + item.embalagem + ')' : ''}</td>
-        </tr>
-    `).join('');
+    const linhasTabela = itens.map(item =>
+        '<tr>' +
+            '<td style="text-align:center;"><strong>' + item.qtd + '</strong></td>' +
+            '<td>' + item.codigo + '</td>' +
+            '<td>' + item.nome + (item.embalagem ? ' (' + item.embalagem + ')' : '') + '</td>' +
+        '</tr>'
+    ).join('');
 
-    areaImpressao.innerHTML = `
-        <div class="pdf-cabecalho">
-            <h2>SÃO PEDRO - MATERIAIS PARA CONSTRUÇÃO</h2>
-            <p>Solicitação de Orçamento • Emitido em ${new Date().toLocaleDateString('pt-BR')}</p>
-        </div>
-
-        <div class="pdf-dados-cliente">
-            <div><strong>Cliente:</strong> ${cliente.nome || 'Não informado'}</div>
-            <div><strong>Telefone / WhatsApp:</strong> ${cliente.telefone || 'Não informado'}</div>
-            <div><strong>Endereço:</strong> ${cliente.endereco || 'Não informado'}</div>
-        </div>
-
-        <table class="pdf-tabela-itens">
-            <thead>
-                <tr>
-                    <th style="width: 60px; text-align:center;">QTD</th>
-                    <th style="width: 100px;">CÓDIGO</th>
-                    <th>DESCRIÇÃO DO PRODUTO</th>
-                </tr>
-            </thead>
-            <tbody>
-                ${linhasTabela}
-            </tbody>
-        </table>
-
-        <div class="pdf-rodape-lojas">
-            <strong>Nossas Lojas - São Pedro Materiais para Construção:</strong><br>
-            • Loja 1 (Matriz): R. Cel. Eugênio Motta, 713 - Centro, Boituva/SP • Tel: (15) 3263-4170<br>
-            • Loja 2: Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva/SP • Tel: (15) 3363-4636<br>
-            • Loja 3: Av. Mário Pedro Vercellino, 59 - Jd. Primavera, Boituva/SP • Tel: (15) 3363-2526<br>
-            • Loja 4: Av. Paulo Antunes Moreira, 607 - Jd. Santa Cruz, Iperó/SP • Tel: (15) 3266-1054
-        </div>
-    `;
+    areaImpressao.innerHTML =
+        '<div class="pdf-cabecalho">' +
+            '<h2>SÃO PEDRO - MATERIAIS PARA CONSTRUÇÃO</h2>' +
+            '<p>Solicitação de Orçamento • Emitido em ' + new Date().toLocaleDateString('pt-BR') + '</p>' +
+        '</div>' +
+        '<div class="pdf-dados-cliente">' +
+            '<div><strong>Cliente:</strong> ' + (cliente.nome || 'Não informado') + '</div>' +
+            '<div><strong>Telefone / WhatsApp:</strong> ' + (cliente.telefone || 'Não informado') + '</div>' +
+            '<div><strong>Endereço:</strong> ' + (cliente.endereco || 'Não informado') + '</div>' +
+        '</div>' +
+        '<table class="pdf-tabela-itens">' +
+            '<thead>' +
+                '<tr>' +
+                    '<th style="width: 60px; text-align:center;">QTD</th>' +
+                    '<th style="width: 100px;">CÓDIGO</th>' +
+                    '<th>DESCRIÇÃO DO PRODUTO</th>' +
+                '</tr>' +
+            '</thead>' +
+            '<tbody>' + linhasTabela + '</tbody>' +
+        '</table>' +
+        '<div class="pdf-rodape-lojas">' +
+            '<strong>Nossas Lojas - São Pedro Materiais para Construção:</strong><br>' +
+            '• Loja 1 (Matriz): R. Cel. Eugênio Motta, 713 - Centro, Boituva/SP • Tel: (15) 3263-4170<br>' +
+            '• Loja 2: Av. Zélia de Lima Rosa, 1058 - Pau D\'Alho, Boituva/SP • Tel: (15) 3363-4636<br>' +
+            '• Loja 3: Av. Mário Pedro Vercellino, 59 - Jd. Primavera, Boituva/SP • Tel: (15) 3363-2526<br>' +
+            '• Loja 4: Av. Paulo Antunes Moreira, 607 - Jd. Santa Cruz, Iperó/SP • Tel: (15) 3266-1054' +
+        '</div>';
 
     const tituloOriginal = document.title;
     document.title = 'Orcamento_Sao_Pedro_Materiais';
@@ -352,66 +368,30 @@ function garantirEstruturaModal() {
     let modal = document.getElementById('modalOrcamento');
     if (modal) return modal;
 
+    const htmlLojasModal = LOJAS_SAO_PEDRO.map((loja) =>
+        '<div class="item-loja">' +
+            '<div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">' +
+                '<a href="' + gerarUrlWhats(loja.telefone, 'Olá! Gostaria de solicitar um orçamento.') + '" data-telefone="' + loja.telefone + '" class="btn-whats-loja link-dinamico-whats" style="margin-bottom: 0;" target="_blank" rel="noopener noreferrer">' +
+                    '<span>💬</span> ' + loja.nomeModal +
+                '</a>' +
+                '<a href="' + gerarUrlMaps(loja.buscaMaps) + '" target="_blank" rel="noopener noreferrer" class="link-maps" style="margin-top: 0;">📍 Ver no Google Maps</a>' +
+            '</div>' +
+            '<div class="info-endereco">' +
+                '<span>' + loja.endereco + '</span>' +
+            '</div>' +
+        '</div>'
+    ).join('');
+
     modal = document.createElement('div');
     modal.id = 'modalOrcamento';
     modal.className = 'modal-overlay';
-    modal.innerHTML = `
-        <div class="modal-box">
-            <button class="btn-fechar-modal" type="button" onclick="fecharModal()">&times;</button>
-            <h3>Escolha a loja mais perto de você</h3>
-            <p class="modal-subtitulo" id="produtoSelecionadoTexto">Solicitar orçamento</p>
-
-            <div class="lista-lojas">
-                <div class="item-loja">
-                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
-                        <a href="https://wa.me" data-telefone="551532634170" class="btn-whats-loja link-dinamico-whats" style="margin-bottom: 0;" target="_blank" rel="noopener noreferrer">
-                            <span>💬</span> Loja 1 (Matriz)
-                        </a>
-                        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps" style="margin-top: 0;">📍 Ver no Google Maps</a>
-                    </div>
-                    <div class="info-endereco">
-                        <span>R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000</span>
-                    </div>
-                </div>
-
-                <div class="item-loja">
-                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
-                        <a href="https://wa.me" data-telefone="551533634636" class="btn-whats-loja link-dinamico-whats" style="margin-bottom: 0;" target="_blank" rel="noopener noreferrer">
-                            <span>💬</span> Loja 2
-                        </a>
-                        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps" style="margin-top: 0;">📍 Ver no Google Maps</a>
-                    </div>
-                    <div class="info-endereco">
-                        <span>Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000</span>
-                    </div>
-                </div>
-
-                <div class="item-loja">
-                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
-                        <a href="https://wa.me" data-telefone="551533632526" class="btn-whats-loja link-dinamico-whats" style="margin-bottom: 0;" target="_blank" rel="noopener noreferrer">
-                            <span>💬</span> Loja 3
-                        </a>
-                        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps" style="margin-top: 0;">📍 Ver no Google Maps</a>
-                    </div>
-                    <div class="info-endereco">
-                        <span>Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000</span>
-                    </div>
-                </div>
-
-                <div class="item-loja">
-                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
-                        <a href="https://wa.me" data-telefone="551532661054" class="btn-whats-loja link-dinamico-whats" style="margin-bottom: 0;" target="_blank" rel="noopener noreferrer">
-                            <span>💬</span> Loja 4
-                        </a>
-                        <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="link-maps" style="margin-top: 0;">📍 Ver no Google Maps</a>
-                    </div>
-                    <div class="info-endereco">
-                        <span>Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
+    modal.innerHTML =
+        '<div class="modal-box">' +
+            '<button class="btn-fechar-modal" type="button" onclick="fecharModal()">&times;</button>' +
+            '<h3>Escolha a loja mais perto de você</h3>' +
+            '<p class="modal-subtitulo" id="produtoSelecionadoTexto">Solicitar orçamento</p>' +
+            '<div class="lista-lojas">' + htmlLojasModal + '</div>' +
+        '</div>';
 
     document.body.appendChild(modal);
     return modal;
@@ -442,15 +422,14 @@ window.abrirModalLoja = function(nomeProduto, elementoReferencia) {
         textoSubtitulo.textContent = nomeProduto ? `Orçamento: ${nomeProduto}` : 'Solicitar orçamento';
     }
 
-    const mensagem = nomeProduto 
+    const mensagem = nomeProduto
         ? `Olá! Gostaria de solicitar um orçamento para: ${nomeProduto}`
         : 'Olá! Gostaria de solicitar um orçamento.';
-    const mensagemCodificada = encodeURIComponent(mensagem);
 
     linksWhats.forEach((link) => {
         const telefone = link.getAttribute('data-telefone');
         if (telefone) {
-            link.setAttribute('href', 'https://wa.me' + telefone + '?text=' + mensagemCodificada);
+            link.setAttribute('href', gerarUrlWhats(telefone, mensagem));
         }
     });
 
