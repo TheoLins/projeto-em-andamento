@@ -314,11 +314,105 @@ window.baixarPDFOrcamento = function() {
     salvarDadosCliente();
     const cliente = obterDadosCliente();
 
+    // CAMINHO DA SUA IMAGEM DO LOGOTIPO DO ORÇAMENTO
+    const caminhoLogo = '../img/logo-sao-pedro.png';
+
+
     let areaImpressao = document.getElementById('areaImpressaoOrcamento');
     if (!areaImpressao) {
         areaImpressao = document.createElement('div');
         areaImpressao.id = 'areaImpressaoOrcamento';
         document.body.appendChild(areaImpressao);
+    }
+
+    let estiloPrint = document.getElementById('estiloImpressaoIsolada');
+    if (!estiloPrint) {
+        estiloPrint = document.createElement('style');
+        estiloPrint.id = 'estiloImpressaoIsolada';
+        estiloPrint.innerHTML = `
+            #areaImpressaoOrcamento {
+                display: none;
+            }
+                        @media print {
+                html, body {
+                    height: auto !important;
+                    min-height: 0 !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    background: #ffffff !important;
+                }
+                body > *:not(#areaImpressaoOrcamento) {
+                    display: none !important;
+                }
+                #areaImpressaoOrcamento {
+                    display: block !important;
+                    position: static !important;
+                    width: 100% !important;
+                    background: #ffffff !important;
+                    color: #000000 !important;
+                    padding: 15px !important;
+                    box-sizing: border-box !important;
+                }
+                .pdf-cabecalho {
+                    border-bottom: 2px solid #003380;
+                    padding-bottom: 12px;
+                    margin-bottom: 15px;
+                    text-align: center;
+                }
+                .pdf-logo-topo {
+                    max-width: 100%;
+                    max-height: 75px;
+                    height: auto;
+                    margin-bottom: 8px;
+                    display: inline-block;
+                }
+                .pdf-titulo-doc {
+                    margin: 4px 0 2px 0;
+                    font-size: 20px;
+                    font-weight: bold;
+                    letter-spacing: 1.5px;
+                    color: #003380;
+                    text-transform: uppercase;
+                }
+                .pdf-data-emissao {
+                    margin: 0;
+                    font-size: 12px;
+                    color: #444;
+                }
+                .pdf-dados-cliente {
+                    background: #f5f5f5 !important;
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+                    padding: 10px;
+                    border: 1px solid #ddd;
+                    margin-bottom: 15px;
+                    font-size: 13px;
+                    line-height: 1.5;
+                }
+                .pdf-tabela-itens {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-bottom: 20px;
+                    font-size: 13px;
+                }
+                .pdf-tabela-itens tr {
+                    break-inside: avoid;
+                    page-break-inside: avoid;
+                }
+                .pdf-tabela-itens th,
+                .pdf-tabela-itens td {
+                    border: 1px solid #ccc;
+                    padding: 8px;
+                    text-align: left;
+                }
+                .pdf-tabela-itens th {
+                    background-color: #eee !important;
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+                }
+            }
+        `;
+        document.head.appendChild(estiloPrint);
     }
 
     const linhasTabela = itens.map(item =>
@@ -331,15 +425,16 @@ window.baixarPDFOrcamento = function() {
 
     areaImpressao.innerHTML =
         '<div class="pdf-cabecalho">' +
-            '<h2>SÃO PEDRO - MATERIAIS PARA CONSTRUÇÃO</h2>' +
-            '<p>Solicitação de Orçamento • Emitido em ' + new Date().toLocaleDateString('pt-BR') + '</p>' +
+            '<img id="imgLogoPrint" src="' + caminhoLogo + '" alt="São Pedro Materiais para Construção" class="pdf-logo-topo">' +
+            '<div class="pdf-titulo-doc">ORÇAMENTO</div>' +
+            '<p class="pdf-data-emissao">Emitido em ' + new Date().toLocaleDateString('pt-BR') + ' às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '</p>' +
         '</div>' +
         '<div class="pdf-dados-cliente">' +
             '<div><strong>Cliente:</strong> ' + (cliente.nome || 'Não informado') + '</div>' +
             '<div><strong>Telefone / WhatsApp:</strong> ' + (cliente.telefone || 'Não informado') + '</div>' +
             '<div><strong>Endereço:</strong> ' + (cliente.endereco || 'Não informado') + '</div>' +
         '</div>' +
-        '<table class="pdf-tabela-itens">' +
+                '<table class="pdf-tabela-itens">' +
             '<thead>' +
                 '<tr>' +
                     '<th style="width: 60px; text-align:center;">QTD</th>' +
@@ -348,20 +443,26 @@ window.baixarPDFOrcamento = function() {
                 '</tr>' +
             '</thead>' +
             '<tbody>' + linhasTabela + '</tbody>' +
-        '</table>' +
-        '<div class="pdf-rodape-lojas">' +
-            '<strong>Nossas Lojas - São Pedro Materiais para Construção:</strong><br>' +
-            '• Loja 1 (Matriz): R. Cel. Eugênio Motta, 713 - Centro, Boituva/SP • Tel: (15) 3263-4170<br>' +
-            '• Loja 2: Av. Zélia de Lima Rosa, 1058 - Pau D\'Alho, Boituva/SP • Tel: (15) 3363-4636<br>' +
-            '• Loja 3: Av. Mário Pedro Vercellino, 59 - Jd. Primavera, Boituva/SP • Tel: (15) 3363-2526<br>' +
-            '• Loja 4: Av. Paulo Antunes Moreira, 607 - Jd. Santa Cruz, Iperó/SP • Tel: (15) 3266-1054' +
-        '</div>';
+        '</table>';
 
-    const tituloOriginal = document.title;
-    document.title = 'Orcamento_Sao_Pedro_Materiais';
-    window.print();
-    document.title = tituloOriginal;
+    const executarImpressao = () => {
+        const tituloOriginal = document.title;
+        document.title = 'Orcamento_Sao_Pedro_Materiais';
+        window.print();
+        document.title = tituloOriginal;
+    };
+
+    // Garante que a imagem carregue antes de abrir a tela de PDF
+    const imgLogo = document.getElementById('imgLogoPrint');
+    if (imgLogo && !imgLogo.complete) {
+        imgLogo.onload = executarImpressao;
+        imgLogo.onerror = executarImpressao;
+    } else {
+        executarImpressao();
+    }
 };
+
+
 
 // ================= CRIA O MODAL INDIVIDUAL AUTOMATICAMENTE =================
 function garantirEstruturaModal() {
@@ -479,6 +580,79 @@ document.addEventListener('DOMContentLoaded', () => {
             window.abrirModalLoja(tituloProduto, card);
         }
     });
+// ================= FAZ O BOTÃO E O PAINEL ACOMPANHAREM A ROLAGEM NO CELULAR (INCLUSIVE EM IFRAME) =================
+function ativarFlutuanteMobile() {
+    const estiloMobile = document.createElement('style');
+    estiloMobile.innerHTML = `
+        #btnAbrirPainelDireita {
+            position: fixed !important;
+            right: 12px !important;
+            bottom: 16px !important;
+            top: auto !important;
+            z-index: 9998 !important;
+        }
+        #painelOrcamentoDireita {
+            position: fixed !important;
+            right: 0 !important;
+            top: 0 !important;
+            height: 100dvh !important;
+            max-height: 100vh !important;
+            z-index: 9999 !important;
+        }
+        @media (max-width: 600px) {
+            #painelOrcamentoDireita {
+                width: 92vw !important;
+                max-width: 360px !important;
+            }
+        }
+        @media print {
+            #btnAbrirPainelDireita,
+            #painelOrcamentoDireita {
+                display: none !important;
+            }
+        }
+    `;
+    document.head.appendChild(estiloMobile);
+
+    // Sincroniza a posição caso a página esteja rodando dentro de um iframe no celular
+    function sincronizarPosicaoIframe() {
+        if (window.self === window.top) return; // Se não estiver em iframe, o position: fixed já resolve sozinho
+
+        try {
+            const iframe = window.frameElement;
+            if (!iframe) return;
+
+            const rectIframe = iframe.getBoundingClientRect();
+            const alturaJanelaPai = window.parent.innerHeight;
+            const painel = document.getElementById('painelOrcamentoDireita');
+            const botao = document.getElementById('btnAbrirPainelDireita');
+
+            // Calcula onde está a parte visível da tela do celular dentro do iframe
+            const topoVisivel = Math.max(0, -rectIframe.top);
+            const baseVisivel = Math.min(rectIframe.height, alturaJanelaPai - rectIframe.top);
+
+            if (botao) {
+                botao.style.setProperty('position', 'absolute', 'important');
+                botao.style.setProperty('bottom', 'auto', 'important');
+                botao.style.setProperty('top', Math.max(10, baseVisivel - botao.offsetHeight - 16) + 'px', 'important');
+            }
+
+            if (painel) {
+                painel.style.setProperty('position', 'absolute', 'important');
+                painel.style.setProperty('top', topoVisivel + 'px', 'important');
+                painel.style.setProperty('height', Math.min(alturaJanelaPai, rectIframe.height) + 'px', 'important');
+            }
+        } catch (e) {
+            // Ignora restrições se o iframe estiver em domínio diferente
+        }
+    }
+
+    if (window.self !== window.top) {
+        window.parent.addEventListener('scroll', sincronizarPosicaoIframe, { passive: true });
+        window.parent.addEventListener('resize', sincronizarPosicaoIframe, { passive: true });
+        setInterval(sincronizarPosicaoIframe, 250);
+    }
+}
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
