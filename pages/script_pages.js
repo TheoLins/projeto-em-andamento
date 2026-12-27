@@ -667,11 +667,50 @@ function ativarFlutuanteMobile() {
         }
     });
 
+    // 1) Se estiver DENTRO de um iframe (PC ou celular), pede a posição ao index_presente.html
     if (window.self !== window.top) {
         const pedirPosicao = () => window.parent.postMessage({ tipo: 'PEDIR_POSICAO_ORCAMENTO' }, '*');
         pedirPosicao();
         document.addEventListener('click', () => setTimeout(pedirPosicao, 40));
+    } else {
+        // 2) Se estiver FORA do iframe (tela cheia no celular), acompanha a rolagem e o zoom/teclado do celular
+        const ajustarTelaCheiaMobile = () => {
+            const painel = document.getElementById('painelOrcamentoDireita');
+            const botao = document.getElementById('btnAbrirPainelDireita');
+            const itens = obterItensOrcamento();
+            const vv = window.visualViewport;
+            const alturaVisivel = vv ? vv.height : window.innerHeight;
+            const topoOffset = vv ? vv.offsetTop : 0;
+
+            if (botao) {
+                if (itens.length > 0 && (!painel || !painel.classList.contains('aberto'))) {
+                    botao.style.setProperty('display', 'flex', 'important');
+                    botao.style.setProperty('position', 'fixed', 'important');
+                    botao.style.setProperty('bottom', '16px', 'important');
+                    botao.style.setProperty('top', 'auto', 'important');
+                } else {
+                    botao.style.setProperty('display', 'none', 'important');
+                }
+            }
+
+            if (painel && painel.classList.contains('aberto')) {
+                painel.style.setProperty('position', 'fixed', 'important');
+                painel.style.setProperty('top', (topoOffset + 10) + 'px', 'important');
+                painel.style.setProperty('height', 'auto', 'important');
+                painel.style.setProperty('max-height', (alturaVisivel - 20) + 'px', 'important');
+            }
+        };
+
+        window.addEventListener('scroll', ajustarTelaCheiaMobile, { passive: true });
+        window.addEventListener('resize', ajustarTelaCheiaMobile, { passive: true });
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('scroll', ajustarTelaCheiaMobile, { passive: true });
+            window.visualViewport.addEventListener('resize', ajustarTelaCheiaMobile, { passive: true });
+        }
+        document.addEventListener('click', () => setTimeout(ajustarTelaCheiaMobile, 40));
+        ajustarTelaCheiaMobile();
     }
+
 }
 
     document.addEventListener('keydown', (e) => {
