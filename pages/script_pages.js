@@ -559,6 +559,7 @@ window.abrirModalLoja = function(nomeProduto, elementoReferencia) {
 document.addEventListener('DOMContentLoaded', () => {
     transformarSobConsultaEmBotoes();
     criarPainelLateral();
+    ativarFlutuanteMobile();
     const modal = garantirEstruturaModal();
 
     document.addEventListener('click', function(e) {
@@ -580,77 +581,96 @@ document.addEventListener('DOMContentLoaded', () => {
             window.abrirModalLoja(tituloProduto, card);
         }
     });
-// ================= FAZ O BOTÃO E O PAINEL ACOMPANHAREM A ROLAGEM NO CELULAR (INCLUSIVE EM IFRAME) =================
+
+// ================= FAZ O BOTÃO E O PAINEL ACOMPANHAREM A ROLAGEM (PC, CELULAR E FILE://) =================
 function ativarFlutuanteMobile() {
     const estiloMobile = document.createElement('style');
     estiloMobile.innerHTML = `
         #btnAbrirPainelDireita {
             position: fixed !important;
-            right: 12px !important;
-            bottom: 16px !important;
+            right: 16px !important;
+            bottom: 20px !important;
             top: auto !important;
+            height: auto !important;
+            width: auto !important;
             z-index: 9998 !important;
         }
         #painelOrcamentoDireita {
+            display: none !important;
             position: fixed !important;
-            right: 0 !important;
-            top: 0 !important;
-            height: 100dvh !important;
-            max-height: 100vh !important;
+            right: 16px !important;
+            top: 20px !important;
+            width: 340px !important;
+            max-width: 92vw !important;
+            height: auto !important;
+            max-height: 85vh !important;
+            overflow: hidden !important;
+            border-radius: 10px !important;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25) !important;
             z-index: 9999 !important;
         }
-        @media (max-width: 600px) {
-            #painelOrcamentoDireita {
-                width: 92vw !important;
-                max-width: 360px !important;
-            }
+        #painelOrcamentoDireita.aberto {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        #listaItensCarrinhoContainer {
+            flex: 1 1 auto !important;
+            overflow-y: auto !important;
+            max-height: 32vh !important;
+            min-height: 60px !important;
         }
         @media print {
             #btnAbrirPainelDireita,
-            #painelOrcamentoDireita {
+            #painelOrcamentoDireita,
+            #painelOrcamentoDireita.aberto {
                 display: none !important;
             }
         }
     `;
     document.head.appendChild(estiloMobile);
 
-    // Sincroniza a posição caso a página esteja rodando dentro de um iframe no celular
-    function sincronizarPosicaoIframe() {
-        if (window.self === window.top) return; // Se não estiver em iframe, o position: fixed já resolve sozinho
+    function aplicarPosicaoRecebida(dados) {
+        const painel = document.getElementById('painelOrcamentoDireita');
+        const botao = document.getElementById('btnAbrirPainelDireita');
+        const itens = obterItensOrcamento();
 
-        try {
-            const iframe = window.frameElement;
-            if (!iframe) return;
-
-            const rectIframe = iframe.getBoundingClientRect();
-            const alturaJanelaPai = window.parent.innerHeight;
-            const painel = document.getElementById('painelOrcamentoDireita');
-            const botao = document.getElementById('btnAbrirPainelDireita');
-
-            // Calcula onde está a parte visível da tela do celular dentro do iframe
-            const topoVisivel = Math.max(0, -rectIframe.top);
-            const baseVisivel = Math.min(rectIframe.height, alturaJanelaPai - rectIframe.top);
-
-            if (botao) {
+        if (botao) {
+            if (itens.length > 0 && (!painel || !painel.classList.contains('aberto'))) {
+                botao.style.setProperty('display', 'flex', 'important');
+                const alturaBotao = botao.offsetHeight || 42;
                 botao.style.setProperty('position', 'absolute', 'important');
+                botao.style.setProperty('transform', 'none', 'important');
                 botao.style.setProperty('bottom', 'auto', 'important');
-                botao.style.setProperty('top', Math.max(10, baseVisivel - botao.offsetHeight - 16) + 'px', 'important');
+                botao.style.setProperty('top', Math.max(15, dados.baseVisivel - alturaBotao - 20) + 'px', 'important');
+            } else {
+                botao.style.setProperty('display', 'none', 'important');
             }
+        }
 
-            if (painel) {
-                painel.style.setProperty('position', 'absolute', 'important');
-                painel.style.setProperty('top', topoVisivel + 'px', 'important');
-                painel.style.setProperty('height', Math.min(alturaJanelaPai, rectIframe.height) + 'px', 'important');
-            }
-        } catch (e) {
-            // Ignora restrições se o iframe estiver em domínio diferente
+        if (painel && painel.classList.contains('aberto')) {
+            const alturaPainel = painel.offsetHeight || 380;
+            const topoMaximo = Math.max(15, dados.alturaIframe - alturaPainel - 15);
+            const topoFinal = Math.min(Math.max(15, dados.topoVisivel + 15), topoMaximo);
+
+            painel.style.setProperty('position', 'absolute', 'important');
+            painel.style.setProperty('transform', 'none', 'important');
+            painel.style.setProperty('bottom', 'auto', 'important');
+            painel.style.setProperty('top', topoFinal + 'px', 'important');
+            painel.style.setProperty('height', 'auto', 'important');
+            painel.style.setProperty('max-height', Math.min(dados.alturaJanela - 30, 560) + 'px', 'important');
         }
     }
 
+    window.addEventListener('message', (event) => {
+        if (event.data && event.data.tipo === 'SINCRONIZAR_ORCAMENTO_SCROLL') {
+            aplicarPosicaoRecebida(event.data);
+        }
+    });
+
     if (window.self !== window.top) {
-        window.parent.addEventListener('scroll', sincronizarPosicaoIframe, { passive: true });
-        window.parent.addEventListener('resize', sincronizarPosicaoIframe, { passive: true });
-        setInterval(sincronizarPosicaoIframe, 250);
+        const pedirPosicao = () => window.parent.postMessage({ tipo: 'PEDIR_POSICAO_ORCAMENTO' }, '*');
+        pedirPosicao();
+        document.addEventListener('click', () => setTimeout(pedirPosicao, 40));
     }
 }
 
