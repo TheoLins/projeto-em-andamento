@@ -151,8 +151,6 @@
 <!-- AQUI TERMINA O SEU BANNER DO TOPO (COM OS BOTÕES LOJA 1, LOJA 2...) -->
 
 <!-- ===================================================================== -->
-<!-- COLE OS ÍCONES AQUI (ACIMA DA BARRA DE MENUS)                          -->
-<!-- ===================================================================== -->
 <section class="categorias-flutuantes-container">
     <div class="categorias-track">
         
@@ -400,6 +398,38 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", () => ajustarAlturaIframe(iframe));
 });
 </script>
+
+<script>
+function enviarRolagemParaIframe() {
+    const alturaTela = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const iframes = document.querySelectorAll('iframe');
+    iframes.forEach((iframe) => {
+        if (!iframe.contentWindow) return;
+        const rect = iframe.getBoundingClientRect();
+        iframe.contentWindow.postMessage({
+            tipo: 'SINCRONIZAR_ORCAMENTO_SCROLL',
+            topoVisivel: Math.max(0, -rect.top),
+            baseVisivel: Math.min(rect.height, alturaTela - rect.top),
+            alturaJanela: alturaTela,
+            alturaIframe: rect.height
+        }, '*');
+    });
+}
+
+document.addEventListener('scroll', enviarRolagemParaIframe, true);
+window.addEventListener('resize', enviarRolagemParaIframe, { passive: true });
+if (window.visualViewport) {
+    window.visualViewport.addEventListener('scroll', enviarRolagemParaIframe, { passive: true });
+    window.visualViewport.addEventListener('resize', enviarRolagemParaIframe, { passive: true });
+}
+window.addEventListener('message', (e) => {
+    if (e.data && e.data.tipo === 'PEDIR_POSICAO_ORCAMENTO') {
+        enviarRolagemParaIframe();
+    }
+});
+setInterval(enviarRolagemParaIframe, 150);
+</script>
+
 
 </body>
 </html>
