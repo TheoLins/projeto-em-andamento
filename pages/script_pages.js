@@ -49,25 +49,63 @@ function gerarUrlWhats(telefone, mensagem) {
 const CHAVE_STORAGE = 'orcamento_sao_pedro_itens';
 const CHAVE_CLIENTE = 'orcamento_sao_pedro_cliente';
 
+function lerEstadoGlobal() {
+    try {
+        if (window.name && window.name.startsWith('SAO_PEDRO_DATA:')) {
+            return JSON.parse(window.name.replace('SAO_PEDRO_DATA:', ''));
+        }
+    } catch (e) {}
+    return null;
+}
+
+function gravarEstadoGlobal(itens, cliente) {
+    try {
+        const estado = {
+            itens: itens !== undefined ? itens : obterItensOrcamento(),
+            cliente: cliente !== undefined ? cliente : obterDadosCliente()
+        };
+        window.name = 'SAO_PEDRO_DATA:' + JSON.stringify(estado);
+    } catch (e) {}
+}
+
 function obterItensOrcamento() {
     try {
-        return JSON.parse(localStorage.getItem(CHAVE_STORAGE)) || [];
-    } catch (e) {
-        return [];
+        const salvoStorage = localStorage.getItem(CHAVE_STORAGE);
+        if (salvoStorage) {
+            const lista = JSON.parse(salvoStorage);
+            if (Array.isArray(lista) && lista.length > 0) return lista;
+        }
+    } catch (e) {}
+
+    const global = lerEstadoGlobal();
+    if (global && Array.isArray(global.itens)) {
+        return global.itens;
     }
+    return [];
 }
 
 function salvarItensOrcamento(itens) {
-    localStorage.setItem(CHAVE_STORAGE, JSON.stringify(itens));
+    try {
+        localStorage.setItem(CHAVE_STORAGE, JSON.stringify(itens));
+    } catch (e) {}
+    gravarEstadoGlobal(itens, undefined);
     atualizarPainelLateral();
 }
 
 function obterDadosCliente() {
     try {
-        return JSON.parse(localStorage.getItem(CHAVE_CLIENTE)) || { nome: '', telefone: '', endereco: '' };
-    } catch (e) {
-        return { nome: '', telefone: '', endereco: '' };
+        const salvoStorage = localStorage.getItem(CHAVE_CLIENTE);
+        if (salvoStorage) {
+            const dados = JSON.parse(salvoStorage);
+            if (dados && (dados.nome || dados.telefone || dados.endereco)) return dados;
+        }
+    } catch (e) {}
+
+    const global = lerEstadoGlobal();
+    if (global && global.cliente) {
+        return global.cliente;
     }
+    return { nome: '', telefone: '', endereco: '' };
 }
 
 function salvarDadosCliente() {
@@ -79,13 +117,21 @@ function salvarDadosCliente() {
         telefone: inputTel ? inputTel.value.trim() : '',
         endereco: inputEnd ? inputEnd.value.trim() : ''
     };
-    localStorage.setItem(CHAVE_CLIENTE, JSON.stringify(dados));
+    try {
+        localStorage.setItem(CHAVE_CLIENTE, JSON.stringify(dados));
+    } catch (e) {}
+    gravarEstadoGlobal(undefined, dados);
     atualizarLinksWhatsAppPainel();
 }
 
 function adicionarItemOrcamento(codigo, nome, embalagem) {
     const itens = obterItensOrcamento();
-    const existente = itens.find(item => item.nome === nome && item.codigo === codigo);
+    // Agora compara também a embalagem para não misturar 900 ml com 3,6 L
+    const existente = itens.find(item => 
+        item.nome === nome && 
+        item.codigo === codigo && 
+        item.embalagem === (embalagem || '')
+    );
 
     if (existente) {
         existente.qtd += 1;
@@ -113,7 +159,10 @@ window.alterarQuantidadeItem = function(index, delta) {
 };
 
 window.limparOrcamento = function() {
-    localStorage.removeItem(CHAVE_STORAGE);
+    try {
+        localStorage.removeItem(CHAVE_STORAGE);
+    } catch (e) {}
+    gravarEstadoGlobal([], undefined);
     atualizarPainelLateral();
 };
 
@@ -255,7 +304,11 @@ function atualizarLinksWhatsAppPainel() {
         cabecalhoCliente = partes.join('\n') + '\n\n';
     }
 
-    const linhasTexto = itens.map(i => `• ${i.qtd}x ${i.nome} (Cód. ${i.codigo})`).join('\n');
+    // Inclui a embalagem (ex: 900 ml ou 3,6 L) na linha enviada ao WhatsApp
+    const linhasTexto = itens.map(i => 
+        `• ${i.qtd}x ${i.nome}${i.embalagem ? ' - ' + i.embalagem : ''} (Cód. ${i.codigo})`
+    ).join('\n');
+    
     const mensagem = `Olá! Gostaria de solicitar um orçamento:\n\n${cabecalhoCliente}${linhasTexto}`;
 
     painel.querySelectorAll('.link-carrinho-whats').forEach(link => {
@@ -297,8 +350,8 @@ function atualizarPainelLateral() {
     container.innerHTML = itens.map((item, idx) => `
         <div class="linha-item-carrinho">
             <div class="dados-item-carrinho">
-                <strong>${item.nome}</strong>
-                <small>Cód: ${item.codigo} ${item.embalagem ? '• ' + item.embalagem : ''}</small>
+                <strong>${item.nome}${item.embalagem ? ' - ' + item.embalagem : ''}</strong>
+                <small>Cód: ${item.codigo}</small>
             </div>
             <div class="controles-qtd-carrinho">
                 <button type="button" onclick="alterarQuantidadeItem(${idx}, -1)">-</button>
