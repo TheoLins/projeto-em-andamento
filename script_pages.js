@@ -1,38 +1,45 @@
-// ================= CONFIGURAÇÃO DAS LOJAS (WHATSAPP E MAPS) =================
 const LOJAS_SAO_PEDRO = [
     {
         nomePainel: "Loja 1 (Matriz)",
         nomeModal: "Loja 1 (Matriz)",
         telefone: "551532634170",
         endereco: "R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000",
-        buscaMaps: "São Pedro Materiais para Construção, R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP"
+        linkMaps: "https://google.com" + encodeURIComponent("São Pedro Materiais para Construção, R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000")
     },
     {
         nomePainel: "Loja 2 (Pau D'Alho)",
         nomeModal: "Loja 2",
         telefone: "551533634636",
         endereco: "Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000",
-        buscaMaps: "São Pedro Materiais para Construção, Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP"
+        linkMaps: "https://google.com" + encodeURIComponent("São Pedro Materiais para Construção, Av. Zélia de Lima Rosa, 1058 - Pau D'Alho, Boituva - SP, 18550-000")
     },
     {
         nomePainel: "Loja 3 (Jd. Primavera)",
         nomeModal: "Loja 3",
         telefone: "551533632526",
         endereco: "Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000",
-        buscaMaps: "São Pedro Materiais para Construção, Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP"
+        linkMaps: "https://google.com" + encodeURIComponent("São Pedro Materiais para Construção, Av. Mário Pedro Vercellino, 59 - Jd Primavera, Boituva - SP, 18550-000")
     },
     {
         nomePainel: "Loja 4 (Iperó)",
         nomeModal: "Loja 4",
         telefone: "551532661054",
         endereco: "Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000",
-        buscaMaps: "São Pedro Materiais para Construção, Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP"
+        linkMaps: "https://google.com" + encodeURIComponent("São Pedro Materiais para Construção, Av. Paulo Antunes Moreira, 607 - Jardim Santa Cruz, Iperó - SP, 18560-000")
     }
 ];
 
-function gerarUrlMaps(busca) {
-    return "https://google.com" + encodeURIComponent(busca);
+function gerarUrlMaps(loja) {
+    if (loja && loja.linkMaps && !loja.linkMaps.includes("google.com\"")) {
+        return loja.linkMaps;
+    }
+    if (loja && loja.endereco) {
+        const destino = encodeURIComponent("São Pedro Materiais para Construção, " + loja.endereco);
+        return "https://google.com" + destino;
+    }
+    return "https://google.com";
 }
+
 
 function gerarUrlWhats(telefone, mensagem) {
     return "https://wa.me/" + telefone + "?text=" + encodeURIComponent(mensagem);
@@ -167,7 +174,8 @@ function criarPainelLateral() {
             <a href="${gerarUrlWhats(loja.telefone, 'Olá! Gostaria de solicitar um orçamento.')}" data-telefone="${loja.telefone}" class="btn-whats-loja link-carrinho-whats" target="_blank" rel="noopener noreferrer">
                 💬 ${loja.nomePainel}
             </a>
-            <a href="${gerarUrlMaps(loja.buscaMaps)}" target="_blank" rel="noopener noreferrer" class="link-maps" title="Ver Loja ${i + 1} no Google Maps" style="padding:4px 7px; margin:0; display:flex; align-items:center;">📍</a>
+            <a href="${gerarUrlMaps(loja)}" target="_blank" rel="noopener noreferrer" class="link-maps" title="Ver Loja ${i + 1} no Google Maps" style="padding:4px 7px; margin:0; display:flex; align-items:center;">📍</a>
+
         </div>
     `).join('');
 
@@ -475,7 +483,8 @@ function garantirEstruturaModal() {
                 '<a href="' + gerarUrlWhats(loja.telefone, 'Olá! Gostaria de solicitar um orçamento.') + '" data-telefone="' + loja.telefone + '" class="btn-whats-loja link-dinamico-whats" style="margin-bottom: 0;" target="_blank" rel="noopener noreferrer">' +
                     '<span>💬</span> ' + loja.nomeModal +
                 '</a>' +
-                '<a href="' + gerarUrlMaps(loja.buscaMaps) + '" target="_blank" rel="noopener noreferrer" class="link-maps" style="margin-top: 0;">📍 Ver no Google Maps</a>' +
+              '<a href="' + gerarUrlMaps(loja) + '" target="_blank" rel="noopener noreferrer" class="link-maps" style="margin-top: 0;">📍 Ver no Google Maps</a>' +
+
             '</div>' +
             '<div class="info-endereco">' +
                 '<span>' + loja.endereco + '</span>' +
@@ -667,11 +676,50 @@ function ativarFlutuanteMobile() {
         }
     });
 
+    // 1) Se estiver DENTRO de um iframe (PC ou celular), pede a posição ao index_presente.html
     if (window.self !== window.top) {
         const pedirPosicao = () => window.parent.postMessage({ tipo: 'PEDIR_POSICAO_ORCAMENTO' }, '*');
         pedirPosicao();
         document.addEventListener('click', () => setTimeout(pedirPosicao, 40));
+    } else {
+        // 2) Se estiver FORA do iframe (tela cheia no celular), acompanha a rolagem e o zoom/teclado do celular
+        const ajustarTelaCheiaMobile = () => {
+            const painel = document.getElementById('painelOrcamentoDireita');
+            const botao = document.getElementById('btnAbrirPainelDireita');
+            const itens = obterItensOrcamento();
+            const vv = window.visualViewport;
+            const alturaVisivel = vv ? vv.height : window.innerHeight;
+            const topoOffset = vv ? vv.offsetTop : 0;
+
+            if (botao) {
+                if (itens.length > 0 && (!painel || !painel.classList.contains('aberto'))) {
+                    botao.style.setProperty('display', 'flex', 'important');
+                    botao.style.setProperty('position', 'fixed', 'important');
+                    botao.style.setProperty('bottom', '16px', 'important');
+                    botao.style.setProperty('top', 'auto', 'important');
+                } else {
+                    botao.style.setProperty('display', 'none', 'important');
+                }
+            }
+
+            if (painel && painel.classList.contains('aberto')) {
+                painel.style.setProperty('position', 'fixed', 'important');
+                painel.style.setProperty('top', (topoOffset + 10) + 'px', 'important');
+                painel.style.setProperty('height', 'auto', 'important');
+                painel.style.setProperty('max-height', (alturaVisivel - 20) + 'px', 'important');
+            }
+        };
+
+        window.addEventListener('scroll', ajustarTelaCheiaMobile, { passive: true });
+        window.addEventListener('resize', ajustarTelaCheiaMobile, { passive: true });
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('scroll', ajustarTelaCheiaMobile, { passive: true });
+            window.visualViewport.addEventListener('resize', ajustarTelaCheiaMobile, { passive: true });
+        }
+        document.addEventListener('click', () => setTimeout(ajustarTelaCheiaMobile, 40));
+        ajustarTelaCheiaMobile();
     }
+
 }
 
     document.addEventListener('keydown', (e) => {
