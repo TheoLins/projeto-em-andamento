@@ -9,158 +9,179 @@
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-    <div class="container">
-<!-- Cabeçalho -->
-        <header class="banner-categoria">
-            <h1>Tintas & Cia</h1>
-            <p>Linha completa de tintas, seladores, massas e complementos de nossa rede.</p>
-        </header>
+   
+     <main class="container">
+    <header class="cabecalho-pagina">
+      <h1>Tintas & Cia</h1>
+      <p>Linha completa de tintas, seladores, massas e complementos de nossa rede.</p>
+    </header>
 
-<!-- Grade de Produtos (Lado a lado no PC e 1 por linha no Celular) -->
-<div class="grid-produtos" id="listaProdutos">
+<!-- SEÇÃO: Tintas e Acabamentos -->
+<section class="secao-categoria">
+    <h2 class="subtitulo-secao">Tintas, Massas e Acabamentos</h2>
+    <div class="grid-produtos" id="listaProdutos">
 
-    <!-- Produto 1 -->
-    <div class="card-produto">
-        <span class="badge-bitola">Mais Vendido</span>
-        <div class="img-container">
-            <img src="img/tinta_acrilico_economico_interno.jpg" alt="Tinta Acrílica Econômica T&C 18 Litros">
-        </div>
-        <div class="info-produto">
-            <span class="codigo-produto">Tintas</span>
-            <h3>Tinta Acrílica Econômica T&C 18 Litros</h3>
-            <p class="descricao-curta">Excelente cobertura e rendimento com acabamento fosco aveludado para alvenaria interna.</p>
-            <div class="precos-box">
-                <div class="linha-preco">
-                    <span>18L:</span>
-                    <strong>Sobre consulta</strong>
-                </div>
+        <!-- Produto 1 -->
+        <div class="card-produto">
+            <span class="badge-bitola">MAIS VENDIDO</span>
+            <div class="img-container">
+                <img src="img/tinta_acrilico_economico_interno.jpg" alt="Tinta Acrílica Econômica T&C 18 Litros">
             </div>
-            <button type="button" class="btn-orcamento">Solicitar Orçamento</button>
-        </div>
-    </div>
-
-    <!-- Produto 2 -->
-    <div class="card-produto">
-        <span class="badge-bitola">Linha Ouro</span>
-        <div class="img-container">
-            <img src="img/manta_liquida_emborrachada.jpg" alt="Tinta Emborrachada Externa Bautech">
-        </div>
-        <div class="info-produto">
-            <span class="codigo-produto">Tintas</span>
-            <h3>Tinta Emborrachada Externa Bautech</h3>
-            <p class="descricao-curta">Máxima lavabilidade, sem cheiro e super resistente ao sol e à chuva.</p>
-            <div class="precos-box">
-                <div class="linha-preco">
-                    <span>18L:</span>
-                    <strong>Sobre consulta</strong>
+            <div class="info-produto">
+                <span class="codigo-produto">Tintas</span>
+                <h3>Tinta Acrílica Econômica T&C 18 Litros</h3>
+                <p class="descricao-curta">Excelente cobertura e rendimento com acabamento fosco aveludado para alvenaria interna.</p>
+                <div class="precos-box">
+                    <div class="linha-preco">
+                        <span>18L</span>
+                        <strong>Sob Consulta</strong>
+                    </div>
                 </div>
+                <button type="button" class="btn-orcamento" onclick="abrirModalLoja('Tinta Acrílica Econômica T&C 18 Litros')">
+                    <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                </button>
             </div>
-            <button type="button" class="btn-orcamento">Solicitar Orçamento</button>
         </div>
-    </div>
 
-    <!-- Produto 3 -->
-    <div class="card-produto">
-        <div class="img-container">
-            <img src="img/tinta_mega_rendimento.jpg" alt="Tinta para Área Externa Mega Tintas">
-        </div>
-        <div class="info-produto">
-            <span class="codigo-produto">Tintas</span>
-            <h3>Tinta para Área Externa Mega Tintas</h3>
-            <p class="descricao-curta">Alta resistência ao tráfego de pessoas e veículos. Ideal para calçadas, garagens e quadras poliesportivas.</p>
-            <div class="precos-box">
-                <div class="linha-preco">
-                    <span>18L:</span>
-                    <strong>Sobre consulta</strong>
-                </div>
+        <!-- Produto 2 -->
+        <div class="card-produto">
+            <span class="badge-bitola">LINHA OURO</span>
+            <div class="img-container">
+                <img src="img/manta_liquida_emborrachada.jpg" alt="Tinta Emborrachada Externa Bautech">
             </div>
-            <button type="button" class="btn-orcamento">Solicitar Orçamento</button>
-        </div>
-    </div>
-
-    <!-- Produto 4 -->
-    <div class="card-produto">
-        <div class="img-container">
-            <img src="img/barrica_massa_corrida_20kg.jpg" alt="Massa Corrida PVA">
-        </div>
-        <div class="info-produto">
-            <span class="codigo-produto">Preparação</span>
-            <h3>Massa Corrida PVA</h3>
-            <p class="descricao-curta">Uniformiza a absorção de reboco novo, aumenta o rendimento da tinta e melhora a aderência.</p>
-            <div class="precos-box">
-                <div class="linha-preco">
-                    <span>20 Kilos:</span>
-                    <strong>Sobre consulta</strong>
+            <div class="info-produto">
+                <span class="codigo-produto">Tintas</span>
+                <h3>Tinta Emborrachada Externa Bautech</h3>
+                <p class="descricao-curta">Máxima lavabilidade, sem cheiro e super resistente ao sol e à chuva.</p>
+                <div class="precos-box">
+                    <div class="linha-preco">
+                        <span>18L</span>
+                        <strong>Sob Consulta</strong>
+                    </div>
                 </div>
+                <button type="button" class="btn-orcamento" onclick="abrirModalLoja('Tinta Emborrachada Externa Bautech 18L')">
+                    <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                </button>
             </div>
-            <button type="button" class="btn-orcamento">Solicitar Orçamento</button>
         </div>
-    </div>
 
-    <!-- Produto 5 -->
-    <div class="card-produto">
-        <span class="badge-bitola">Acabamento</span>
-        <div class="img-container">
-            <img src="img/textura.jpg" alt="Textura Acrílica Rústica">
-        </div>
-        <div class="info-produto">
-            <span class="codigo-produto">Acabamento</span>
-            <h3>Textura Acrílica Rústica</h3>
-            <p class="descricao-curta">Efeito decorativo hidrorrepelente que disfarça imperfeições do reboco em áreas internas e externas.</p>
-            <div class="precos-box">
-                <div class="linha-preco">
-                    <span>20 Kilos:</span>
-                    <strong>Sobre consulta</strong>
-                </div>
+        <!-- Produto 3 -->
+        <div class="card-produto">
+            <span class="badge-bitola">ÁREA EXTERNA</span>
+            <div class="img-container">
+                <img src="img/tinta_mega_rendimento.jpg" alt="Tinta para Área Externa Mega Tintas">
             </div>
-            <button type="button" class="btn-orcamento">Solicitar Orçamento</button>
-        </div>
-    </div>
-
-    <!-- Produto 6 -->
-    <div class="card-produto">
-        <span class="badge-bitola">Acabamento</span>
-        <div class="img-container">
-            <img src="img/grafiato.jpg" alt="Grafiato">
-        </div>
-        <div class="info-produto">
-            <span class="codigo-produto">Acabamento</span>
-            <h3>Grafiato</h3>
-            <p class="descricao-curta">Resistente à umidade e intempéries. Indicada para fachadas, muros e áreas internas molháveis.</p>
-            <div class="precos-box">
-                <div class="linha-preco">
-                    <span>20 Kilos:</span>
-                    <strong>Sobre consulta</strong>
+            <div class="info-produto">
+                <span class="codigo-produto">Tintas</span>
+                <h3>Tinta para Área Externa Mega Tintas</h3>
+                <p class="descricao-curta">Alta resistência ao tráfego de pessoas e veículos. Ideal para calçadas, garagens e quadras poliesportivas.</p>
+                <div class="precos-box">
+                    <div class="linha-preco">
+                        <span>18L</span>
+                        <strong>Sob Consulta</strong>
+                    </div>
                 </div>
+                <button type="button" class="btn-orcamento" onclick="abrirModalLoja('Tinta para Área Externa Mega Tintas 18L')">
+                    <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                </button>
             </div>
-            <button type="button" class="btn-orcamento">Solicitar Orçamento</button>
         </div>
-    </div>
 
-    <!-- Produto 7 -->
-    <div class="card-produto">
-        <div class="img-container">
-            <img src="img/esmalte_sintetico_cores.jpg" alt="Esmalte Sintético T&C">
-        </div>
-        <div class="info-produto">
-            <span class="codigo-produto">Acabamentos para Madeira e Metais</span>
-            <h3>Esmalte Sintético T&C</h3>
-            <p class="descricao-curta">Esmalte sintético com alta resistência à intempéries e à umidade, ideal para proteção e acabamento de madeira e metais.</p>
-            <div class="precos-box">
-                <div class="linha-preco">
-                    <span>900 ml:</span>
-                    <strong>Sobre consulta</strong>
-                </div>
-                <div class="linha-preco">
-                    <span>3,6 L:</span>
-                    <strong>Sobre consulta</strong>
-                </div>
+        <!-- Produto 4 -->
+        <div class="card-produto">
+            <span class="badge-bitola">PREPARAÇÃO</span>
+            <div class="img-container">
+                <img src="img/barrica_massa_corrida_20kg.jpg" alt="Massa Corrida PVA">
             </div>
-            <button type="button" class="btn-orcamento">Solicitar Orçamento</button>
+            <div class="info-produto">
+                <span class="codigo-produto">Preparação</span>
+                <h3>Massa Corrida PVA</h3>
+                <p class="descricao-curta">Uniformiza a absorção de reboco novo, aumenta o rendimento da tinta e melhora a aderência.</p>
+                <div class="precos-box">
+                    <div class="linha-preco">
+                        <span>20 Kilos</span>
+                        <strong>Sob Consulta</strong>
+                    </div>
+                </div>
+                <button type="button" class="btn-orcamento" onclick="abrirModalLoja('Massa Corrida PVA 20 Kilos')">
+                    <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                </button>
+            </div>
         </div>
-    </div>
 
-</div>
+        <!-- Produto 5 -->
+        <div class="card-produto">
+            <span class="badge-bitola">ACABAMENTO</span>
+            <div class="img-container">
+                <img src="img/textura.jpg" alt="Textura Acrílica Rústica">
+            </div>
+            <div class="info-produto">
+                <span class="codigo-produto">Acabamento</span>
+                <h3>Textura Acrílica Rústica</h3>
+                <p class="descricao-curta">Efeito decorativo hidrorrepelente que disfarça imperfeições do reboco em áreas internas e externas.</p>
+                <div class="precos-box">
+                    <div class="linha-preco">
+                        <span>20 Kilos</span>
+                        <strong>Sob Consulta</strong>
+                    </div>
+                </div>
+                <button type="button" class="btn-orcamento" onclick="abrirModalLoja('Textura Acrílica Rústica 20 Kilos')">
+                    <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                </button>
+            </div>
+        </div>
+
+        <!-- Produto 6 -->
+        <div class="card-produto">
+            <span class="badge-bitola">ACABAMENTO</span>
+            <div class="img-container">
+                <img src="img/grafiato.jpg" alt="Grafiato">
+            </div>
+            <div class="info-produto">
+                <span class="codigo-produto">Acabamento</span>
+                <h3>Grafiato</h3>
+                <p class="descricao-curta">Resistente à umidade e intempéries. Indicada para fachadas, muros e áreas internas molháveis.</p>
+                <div class="precos-box">
+                    <div class="linha-preco">
+                        <span>20 Kilos</span>
+                        <strong>Sob Consulta</strong>
+                    </div>
+                </div>
+                <button type="button" class="btn-orcamento" onclick="abrirModalLoja('Grafiato 20 Kilos')">
+                    <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                </button>
+            </div>
+        </div>
+
+        <!-- Produto 7 -->
+        <div class="card-produto">
+            <span class="badge-bitola">MADEIRA E METAIS</span>
+            <div class="img-container">
+                <img src="img/esmalte_sintetico_cores.jpg" alt="Esmalte Sintético T&C">
+            </div>
+            <div class="info-produto">
+                <span class="codigo-produto">Acabamentos para Madeira e Metais</span>
+                <h3>Esmalte Sintético T&C</h3>
+                <p class="descricao-curta">Esmalte sintético com alta resistência à intempéries e à umidade, ideal para proteção e acabamento de madeira e metais.</p>
+                <div class="precos-box">
+                    <div class="linha-preco">
+                        <span>900 ml</span>
+                        <strong>Sob Consulta</strong>
+                    </div>
+                    <div class="linha-preco">
+                        <span>3,6 L</span>
+                        <strong>Sob Consulta</strong>
+                    </div>
+                </div>
+                <button type="button" class="btn-orcamento" onclick="abrirModalLoja('Esmalte Sintético T&C (900ml / 3,6L)')">
+                    <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
 
     <script src="../../ajusta-iframe.js"></script>
     <script src="../script_pages.js"></script>
