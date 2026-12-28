@@ -6,7 +6,7 @@
     <title>Apresentação do Projeto - São Pedro Materiais para Construção</title>
     <link rel="stylesheet" href="style_.css">
     <style>
-        /* Reset e base inspirados no seu style.css */
+        /* Reset e base */
         * {
             margin: 0;
             padding: 0;
@@ -23,7 +23,19 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            gap: 18px;
         }
+
+.topo-imagem-brilho img {
+    width: 10%; /* Reduz o tamanho em 90% em relação à largura original */
+    min-width: 70px; /* Garante que não fique pequeno demais em celulares */
+    max-width: 100px; /* Limita o tamanho máximo no computador */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
 
         /* Container principal estilo painel */
         .container-apresentacao {
@@ -36,7 +48,7 @@
             border: 1px solid #e2e8f0;
         }
 
-        /* Cabeçalho seguindo o padrão .banner-topo e .navbar-construcao */
+        /* Cabeçalho */
         .topo-projeto {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             border-bottom: 4px solid #f97316;
@@ -61,15 +73,14 @@
             color: #f97316;
         }
 
-        /* Área dos cartões com as duas frases */
+        /* Área dos cartões */
         .lista-versoes {
-            padding: 30px 24px;
+            padding: 28px 24px 20px;
             display: flex;
             flex-direction: column;
             gap: 18px;
         }
 
-        /* Cartão clicável seguindo o estilo .categoria-card e .info-produto */
         .card-versao {
             display: flex;
             align-items: center;
@@ -143,8 +154,162 @@
             transform: translateX(3px);
         }
 
+        /* =========================================================
+           NOVA SEÇÃO: AVISO DE ATUALIZAÇÃO DE CACHE (PC E CELULAR)
+           ========================================================= */
+        .secao-atualizacao {
+            margin: 6px 24px 28px;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .titulo-atualizacao {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #1e293b;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .titulo-atualizacao .ponto-alerta {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #f97316;
+            display: inline-block;
+        }
+
+        .grid-dispositivos {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 14px;
+        }
+
+        .box-dispositivo {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 3px solid #1e293b;
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .box-dispositivo.mobile {
+            border-top-color: #f97316;
+        }
+
+        .cabecalho-dispositivo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icone-dispositivo {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 8px;
+            background-color: #1e293b;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box-dispositivo.mobile .icone-dispositivo {
+            background-color: #fff7ed;
+            color: #f97316;
+            border: 1px solid #fed7aa;
+        }
+
+        .cabecalho-dispositivo h3 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .texto-dispositivo {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #475569;
+        }
+
+        .atalho-teclas {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 4px;
+        }
+
+        kbd {
+            background-color: #f1f5f9;
+            border: 1px solid #94a3b8;
+            border-bottom-width: 3px;
+            border-radius: 5px;
+            padding: 3px 8px;
+            font-family: monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .destaque-passo {
+            color: #0f172a;
+            font-weight: 700;
+            background-color: #fff7ed;
+            padding: 1px 5px;
+            border-radius: 4px;
+            border: 1px solid #ffedd5;
+        }
+
+        /* Rodapé */
+        .rodape-discreto {
+            font-size: 12.5px;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .rodape-discreto a {
+            color: #1e293b;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .rodape-discreto a:hover {
+            color: #f97316;
+            text-decoration: underline;
+        }
+
+        /* Estilo da lupa flutuante */
+        #lupa-global {
+            position: fixed;
+            border: 3px solid #ff6600;
+            border-radius: 50%;
+            width: 170px;
+            height: 170px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+            display: none;
+            background-repeat: no-repeat;
+            background-color: #ffffff;
+            z-index: 999999;
+        }
+
         /* Responsividade para celulares */
-        @media (max-width: 600px) {
+        @media (max-width: 680px) {
             .pilula-titulo {
                 font-size: 15px;
                 padding: 8px 18px;
@@ -157,13 +322,18 @@
             .card-frase {
                 font-size: 14px;
             }
+
+            .secao-atualizacao {
+                margin: 4px 16px 20px;
+                padding: 16px;
+            }
+
+            .grid-dispositivos {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
-<div class="topo-imagem-brilho">
-  <img src="img/logo_univerto_tb.jpg"Imagem de destaque">
-</div>
-
 <body>
 
     <div class="container-apresentacao">
@@ -174,52 +344,84 @@
         </header>
 
         <main class="lista-versoes">
-            <!-- Link 1: Substitua o href pelo nome do arquivo da primeira página -->
+            <!-- Link 1 -->
             <a href="index_presente.html" class="card-versao">
                 <div class="card-conteudo">
                     <span class="etiqueta-prazo">Entrega: 22/12/2026</span>
                     <p class="card-frase">
-                       Tentando fazer para entregar até dia 22-12-2026 (páginas reduzidas)38 páginas [5 à 15 produtos por página].
+                       Concluído com sucesso primeira fase!
                     </p>
                 </div>
-                <div class="seta-acesso">&#10140;</div>
+                <div class="seta-acesso">➜</div>
             </a>
 
-            <!-- Link 2: Substitua o href pelo nome do arquivo da segunda página -->
+            <!-- Link 2 -->
             <a href="index_esboco.html" class="card-versao">
                 <div class="card-conteudo">
                     <span class="etiqueta-prazo completo">Entrega: Jan / Fev 2027</span>
                     <p class="card-frase">
-                        Mesmo Projeto (esboço) completo para ser entregue janeiro ou fevereiro no máximo. 52 páginas [5 à 15 produtos por página].
+                        Apenas pequenos ajustes, inserção de mais produtos e talvez futura integração com banco de dados da Infox!
                     </p>
                 </div>
-                <div class="seta-acesso">&#10140;</div>
+                <div class="seta-acesso">➜</div>
             </a>
         </main>
+
+        <!-- Seção de aviso com ícones de Computador e Celular -->
+        <section class="secao-atualizacao">
+            <div class="titulo-atualizacao">
+                <span class="ponto-alerta"></span>
+                Dica para visualizar as atualizações recentes do site
+            </div>
+
+            <div class="grid-dispositivos">
+                <!-- Card Computador -->
+                <div class="box-dispositivo">
+                    <div class="cabecalho-dispositivo">
+                        <div class="icone-dispositivo" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3>No Computador</h3>
+                    </div>
+                    <p class="texto-dispositivo">
+                        Para ver atualizações recentes no computador, aperte simultaneamente as teclas:
+                    </p>
+                    <div class="atalho-teclas">
+                        <kbd>CTRL</kbd> <span>+</span> <kbd>SHIFT</kbd> <span>+</span> <kbd>R</kbd>
+                    </div>
+                </div>
+
+                <!-- Card Celular -->
+                <div class="box-dispositivo mobile">
+                    <div class="cabecalho-dispositivo">
+                        <div class="icone-dispositivo" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3>No Dispositivo Móvel (Celular)</h3>
+                    </div>
+                    <p class="texto-dispositivo">
+                        Vá nos <span class="destaque-passo">3 pontinhos (⋮)</span> no canto superior direito e dê um clique em <span class="destaque-passo">Histórico</span>. Clique em <span class="destaque-passo">"Excluir dados de navegação"</span>, marque apenas a caixa <span class="destaque-passo">"Imagens e arquivos em cache"</span> e clique em <span class="destaque-passo">Excluir dados</span>. Volte a abrir a página e visualize a página atualizada.
+                    </p>
+                </div>
+            </div>
+        </section>
     </div>
-<footer class="rodape-discreto">
-    Todos os direitos reservados à 
-    <a href="mailto:thelmolinhares@gmail.com">thelmolinhares@gmail.com</a> 
-    (desenvolvedor frontend) • 
-    <a href="https://universotera.blogspot.com/" target="_blank" rel="noopener noreferrer">
-        https://universotera.blogspot.com/
-    </a>
-</footer>
-<style>
-    /* Estilo da lupa flutuante */
-    #lupa-global {
-        position: fixed;
-        border: 3px solid #ff6600;
-        border-radius: 50%;
-        width: 170px;
-        height: 170px;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-        pointer-events: none;
-        display: none;
-        background-repeat: no-repeat;
-        background-color: #ffffff;
-        z-index: 999999;
-    }
-</style>
+
+    <footer class="rodape-discreto">
+        Todos os direitos reservados à 
+        <a href="mailto:thelmolinhares@gmail.com">thelmolinhares@gmail.com</a> 
+        (desenvolvedor frontend) • 
+        <a href="https://universotera.blogspot.com/" target="_blank" rel="noopener noreferrer">
+            https://universotera.blogspot.com/
+        </a>
+    </footer>
+
 </body>
 </html>
