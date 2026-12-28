@@ -12,7 +12,7 @@ if (!document.getElementById('estilo-mobile-pagina-aberta')) {
             display: none;
         }
 
-               @media (max-width: 950px) {
+        @media (max-width: 950px) {
             /* Esconde o botão azul "Início" no celular tanto em pé quanto deitado */
             #btnInicioTopo {
                 display: none !important;
@@ -71,21 +71,18 @@ function abrirNoIframe(url) {
         searchInput.value = '';
     }
     if (iframe) {
-        iframe.style.height = '100px'; // Reseta a altura antes de carregar a nova página
+        iframe.style.height = '100px';
         iframe.src = url;
         iframe.style.display = 'block';
         iframe.classList.add('ativo');
     }
 
-    // No celular, esconde os menus/banners deixando apenas o topo e a página aberta logo abaixo
-        if (window.innerWidth <= 950) {
+    if (window.innerWidth <= 950) {
         document.body.classList.add('pagina-aberta-mobile');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
 }
 
-// Aplica a altura exata enviada pelo ajusta-iframe.js sem somar pixels extras
 window.addEventListener('message', (event) => {
     if (event.data && event.data.tipo === 'alturaIframe') {
         if (iframe && iframe.classList.contains('ativo')) {
@@ -94,7 +91,6 @@ window.addEventListener('message', (event) => {
     }
 });
 
-// Esconde a barra de pesquisa duplicada dentro da página carregada no iframe
 if (iframe) {
     iframe.addEventListener('load', () => {
         try {
@@ -109,7 +105,6 @@ if (iframe) {
     });
 }
 
-// Função central para voltar à página inicial sem recarregar
 function voltarParaPaginaInicial(e) {
     if (e) e.preventDefault();
 
@@ -130,7 +125,6 @@ function voltarParaPaginaInicial(e) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Mantém o botão Início funcionando normalmente no PC
 const btnInicio = document.getElementById('btnInicioTopo');
 if (btnInicio) {
     btnInicio.addEventListener('click', voltarParaPaginaInicial);
@@ -238,14 +232,15 @@ function renderGrid(produtos) {
             '</h3>' +
             '<span style="font-size: 11px; color: #888; display: block; margin-bottom: 6px;">Cód. ' + codigoProduto + '</span>' +
             '<div style="display: flex; align-items: center; gap: 2px; margin-bottom: 15px;">' +
-            '<span style="color: #ff9800; font-size: 14px;">★★★★★</span>' +
-            '<span style="font-size: 11px; color: #666; margin-left: 4px;">(5)</span>' +
-        '</div>' +
-        '<div>' +
-            '<div style="font-size: 18px; font-weight: bold; color: #222;">' +
-                'R$ ' + precoFormatado + ' <span style="font-size: 12px; font-weight: normal; color: #555;">cada</span>' +
+                '<span style="color: #ff9800; font-size: 14px;">★★★★★</span>' +
+                '<span style="font-size: 11px; color: #666; margin-left: 4px;">(5)</span>' +
             '</div>' +
-        '</div>';
+            '<div>' +
+                '<div style="font-size: 18px; font-weight: bold; color: #222;">' +
+                '<div style="font-size: 18px; font-weight: bold; color: #222;">' +
+                    'R$ ' + precoFormatado + ' <span style="font-size: 12px; font-weight: normal; color: #555;">cada</span>' +
+                '</div>' +
+            '</div>';
 
         productsGrid.appendChild(card);
     });
@@ -314,7 +309,6 @@ function iniciarLogoQuadrinhos() {
 
 // ================= FUNÇÃO DA LUPA NOS PRODUTOS =================
 function iniciarLupaProdutos(zoom = 2.5) {
-    // Injeta o estilo da lupa automaticamente na página
     if (!document.getElementById('estilo-lupa-global')) {
         const style = document.createElement('style');
         style.id = 'estilo-lupa-global';
@@ -322,7 +316,6 @@ function iniciarLupaProdutos(zoom = 2.5) {
         document.head.appendChild(style);
     }
 
-    // Cria o círculo da lupa no body caso ainda não exista
     let lupa = document.getElementById('lupa-global');
     if (!lupa) {
         lupa = document.createElement('div');
@@ -330,11 +323,9 @@ function iniciarLupaProdutos(zoom = 2.5) {
         document.body.appendChild(lupa);
     }
 
-    // Monitora o movimento do mouse sobre qualquer produto
     document.addEventListener('mousemove', function(e) {
         const img = e.target.closest('img');
 
-        // Ignora logotipos, ícones de categoria e imagens pequenas
         if (
             !img ||
             img.src.includes('icone_') ||
@@ -374,9 +365,8 @@ document.addEventListener('DOMContentLoaded', () => {
     iniciarCarrossel();
     iniciarLogoQuadrinhos();
     renderGrid(listaProdutos);
-    iniciarLupaProdutos(2.5); // Ativa a lupa em todos os produtos (2.5x de zoom)
+    iniciarLupaProdutos(2.5);
 
-    // Ativa o logotipo "São Pedro" como botão Início no celular sem alterar seu visual
     const alvoLogo = document.getElementById('logoGridOverlay') || document.querySelector('header svg, .logo-box, .logo-container');
     if (alvoLogo) {
         const containerLogo = alvoLogo.id === 'logoGridOverlay' ? alvoLogo.parentElement : alvoLogo;
@@ -402,13 +392,26 @@ document.addEventListener('DOMContentLoaded', () => {
     // Controle dos LINKS DO MENU e CARDS DE CATEGORIA
     const linksMenu = document.querySelectorAll('.submenu a, .submenu-lateral a, .categoria-card');
     linksMenu.forEach(link => {
+        const href = (link.getAttribute('href') || '').trim();
+        const itemPai = link.closest('li');
+        const temSubmenu = itemPai && itemPai.querySelector('ul, .submenu, .submenu-lateral');
+
+        if (temSubmenu || !href || href === '#' || href.startsWith('#') || href.toLowerCase().startsWith('javascript:')) {
+            link.removeAttribute('target');
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (itemPai && window.innerWidth <= 950) {
+                    itemPai.classList.toggle('ativo');
+                    itemPai.classList.toggle('aberto');
+                }
+            });
+            return;
+        }
+
         link.setAttribute('target', 'conteudo-frame');
         link.addEventListener('click', (e) => {
-            const href = link.getAttribute('href');
-            if (href && href !== '#' && !href.startsWith('#')) {
-                e.preventDefault();
-                abrirNoIframe(href);
-            }
+            e.preventDefault();
+            abrirNoIframe(href);
         });
     });
 });
