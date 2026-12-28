@@ -4,7 +4,7 @@ const LOJAS_SAO_PEDRO = [
         nomeModal: "Loja 1 (Matriz)",
         telefone: "551532634170",
         endereco: "R. Cel. Eugênio Motta, 713 - Centro, Boituva - SP, 18550-000",
-        linkMaps: "https://share.google/PgIoz0yqZlGoiB4hG"
+        linkMaps: "https://maps.app.goo.gl/5Q5pREPy2HBJoXRM9"
     },
     {
         nomePainel: "Loja 2 (Pau D'Alho)",
