@@ -522,7 +522,7 @@ window.fecharModalFora = function(event) {
     }
 };
 
-window.abrirModalLoja = function(nomeProduto, elementoReferencia) {
+window.window.abrirModalLoja = function(nomeProduto, elementoReferencia) {
     const modal = garantirEstruturaModal();
     const caixaModal = modal.querySelector('.modal-box');
     const textoSubtitulo = document.getElementById('produtoSelecionadoTexto');
@@ -543,24 +543,38 @@ window.abrirModalLoja = function(nomeProduto, elementoReferencia) {
         }
     });
 
-    document.body.style.position = 'relative';
-    modal.style.position = 'absolute';
-    modal.style.top = '0';
-    modal.style.left = '0';
-    modal.style.width = '100%';
-    modal.style.height = '100%';
-    modal.style.alignItems = 'flex-start';
-    modal.style.justifyContent = 'center';
     modal.style.display = 'flex';
     modal.classList.add('ativo');
 
-    if (caixaModal && elementoReferencia) {
-        const card = elementoReferencia.closest('.produto-card, .card-produto') || elementoReferencia;
-        const rectProduto = card.getBoundingClientRect();
-        const rectBody = document.body.getBoundingClientRect();
-        const distanciaDoTopo = Math.round(rectProduto.top - rectBody.top);
+    // Se estiver FORA do iframe (tela cheia no celular), fixa na tela
+    if (window.self === window.top) {
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100%';
+        modal.style.alignItems = 'center';
+        modal.style.justifyContent = 'center';
+        if (caixaModal) caixaModal.style.marginTop = '0px';
+    } else {
+        // Se estiver DENTRO do iframe (PC), posiciona onde a tela está agora e pede sincronização
+        document.body.style.position = 'relative';
+        modal.style.position = 'absolute';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.width = '100%';
+        modal.style.height = '100%';
+        modal.style.alignItems = 'flex-start';
+        modal.style.justifyContent = 'center';
 
-        caixaModal.style.marginTop = Math.max(10, distanciaDoTopo) + 'px';
+        if (caixaModal && elementoReferencia) {
+            const card = elementoReferencia.closest('.produto-card, .card-produto') || elementoReferencia;
+            const rectProduto = card.getBoundingClientRect();
+            const rectBody = document.body.getBoundingClientRect();
+            const distanciaDoTopo = Math.round(rectProduto.top - rectBody.top);
+            caixaModal.style.marginTop = Math.max(15, distanciaDoTopo - 40) + 'px';
+        }
+        window.parent.postMessage({ tipo: 'PEDIR_POSICAO_ORCAMENTO' }, '*');
     }
 };
 
@@ -641,8 +655,10 @@ function ativarFlutuanteMobile() {
     function aplicarPosicaoRecebida(dados) {
         const painel = document.getElementById('painelOrcamentoDireita');
         const botao = document.getElementById('btnAbrirPainelDireita');
+        const modal = document.getElementById('modalOrcamento');
         const itens = obterItensOrcamento();
 
+        // 1. Botão flutuante "Orçamento (X)"
         if (botao) {
             if (itens.length > 0 && (!painel || !painel.classList.contains('aberto'))) {
                 botao.style.setProperty('display', 'flex', 'important');
@@ -656,6 +672,7 @@ function ativarFlutuanteMobile() {
             }
         }
 
+        // 2. Painel lateral do orçamento
         if (painel && painel.classList.contains('aberto')) {
             const alturaPainel = painel.offsetHeight || 380;
             const topoMaximo = Math.max(15, dados.alturaIframe - alturaPainel - 15);
@@ -667,6 +684,19 @@ function ativarFlutuanteMobile() {
             painel.style.setProperty('top', topoFinal + 'px', 'important');
             painel.style.setProperty('height', 'auto', 'important');
             painel.style.setProperty('max-height', Math.min(dados.alturaJanela - 30, 560) + 'px', 'important');
+        }
+
+        // 3. Modal "Escolha a loja mais perto de você"
+        if (modal && modal.classList.contains('ativo')) {
+            const caixaModal = modal.querySelector('.modal-box');
+            if (caixaModal) {
+                const alturaModal = caixaModal.offsetHeight || 340;
+                const centroVisivel = dados.topoVisivel + Math.max(15, (dados.alturaJanela - alturaModal) / 2);
+                const topoMaximoModal = Math.max(15, dados.alturaIframe - alturaModal - 15);
+                const topoFinalModal = Math.min(Math.max(15, centroVisivel), topoMaximoModal);
+
+                caixaModal.style.setProperty('margin-top', topoFinalModal + 'px', 'important');
+            }
         }
     }
 
